@@ -357,7 +357,7 @@ function WaterCard({ ml, glass, refMl, day, onCustom }: { ml: number; glass: num
 
 function ActivityCard({ minutes, count, day }: { minutes: number; count: number; day: string }) {
   return (
-    <Card className="flex flex-col p-4">
+    <Card className="flex flex-col p-4" aria-label="Aktivite">
       <div className="flex items-center gap-2">
         <Dumbbell className="size-[18px] text-accent" aria-hidden />
         <h2 className="text-[14.5px] font-bold">Aktivite</h2>

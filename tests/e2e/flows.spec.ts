@@ -68,3 +68,36 @@ test("su ekle ve son kaydı geri al", async ({ page }) => {
   await page.getByRole("button", { name: "Geri al" }).click();
   await expect(water).toContainText("400");
 });
+
+test("aktivite kaydet, Bugün'de gör", async ({ page }) => {
+  await open(page, "/aktivite/yeni");
+  await page.getByLabel("Süre", { exact: true }).fill("35");
+  await page.getByLabel("Mesafe", { exact: true }).fill("3,2");
+  await page.getByRole("button", { name: "Kaydet", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: /kaydedildi/i })).toBeVisible();
+  await open(page, "/");
+  await expect(page.getByRole("region", { name: "Aktivite" })).toContainText("35");
+});
+
+test("kilo ölçümü ekle", async ({ page }) => {
+  await open(page, "/vucut");
+  await page.getByLabel("Kilo", { exact: true }).fill("72,5");
+  await page.getByRole("button", { name: "Kaydet", exact: true }).click();
+  await expect(page.locator("main")).toContainText("72,5");
+});
+
+test("tarif oluştur: malzeme ekle, porsiyon değerini gör, kaydet", async ({ page }) => {
+  await open(page, "/tarif/yeni");
+  await page.getByLabel("Tarif adı (zorunlu)").fill("Deneme mercimek çorbası");
+  await page.getByRole("button", { name: "Malzeme ekle" }).click();
+  await page.locator("#food-search").fill("mercimek pişmiş");
+  await page.getByRole("region", { name: "Arama sonuçları" }).locator("a").first().click();
+  await page.getByLabel("Miktar", { exact: true }).fill("400");
+  await page.getByRole("button", { name: "Tarife ekle" }).click();
+  await expect(page.getByLabel("Tarif adı (zorunlu)")).toHaveValue("Deneme mercimek çorbası");
+  await page.getByLabel("Porsiyon sayısı").fill("4");
+  await expect(page.locator("main")).toContainText("116"); // 400 g × 116 kcal/100 g ÷ 4
+  await page.getByRole("button", { name: "Tarifi kaydet" }).click();
+  await open(page, "/tarifler");
+  await expect(page.locator("main")).toContainText("Deneme mercimek çorbası");
+});

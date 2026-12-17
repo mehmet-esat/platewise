@@ -195,3 +195,19 @@ describe("VKİ ve egzersiz", () => {
     expect(volumeKg([{ reps: 10, weightKg: 60 }, { reps: 8, weightKg: null }])).toBe(600);
   });
 });
+
+describe("arama sıralaması", async () => {
+  const { rerank } = await import("@/data/search.ts");
+  it("sorguda olmayan özel çeşit geri düşer", () => {
+    const r = rerank("mercimek pişmiş", [
+      { name: "Mercimek, filizlenmiş, pişmiş", score: 10, tier: 2 },
+      { name: "Mercimek, olgun tohum, pişmiş, haşlanmış, tuzsuz", score: 9, tier: 2 },
+    ]);
+    expect(r[0].name).toMatch(/olgun/);
+    const r2 = rerank("filizlenmiş mercimek", [
+      { name: "Mercimek, olgun tohum, pişmiş", score: 9, tier: 2 },
+      { name: "Mercimek, filizlenmiş, pişmiş", score: 10, tier: 2 },
+    ]);
+    expect(r2[0].name).toMatch(/filizlenmiş/);
+  });
+});

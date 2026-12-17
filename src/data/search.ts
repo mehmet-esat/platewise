@@ -113,7 +113,24 @@ export async function searchFoods(query: string, limit = 60): Promise<SearchHit[
   });
   let hits = res;
   if (hits.length === 0) hits = idx.search(q, { combineWith: "OR" });
-  return hits.slice(0, limit).map((r) => ({ ...docs.get(String(r.id))!, score: r.score }));
+  return rerank(q, hits.slice(0, limit * 3).map((r) => ({ ...docs.get(String(r.id))!, score: r.score }))).slice(0, limit);
+}
+
+/** Sorguda geçmeyen özel çeşit sözcükleri (filizlenmiş, yapışkan…) ve fazladan niteleyiciler sonucu geri iter. */
+const VARIANT = new Set(["filizlenmis", "yapiskan", "bebek", "mama", "kurutulmus", "dondurulmus", "konserve", "toz", "liyofilize", "sprouted", "glutinous", "baby", "dehydrated"].map((w) => processTerm(w)!));
+const words = (t: string) => t.split(/[\s,;()/]+/).map(processTerm).filter((w): w is string => !!w);
+export function rerank<T extends { name: string; score: number; tier: number }>(query: string, hits: T[]): T[] {
+  const qw = words(query);
+  return hits
+    .map((h) => {
+      if (h.tier === 0) return h;
+      const nw = words(h.name);
+      const extra = nw.filter((w) => !qw.includes(w));
+      const variants = extra.filter((w) => VARIANT.has(w)).length;
+      const head = nw[0] != null && nw[0] === qw[0] ? 1.5 : 1; // "Süt, tam yağlı" > "Sütaş çikolatalı süt"
+      return { ...h, score: (h.score * head * Math.pow(0.5, variants)) / (1 + 0.05 * extra.length) };
+    })
+    .sort((a, b) => b.score - a.score);
 }
 
 export const docById = (id: string) => docs.get(id) ?? null;
