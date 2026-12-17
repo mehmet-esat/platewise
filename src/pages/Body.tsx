@@ -110,7 +110,7 @@ export default function BodyPage() {
                   <YAxis {...AXIS} width={44} tickFormatter={(v: number) => `${v > 0 ? "+" : ""}${String(v).replace(".", ",")}`} />
                   <ReferenceLine y={0} stroke="var(--ink-3)" strokeDasharray="3 3" />
                   <Tooltip content={<TipBox unit="kg" />} />
-                  <Line type="monotone" dataKey="change" name="Değişim" stroke="var(--carbs)" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: "var(--carbs)" }} activeDot={{ r: 5, strokeWidth: 2, stroke: "var(--surface)" }} />
+                  <Line type="monotone" connectNulls dataKey="change" name="Değişim" stroke="var(--carbs)" strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: "var(--carbs)" }} activeDot={{ r: 5, strokeWidth: 2, stroke: "var(--surface)" }} />
                 </LineChart>
               </ChartCard>
             </>
