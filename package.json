@@ -1,0 +1,52 @@
+{
+  "name": "tabak",
+  "version": "0.1.0",
+  "description": "Kişisel beslenme ve aktivite takibi (PWA)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "data:usda": "node scripts/data/build-usda.mjs",
+    "data:off": "node scripts/data/off-extract.mjs && node scripts/data/build-off.mjs",
+    "data:update": "node scripts/data/update.mjs",
+    "e2e": "playwright test"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "barcode-detector": "^3.2.6",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "lucide-react": "^1.94.0",
+    "minisearch": "^7.2.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@duckdb/node-api": "^2.0.1-r.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "fast-check": "^5.0.1",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

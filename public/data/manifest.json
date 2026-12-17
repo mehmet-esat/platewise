@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "dataset": "off-tr",
+      "title": "Open Food Facts — Türkiye'de satılan ürünler",
+      "sourceVersion": "2026-12-17",
+      "sourceUrl": "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet",
+      "retrievedAt": "2026-12-17T15:45:32.375Z",
+      "rejected": 437,
+      "flagged": 1317,
+      "translated": null,
+      "note": "Gönüllülerce girilmiş topluluk verisi; etiketle karşılaştırın.",
+      "changeReport": "docs/data-reports/off-tr-2026-12-17.md",
+      "changes": null,
+      "license": "ODbL 1.0 (veritabanı), DbCL 1.0 (içerik), CC BY-SA 3.0 (fotoğraflar)",
+      "licenseUrl": "https://world.openfoodfacts.org/terms-of-use",
+      "attribution": "Open Food Facts katkıcıları — openfoodfacts.org",
+      "publisher": "Open Food Facts",
+      "file": "off-tr.json",
+      "bytes": 1315326,
+      "sha256": "489de3efe935bd2cd5db2006906533c12e9a636e70629f16c176e8b0f6a7befd",
+      "count": 5492
+    },
+    {
+      "dataset": "usda-fndds",
+      "title": "USDA FoodData Central — FNDDS (Survey Foods)",
+      "sourceVersion": "2024-10-31",
+      "sourceUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip",
+      "retrievedAt": "2026-12-17T16:17:13.232Z",
+      "rejected": 1,
+      "flagged": 5477,
+      "translated": 3092,
+      "note": "ABD tarifine göre",
+      "changeReport": "docs/data-reports/usda-fndds-2026-12-17.md",
+      "changes": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "license": "CC0 1.0 (kamu malı)",
+      "licenseUrl": "https://fdc.nal.usda.gov/api-guide",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov",
+      "publisher": "USDA Agricultural Research Service",
+      "file": "usda-fndds.json",
+      "bytes": 1764845,
+      "sha256": "685d84ccd8bd4f7d695a92b61f93422bc39ad159a024b7a67061790f845713ab",
+      "count": 5431
+    },
+    {
+      "dataset": "usda-foundation",
+      "title": "USDA FoodData Central — Foundation Foods",
+      "sourceVersion": "2026-10-29",
+      "sourceUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "retrievedAt": "2026-12-17T16:17:08.636Z",
+      "rejected": 0,
+      "flagged": 145,
+      "translated": 285,
+      "note": null,
+      "changeReport": "docs/data-reports/usda-foundation-2026-12-17.md",
+      "changes": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "license": "CC0 1.0 (kamu malı)",
+      "licenseUrl": "https://fdc.nal.usda.gov/api-guide",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov",
+      "publisher": "USDA Agricultural Research Service",
+      "file": "usda-foundation.json",
+      "bytes": 121984,
+      "sha256": "584e161bc2c72c4ed0878a565e864d82f4bc6d5d587f75993e21184cbf34116d",
+      "count": 424
+    },
+    {
+      "dataset": "usda-srlegacy",
+      "title": "USDA FoodData Central — SR Legacy",
+      "sourceVersion": "2018-04",
+      "sourceUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "retrievedAt": "2026-12-17T16:17:11.705Z",
+      "rejected": 0,
+      "flagged": 8319,
+      "translated": 4730,
+      "note": "2018, güncellenmeyen referans",
+      "changeReport": "docs/data-reports/usda-srlegacy-2026-12-17.md",
+      "changes": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "license": "CC0 1.0 (kamu malı)",
+      "licenseUrl": "https://fdc.nal.usda.gov/api-guide",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov",
+      "publisher": "USDA Agricultural Research Service",
+      "file": "usda-srlegacy.json",
+      "bytes": 2567275,
+      "sha256": "5b2fee80641113a96fe4ef92fda2bcd42f86787e86c84f343ab7bfe9a3e16f39",
+      "count": 7793
+    }
+  ],
+  "generatedAt": "2026-12-17T16:17:13.364Z"
+}
