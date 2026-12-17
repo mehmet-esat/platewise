@@ -33,7 +33,6 @@ Son güncelleme: 17.12.2026 20:20. Plan: `../plans/02-Beslenme-Plan.md`.
 - **Gerçek kamera:** sahte kamerayla doğrulandı; telefon kamerasıyla N13'te denenecek.
 
 ## Eksik kalan
-- 50 kayıtlık bağımsız kaynak karşılaştırması (plan §veri doğrulama) yapılmadı.
 - N13: bilgisayara ve telefona kurulum kullanıcıyla birlikte yapılacak.
 
 ## Test edilemeyen (neden)
@@ -49,8 +48,9 @@ Son güncelleme: 17.12.2026 20:20. Plan: `../plans/02-Beslenme-Plan.md`.
 
 ## Test sonuçları
 - `npx tsc --noEmit`: 0 hata.
-- Vitest: **42/42** geçti (hesap motoru altın değerleri 10 durum, fast-check 2 özellik, doğrulama, barkod, metin, VKİ, MET, depolama, yedekleme, CSV, OFF eşleme, arama sıralaması).
-- Playwright (sistem Edge, indirme yok): **16/16** geçti — 8 akış, 6 ekran taraması (14 ekran × 3 genişlik × 2 tema = 84 sayfa), 2 PWA.
+- Vitest: **46/46** geçti (hesap motoru altın değerleri, fast-check, doğrulama, barkod, metin, VKİ yetişkin + DSÖ 5–19 yaş LMS, MET, depolama, yedekleme, CSV, OFF eşleme, arama sıralaması).
+- Playwright (sistem Edge, indirme yok): **30/30** geçti — akışlar (ekleme, düzenleme/geri al, etiket, su, aktivite, vücut, tarif, VKİ 5–19, hızlı kcal, gün/öğün kopyalama, favoriler, yedek indir/geri yükle, otomatik yedek klasörü), sahte kamerayla barkod, canlı OFF (taklit sunucu), paket güncelleme işareti, 90 günlük grafikler, 6 ekran taraması (14 ekran × 3 genişlik × 2 tema), 2 PWA (üretim derlemesi + önizleme).
+- Kaynak karşılaştırması: **60/60** aynı (50 USDA kaydı ham FDC dosyasıyla, 10 OFF ürünü canlı siteyle), `docs/data-verification.md`.
 - Derleme: `npm run build` 1,8 sn, uyarı yalnızca parça boyutu.
 - Veri: USDA 13.648 kayıt (1 ret), OFF 5.492 ürün (437 ret).
 
