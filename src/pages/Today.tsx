@@ -231,11 +231,11 @@ function DayStrip({ day, onPick }: { day: string; onPick: (d: string) => void })
               type="button"
               onClick={() => onPick(d)}
               aria-pressed={sel}
-              aria-label={fmtDayLong(d)}
-              className={cx("flex h-[62px] flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors", sel ? "bg-primary text-primary-ink shadow-[var(--shadow-lift)]" : "hover:bg-surface/70", future && !sel && "opacity-50")}
+              className={cx("flex h-[62px] flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors", sel ? "bg-primary text-primary-ink shadow-[var(--shadow-lift)]" : "hover:bg-surface/70")}
             >
-              <span className={cx("text-[11px] font-semibold capitalize", sel ? "opacity-80" : "text-ink-3")}>{fmtWeekday(d).replace(".", "")}</span>
-              <span className="num text-[17px] font-bold">{parseDay(d).getDate()}</span>
+              <span className="sr-only">{fmtDayLong(d)}</span>
+              <span aria-hidden className={cx("text-[11px] font-semibold capitalize", sel ? "opacity-80" : "text-ink-3")}>{fmtWeekday(d).replace(".", "")}</span>
+              <span aria-hidden className={cx("num text-[17px] font-bold", future && !sel && "font-medium text-ink-3")}>{parseDay(d).getDate()}</span>
               <span className={cx("size-1 rounded-full", hasData?.has(d) ? (sel ? "bg-primary-ink" : "bg-accent") : "bg-transparent", d === t && !sel && !hasData?.has(d) && "bg-ink-3")} aria-hidden />
             </button>
           );
@@ -314,9 +314,9 @@ function WaterCard({ ml, glass, refMl, day, onCustom }: { ml: number; glass: num
   const glasses = ml / glass;
   const cups = Math.max(8, Math.ceil(glasses));
   return (
-    <Card className="flex flex-col p-4">
+    <Card className="flex flex-col p-4" aria-label="Su">
       <div className="flex items-center gap-2">
-        <Droplet className="size-[18px] text-water" aria-hidden />
+        <Droplet className="size-[18px] text-water-ink" aria-hidden />
         <h2 className="text-[14.5px] font-bold">Su</h2>
         <button type="button" onClick={onCustom} className="ml-auto rounded-full px-2 py-1 text-[12px] font-semibold text-accent-ink hover:bg-accent-soft">
           Miktar gir
@@ -347,7 +347,7 @@ function WaterCard({ ml, glass, refMl, day, onCustom }: { ml: number; glass: num
         >
           <Minus className="size-4" />
         </IconButton>
-        <Button variant="soft" className="flex-1 !bg-water-soft !text-water" onClick={() => addWater(day, glass).catch(errorToast)}>
+        <Button variant="soft" className="flex-1 !bg-water-soft !text-water-ink" onClick={() => addWater(day, glass).catch(errorToast)}>
           <Plus className="size-4" /> {glass} ml
         </Button>
       </div>

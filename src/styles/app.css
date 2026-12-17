@@ -24,6 +24,7 @@
   --fiber: #f0cb70;
   --water: #3d8fd9;
   --water-soft: #e3effb;
+  --water-ink: #1f6bb0;
   --warn: #a35a00;
   --warn-soft: #fff1dc;
   --info-soft: #ece7fd;
@@ -57,6 +58,7 @@
   --fiber: #fae3a6;
   --water: #6fb2f0;
   --water-soft: #1d2a3d;
+  --water-ink: #8cc4f5;
   --warn: #f2b45c;
   --warn-soft: #3a2b16;
   --info-soft: #2f2650;
@@ -91,6 +93,7 @@
   --color-fiber: var(--fiber);
   --color-water: var(--water);
   --color-water-soft: var(--water-soft);
+  --color-water-ink: var(--water-ink);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);

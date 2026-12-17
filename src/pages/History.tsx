@@ -52,9 +52,9 @@ export function HistoryPage() {
               <ChevronRight className="size-5" />
             </IconButton>
           </div>
-          <div className="grid grid-cols-7 gap-1 text-center" role="grid" aria-label="Takvim">
+          <div className="grid grid-cols-7 gap-1 text-center" role="group" aria-label="Takvim">
             {WD.map((w) => (
-              <div key={w} className="pb-1 text-[11.5px] font-semibold text-ink-3" role="columnheader">
+              <div key={w} className="pb-1 text-[11.5px] font-semibold text-ink-3" aria-hidden>
                 {w}
               </div>
             ))}
@@ -66,8 +66,7 @@ export function HistoryPage() {
                 <button
                   key={d}
                   type="button"
-                  role="gridcell"
-                  aria-selected={isSel}
+                  aria-pressed={isSel}
                   aria-label={`${fmtDayLong(d)}${k ? `, ${fmtKcal(k)} kcal` : ", kayıt yok"}`}
                   onClick={() => setSel(d)}
                   className={cx("relative flex aspect-square flex-col items-center justify-center rounded-xl text-[14px] font-semibold transition-colors", isSel ? "bg-primary text-primary-ink" : "hover:bg-surface-2", d === t && !isSel && "ring-2 ring-accent ring-inset")}

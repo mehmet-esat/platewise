@@ -84,7 +84,7 @@ export default function BodyPage() {
             <>
               <Segmented label="Görünüm" size="sm" value={view} onChange={setView} options={[{ value: "daily", label: "Her ölçüm" }, { value: "weekly", label: "Haftalık ortalama" }]} />
               <ChartCard title="Kilo değişimi" sub={`İlk kayda göre (${fmtDayYear(weights[0].date)}, ${fmtG(first)} kg)`} table={{ head: ["Tarih", "kg", "Değişim"], rows: data.map((d) => [d.label, fmtG(d.kg), `${d.change > 0 ? "+" : ""}${fmtG(d.change)}`]) }}>
-                <LineChart data={data} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
+                <LineChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                   <CartesianGrid {...GRID} />
                   <XAxis dataKey="label" {...AXIS} interval="preserveStartEnd" minTickGap={24} />
                   <YAxis {...AXIS} width={44} tickFormatter={(v: number) => `${v > 0 ? "+" : ""}${String(v).replace(".", ",")}`} />
