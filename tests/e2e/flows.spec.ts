@@ -101,3 +101,21 @@ test("tarif oluştur: malzeme ekle, porsiyon değerini gör, kaydet", async ({ p
   await open(page, "/tarifler");
   await expect(page.locator("main")).toContainText("Deneme mercimek çorbası");
 });
+
+test("5–19 yaş: VKİ yaşa göre persentil ve z-skoruyla gösterilir", async ({ page }) => {
+  const y = new Date().getFullYear() - 12;
+  await open(page, "/ayarlar");
+  await page.getByLabel("Doğum yılı", { exact: true }).fill(String(y));
+  await page.getByLabel("Doğum ayı (isteğe bağlı)").fill("1");
+  await page.getByLabel("Boy", { exact: true }).fill("150");
+  await page.getByRole("radio", { name: "Erkek" }).click();
+  await open(page, "/vucut");
+  await page.getByLabel("Kilo", { exact: true }).fill("40");
+  await page.getByRole("button", { name: "Kaydet", exact: true }).click();
+  const card = page.getByRole("region", { name: "Vücut kitle indeksi" });
+  await expect(card).toContainText("Yaşa göre persentil");
+  await expect(card).toContainText("z-skoru");
+  await expect(card).toContainText(/DSÖ: .*aralı/);
+  await expect(card).not.toContainText("DSÖ sınıfı:"); // yetişkin sınıflaması yok
+  await page.screenshot({ path: "docs/screenshots/vki-genc.png", fullPage: true });
+});

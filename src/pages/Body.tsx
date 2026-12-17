@@ -11,6 +11,8 @@ import { errorToast, today, toast, useSettings } from "@/app/store.ts";
 import { Button, Card, Empty, IconButton, Notice, NumberField, PageHeader, Segmented, TextField } from "@/ui/kit.tsx";
 import { AXIS, ChartCard, GRID, TipBox } from "@/ui/charts.tsx";
 
+const fmtPercentile = (p: number) => (p < 0.1 ? "<0,1" : p > 99.9 ? ">99,9" : p.toLocaleString("tr-TR", { maximumFractionDigits: p < 1 || p > 99 ? 1 : 0 }));
+
 export default function BodyPage() {
   const s = useSettings();
   const logs = useLiveQuery(async () => (await db().body.orderBy("date").toArray()).filter((b) => !b.deletedAt), []);
@@ -32,7 +34,7 @@ export default function BodyPage() {
       return { label: `${fmtDayShort(wk)} haftası`, change: Math.round((avg - first) * 10) / 10, kg: avg };
     });
   }, [weights, first, view]);
-  const bmi = bmiView(latest?.weightKg ?? null, s.heightCm, s.birthYear);
+  const bmi = bmiView(latest?.weightKg ?? null, s.heightCm, s.birthYear, new Date(), s.birthMonth, s.sex);
 
   const save = async () => {
     if (w == null && waist == null) return;
@@ -63,7 +65,7 @@ export default function BodyPage() {
             </Button>
           </Card>
           {s.showBmi && (
-            <Card className="flex flex-col gap-2 p-4 sm:p-5">
+            <Card className="flex flex-col gap-2 p-4 sm:p-5" aria-label="Vücut kitle indeksi">
               <h2 className="text-[16px] font-bold">Vücut kitle indeksi</h2>
               {bmi.kind === "hidden" && <p className="text-[13px] text-ink-3">{bmi.reason}</p>}
               {bmi.kind !== "hidden" && (
@@ -74,7 +76,25 @@ export default function BodyPage() {
               )}
               {bmi.kind === "adult" && <p className="text-[13.5px] text-ink-2">{bmi.label}</p>}
               {bmi.kind === "adult" && bmi.elderly && <Notice>65 yaş ve üzerinde VKİ'nin yorumu farklı olabilir; değerlendirme için sağlık profesyoneline danışın.</Notice>}
-              {bmi.kind === "youth" && <Notice>5–19 yaş için yetişkin sınıflaması kullanılmaz; çocuk ve gençlerde VKİ yaşa ve cinsiyete göre DSÖ persentil tablolarıyla değerlendirilir. Değerlendirme için çocuk doktoruna danışın.</Notice>}
+              {bmi.kind === "youth" && bmi.z != null && (
+                <dl className="grid grid-cols-2 gap-2 text-[13px]">
+                  <div className="rounded-[var(--radius-inner)] bg-surface-2 p-3">
+                    <dt className="text-ink-3">Yaşa göre persentil</dt>
+                    <dd className="num text-[20px] font-semibold">{fmtPercentile(bmi.percentile!)}</dd>
+                  </div>
+                  <div className="rounded-[var(--radius-inner)] bg-surface-2 p-3">
+                    <dt className="text-ink-3">z-skoru</dt>
+                    <dd className="num text-[20px] font-semibold">{bmi.z.toLocaleString("tr-TR", { maximumFractionDigits: 1, minimumFractionDigits: 1, signDisplay: "exceptZero" })}</dd>
+                  </div>
+                </dl>
+              )}
+              {bmi.kind === "youth" && bmi.label && <p className="text-[13.5px] text-ink-2">{bmi.label}</p>}
+              {bmi.kind === "youth" && bmi.reason && <p className="text-[13px] text-ink-3">{bmi.reason}</p>}
+              {bmi.kind === "youth" && (
+                <Notice>
+                  5–19 yaşta yetişkin sınıflaması kullanılmaz; değer DSÖ 2007 yaşa ve cinsiyete göre VKİ referansıyla hesaplanır{bmi.approxAge ? " (doğum ayı girilmediği için yaş yaklaşık alındı)" : ""}. Değerlendirme için çocuk doktoruna danışın.
+                </Notice>
+              )}
               <p className="text-[12px] leading-4 text-ink-3">VKİ kas kütlesini ve vücut yapısını ayırt etmez; tek başına sağlık göstergesi değildir. Bu kartı Ayarlar'dan gizleyebilirsiniz.</p>
             </Card>
           )}

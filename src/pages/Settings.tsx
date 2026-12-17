@@ -37,9 +37,10 @@ export function SettingsPage() {
           <Segmented label="Tema" value={s.theme} onChange={(v) => setSetting("theme", v)} options={[{ value: "system", label: "Sistem" }, { value: "light", label: "Açık" }, { value: "dark", label: "Koyu" }]} />
         </Section>
 
-        <Section title="Profil" desc="Yalnızca VKİ yorumunu yaşa uygun göstermek için kullanılır. Boş bırakabilirsiniz.">
+        <Section title="Profil" desc="Yalnızca VKİ yorumunu yaşa uygun göstermek için kullanılır. 5–19 yaşta doğum ayı ve cinsiyet DSÖ yaş tablosu için gerekir. Boş bırakabilirsiniz.">
           <div className="grid grid-cols-2 gap-3">
             <NumberField label="Doğum yılı" value={s.birthYear} onChange={num("birthYear")} min={1900} max={year} />
+            <NumberField label="Doğum ayı (isteğe bağlı)" value={s.birthMonth} onChange={num("birthMonth")} min={1} max={12} />
             <NumberField label="Boy" unit="cm" value={s.heightCm} onChange={num("heightCm")} min={50} max={250} />
           </div>
           <Segmented label="Cinsiyet" size="sm" value={s.sex ?? "none"} onChange={(v) => setSetting("sex", v === "none" ? null : (v as "female" | "male"))} options={[{ value: "none", label: "Belirtilmedi" }, { value: "female", label: "Kadın" }, { value: "male", label: "Erkek" }]} />

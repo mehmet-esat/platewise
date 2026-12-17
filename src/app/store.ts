@@ -45,6 +45,7 @@ export type Sex = "female" | "male" | null;
 export interface Settings {
   theme: ThemePref;
   birthYear: number | null;
+  birthMonth: number | null;
   heightCm: number | null;
   sex: Sex;
   glassMl: number;
@@ -64,6 +65,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
   birthYear: null,
+  birthMonth: null,
   heightCm: null,
   sex: null,
   glassMl: 200,

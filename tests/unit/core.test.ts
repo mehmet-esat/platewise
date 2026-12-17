@@ -211,3 +211,47 @@ describe("arama sıralaması", async () => {
     expect(r2[0].name).toMatch(/filizlenmiş/);
   });
 });
+
+describe("DSÖ 5–19 yaş VKİ", async () => {
+  const { lmsZ, normCdf, whoBmiZ, bmiView: view, youthClass } = await import("@/core/bmi.ts");
+  const { WHO_BMI_MALE, WHO_BMI_FEMALE } = await import("@/core/who-bmi-lms.ts");
+  it("tablo 61–228 ay, iki cinsiyet; DSÖ dosyasındaki ilk satır", () => {
+    expect(WHO_BMI_MALE).toHaveLength(168);
+    expect(WHO_BMI_FEMALE).toHaveLength(168);
+    expect(WHO_BMI_MALE[0]).toEqual([-0.7387, 15.2641, 0.0839]);
+  });
+  it("LMS: medyan z=0, +2 SS değeri z=2, ±3 SS ötesinde sürekli", () => {
+    const [L, M, S] = WHO_BMI_FEMALE[120 - 61];
+    const sd = (k: number) => M * Math.pow(1 + L * S * k, 1 / L);
+    expect(lmsZ(M, L, M, S)).toBeCloseTo(0, 9);
+    expect(lmsZ(sd(2), L, M, S)).toBeCloseTo(2, 9);
+    expect(lmsZ(sd(-2), L, M, S)).toBeCloseTo(-2, 9);
+    expect(lmsZ(sd(3) + 1e-9, L, M, S)).toBeCloseTo(3, 6);
+    expect(lmsZ(sd(3) + (sd(3) - sd(2)), L, M, S)).toBeCloseTo(4, 9);
+    expect(lmsZ(sd(-3) - (sd(-2) - sd(-3)), L, M, S)).toBeCloseTo(-4, 9);
+  });
+  it("normal dağılım ve sınıflar", () => {
+    expect(normCdf(0)).toBeCloseTo(0.5, 6);
+    expect(normCdf(1.96)).toBeCloseTo(0.975, 3);
+    expect(normCdf(-1)).toBeCloseTo(0.1587, 3);
+    expect(youthClass(2.1)).toMatch(/obezite/);
+    expect(youthClass(1.5)).toMatch(/fazla kilolu/);
+    expect(youthClass(0)).toMatch(/normal/);
+    expect(youthClass(-2.5)).toMatch(/^DSÖ: zayıflık/);
+    expect(youthClass(-3.2)).toMatch(/ileri zayıflık/);
+  });
+  it("yaşa ve cinsiyete göre görünüm", () => {
+    const now = new Date(2026, 11, 17); // Aralık 2026
+    expect(whoBmiZ(15.2641, 61, "male")).toBeCloseTo(0, 6);
+    const v = view(40, 150, 2014, now, 6, "male"); // 12 yaş 6 ay = 150 ay
+    expect(v).toMatchObject({ kind: "youth", months: 150, approxAge: false });
+    if (v.kind !== "youth") throw new Error();
+    expect(v.z).toBeCloseTo(whoBmiZ(40 / 1.5 ** 2, 150, "male"), 9);
+    expect(v.percentile).toBeCloseTo(normCdf(v.z!) * 100, 9);
+    const noSex = view(40, 150, 2014, now, 6, null);
+    expect(noSex).toMatchObject({ kind: "youth", z: null });
+    expect(view(40, 150, 2014, now, null, "female")).toMatchObject({ kind: "youth", approxAge: true });
+    expect(view(15, 100, 2022, now, 1, "male").kind).toBe("hidden"); // 59 ay
+    expect(view(70, 175, 2006, now, 12, "male").kind).toBe("adult"); // 240 ay
+  });
+});
