@@ -1,6 +1,6 @@
 # Tabak — İlerleme
 
-Son güncelleme: 17.12.2026 19:35. Plan: `../plans/02-Beslenme-Plan.md`.
+Son güncelleme: 17.12.2026 19:45. Plan: `../plans/02-Beslenme-Plan.md`.
 
 ## Tamamlanan (testle doğrulandı)
 - **Veri hattı (USDA):** `npm run data:usda` → `public/data/usda-foundation.json` (424), `usda-srlegacy.json` (7.793), `usda-fndds.json` (5.431; 1 kayıt reddedildi: "Milk, human", hiçbir değer yok). Manifestte SHA-256, kayıt/ret sayısı, lisans, sürüm. Çalıştırıldı, çıktı sayıları doğrulandı.
@@ -8,7 +8,8 @@ Son güncelleme: 17.12.2026 19:35. Plan: `../plans/02-Beslenme-Plan.md`.
   - Saf yağların 902 kcal değeri için sınır 905'e çekildi (karar günlüğü).
 - **Veri hattı (Open Food Facts Türkiye):** resmi Parquet dışa aktarımından DuckDB ile 5.929 ürün çekildi, `npm run data:off` → `off-tr.json` 5.492 ürün (437 ret: 142 değer yok, 126 makro toplamı >100 g, 125 ad yok, 32 enerji hesaplanamıyor, diğerleri aralık dışı). 2.178 üründe etiket fotoğrafı bağlantısı, 675 ürün ml bazlı. Hesap açılmadı.
 - **USDA Türkçe adları:** sözlük tabanlı çeviri (`scripts/data/tr-names.mjs`). Foundation 285/424, SR Legacy 4.730/7.793, FNDDS 3.092/5.432 kayıt tam çevrildi; çevrilemeyen adlar İngilizce gösterilir ve Türkçe anahtar kelimelerle aranabilir.
-- **Tip denetimi:** `npx tsc --noEmit` 0 hata (43 kaynak dosya).
+- **Tip denetimi:** `npx tsc --noEmit` 0 hata (kaynak + testler).
+- **Birim testleri (Vitest, 41/41 geçti):** hesap motoru altın değerleri (10 durum, beklenenle 1e-9 fark), porsiyon/paket, eksik değer = null, birim uyuşmazlığı, pişmiş ağırlıksız tarif; fast-check: ölçekleme doğrusallığı ve gün toplamının yuvarlama sınırı; doğrulama (902 kcal saf yağ kabul, kJ/kcal karışıklığı ret), porsiyon ayrıştırma; barkod (kontrol hanesi, UPC-A/E, GS1 Digital Link, geçersiz QR); Türkçe katlama/kök/ondalık; VKİ yaş kuralları; MET ve hacim; depolama (ekle/sil/geri al, iyimser kilit, 30 gün temizliği, gün kopyalama, su); yedek→doğrula→geri yükle, değiştirilmiş/kesik/yeni şemalı dosya reddi, birleştirmede yinelenmeme, anlık görüntüye dönüş; CSV (BOM, kaçış); OFF ürün eşleme (ml bazı, paket, eski ürün işareti).
 - **Tarayıcıda elle denendi (geliştirme sunucusu):** Bugün (390 px koyu, 1440 px açık), Besin ekle araması ("tavuk göğsü çiğ", "yoğurt" doğru sonuç veriyor; Türkçe ek/harf katlama çalışıyor), Besin ayrıntısı (114 g × 112 kcal/100 g = 128 kcal doğru), öğüne ekleme.
 
 ## Devam eden (kod yazıldı, doğrulanmadı)
@@ -25,7 +26,7 @@ Aşağıdakiler yazıldı ve tip denetiminden geçti ama ekranları henüz incel
 - Paket güncellenince günlükteki ilgili kayıtlar "kaynakta yeni değer var" diye işaretlenir; kullanıcı onaylarsa güncellenir.
 
 ## Eksik kalan
-- Birim testleri (hesap motoru altın değerleri, fast-check özellik testleri, doğrulama, barkod, depolama/yedek, CSV), Playwright uçtan uca testleri, axe erişilebilirlik testi.
+- Playwright uçtan uca testleri, axe erişilebilirlik testi; ekran bileşenleri için birim testleri.
 - Tüm ekranların 360/390/768/1440 × açık/koyu görsel incelemesi ve düzeltmeleri.
 - `scripts/data/update.mjs` (indir + yeniden üret + değişiklik raporu tek komut) yazılmadı; şimdilik `data:usda` ve `data:off` ayrı çalışıyor. `docs/data-quality.md`, `docs/sources.md`, 50 kayıtlık kaynak karşılaştırması yapılmadı.
 - 5–19 yaş DSÖ VKİ persentil tabloları eklenmedi; bu yaşta yalnızca not gösteriliyor.
@@ -43,7 +44,7 @@ Aşağıdakiler yazıldı ve tip denetiminden geçti ama ekranları henüz incel
 ## Test sonuçları
 - tsc: 0 hata.
 - Veri hattı: USDA 13.648 kayıt (1 ret), OFF 5.492 ürün (437 ret).
-- Birim/E2E: henüz yok.
+- Vitest: 41/41 geçti (2 dosya). E2E: henüz yok.
 
 ## Karar günlüğü
 - **Enerji üst sınırı 905 kcal:** USDA saf yağlarda 9,02 katsayısıyla 902 kcal yazıyor; sınırın amacı kJ/kcal karışıklığını yakalamak. 900'de kalsaydı zeytinyağı, tereyağı yağı vb. reddedilecekti.

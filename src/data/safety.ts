@@ -48,12 +48,12 @@ export const DAILY_KEEP = 14;
 export const OPERATION_KEEP = 5;
 
 export async function gzip(text: string): Promise<Uint8Array> {
-  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
+  const stream = new Response(text).body!.pipeThrough(new CompressionStream("gzip"));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
 export async function gunzip(data: Uint8Array): Promise<string> {
-  const stream = new Blob([data as BlobPart]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const stream = new Response(data as BodyInit).body!.pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).text();
 }
 
