@@ -273,7 +273,7 @@ export function Segmented<T extends string>({ value, onChange, options, label, s
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={cx("flex-1 rounded-full font-semibold transition-colors", size === "sm" ? "h-8 px-3 text-[12.5px]" : "h-10 px-3 text-[13.5px]", value === o.value ? "bg-surface text-ink shadow-[var(--shadow)]" : "text-ink-3 hover:text-ink-2")}
+          className={cx("flex-1 whitespace-nowrap rounded-full font-semibold transition-colors", size === "sm" ? "h-8 px-2 text-[12.5px]" : "h-10 px-2.5 text-[13.5px]", value === o.value ? "bg-surface text-ink shadow-[var(--shadow)]" : "text-ink-3 hover:text-ink-2")}
         >
           {o.label}
         </button>
