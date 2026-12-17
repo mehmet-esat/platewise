@@ -36,7 +36,7 @@ function useStorage() {
   return info;
 }
 
-const mb = (b: number | null) => (b == null ? "—" : `${(b / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} MB`);
+const mb = (b: number | null) => (b == null ? "—" : b < 1e6 ? `${Math.max(1, Math.round(b / 1e3)).toLocaleString("tr-TR")} KB` : `${(b / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} MB`);
 
 export function BackupPage() {
   const settings = useSettings();

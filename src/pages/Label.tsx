@@ -169,7 +169,7 @@ export function LabelPage({ id: rawId }: { id?: string }) {
               <Segmented label="Tablonun bazı" size="sm" value={form.per} onChange={(v) => set("per", v)} options={[{ value: "100", label: `100 ${form.basis} başına` }, { value: "serving", label: "Porsiyon başına" }]} />
             </div>
             {form.per === "serving" && <NumberField label="Porsiyon miktarı" unit={form.basis} value={form.servingAmount} onChange={(v) => set("servingAmount", v)} min={0.1} max={5000} hint={`Değerler kaydedilirken 100 ${form.basis} başına çevrilir.`} />}
-            <div className="grid grid-cols-[1fr_auto] items-end gap-2">
+            <div className="grid grid-cols-[minmax(0,1fr)_104px] items-end gap-2">
               <NumberField label="Enerji" unit={form.energyUnit === "kj" ? "kJ" : "kcal"} value={form.energy} onChange={(v) => set("energy", v)} max={form.energyUnit === "kj" ? 4000 : 950} required />
               <Segmented label="Enerji birimi" size="sm" value={form.energyUnit} onChange={(v) => set("energyUnit", v)} options={[{ value: "kcal", label: "kcal" }, { value: "kj", label: "kJ" }]} />
             </div>

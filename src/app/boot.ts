@@ -13,7 +13,15 @@ export interface BootResult {
   error?: string;
 }
 
-export async function boot(): Promise<BootResult> {
+let once: Promise<BootResult> | null = null;
+
+/** Bir kez çalışır (geliştirmede StrictMode etkileri iki kez çağırsa da anlık görüntü yinelenmez). */
+export function boot(): Promise<BootResult> {
+  once ??= runBoot();
+  return once;
+}
+
+async function runBoot(): Promise<BootResult> {
   const res: BootResult = { persisted: null, purged: 0, flagged: 0, autoBackup: "skipped" };
   try {
     await db().open();

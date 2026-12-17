@@ -131,7 +131,7 @@ export default function ProgressPage() {
       {tab === "food" ? (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <ChartCard title="Enerji" sub={`kcal, ${per}`} table={{ head: ["Dönem", "kcal"], rows: buckets.filter((b) => b.kcal != null).map((b) => [b.label, fmtKcal(b.kcal)]) }}>
-            <BarChart data={buckets} margin={{ top: 6, right: 4, left: -12, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
+            <BarChart data={buckets} margin={{ top: 6, right: 4, left: 0, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...AXIS} interval={tick} />
               <YAxis {...AXIS} width={44} />
@@ -150,7 +150,7 @@ export default function ProgressPage() {
             ]}
             table={{ head: ["Dönem", "Protein", "Karb.", "Yağ", "Lif"], rows: buckets.filter((b) => b.kcal != null).map((b) => [b.label, fmtG(b.protein), fmtG(b.carbs), fmtG(b.fat), fmtG(b.fiber)]) }}
           >
-            <LineChart data={buckets} margin={{ top: 6, right: 8, left: -12, bottom: 0 }}>
+            <LineChart data={buckets} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...AXIS} interval={tick} />
               <YAxis {...AXIS} width={44} />
@@ -161,7 +161,7 @@ export default function ProgressPage() {
             </LineChart>
           </ChartCard>
           <ChartCard title="Su" sub={`ml, ${period === "month" ? "günlük" : "aylık ortalama (kayıtlı günlerde)"}`} table={{ head: ["Dönem", "ml"], rows: buckets.filter((b) => b.water != null).map((b) => [b.label, fmtInt(Math.round(b.water!))]) }}>
-            <BarChart data={buckets} margin={{ top: 6, right: 4, left: -12, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
+            <BarChart data={buckets} margin={{ top: 6, right: 4, left: 0, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...AXIS} interval={tick} />
               <YAxis {...AXIS} width={44} />
@@ -177,7 +177,7 @@ export default function ProgressPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <ChartCard title="Egzersiz süresi" sub={`dakika, ${period === "month" ? "günlük" : "aylık toplam"}`} table={{ head: ["Dönem", "dk"], rows: buckets.filter((b) => b.minutes > 0).map((b) => [b.label, fmtInt(b.minutes)]) }}>
-            <BarChart data={buckets} margin={{ top: 6, right: 4, left: -12, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
+            <BarChart data={buckets} margin={{ top: 6, right: 4, left: 0, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...AXIS} interval={tick} />
               <YAxis {...AXIS} width={44} />
@@ -186,7 +186,7 @@ export default function ProgressPage() {
             </BarChart>
           </ChartCard>
           <ChartCard title="Antrenman hacmi" sub={`kg (tekrar × ağırlık), ${period === "month" ? "günlük" : "aylık toplam"}`} table={{ head: ["Dönem", "kg"], rows: buckets.filter((b) => b.volume > 0).map((b) => [b.label, fmtInt(Math.round(b.volume))]) }}>
-            <BarChart data={buckets} margin={{ top: 6, right: 4, left: -4, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
+            <BarChart data={buckets} margin={{ top: 6, right: 4, left: 0, bottom: 0 }} barCategoryGap={period === "month" ? 2 : 6}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...AXIS} interval={tick} />
               <YAxis {...AXIS} width={52} />
