@@ -1,6 +1,6 @@
 # Tabak — İlerleme
 
-Son güncelleme: 17.12.2026 20:00. Plan: `../plans/02-Beslenme-Plan.md`.
+Son güncelleme: 17.12.2026 20:20. Plan: `../plans/02-Beslenme-Plan.md`.
 
 ## Tamamlanan (testle doğrulandı, ekranı incelendi)
 - **Veri hattı (USDA):** `npm run data:usda` → `public/data/usda-foundation.json` (424), `usda-srlegacy.json` (7.793), `usda-fndds.json` (5.431; 1 ret: "Milk, human", hiçbir değer yok). Manifestte SHA-256, kayıt/ret sayısı, lisans, sürüm.
@@ -20,15 +20,19 @@ Son güncelleme: 17.12.2026 20:00. Plan: `../plans/02-Beslenme-Plan.md`.
 - **Çevrimdışı kurulum (PWA):** üretim derlemesi + E2E: service worker 28 dosyayı (veri paketleri dahil, 7,8 MB) önbelleğe alır; internet kesikken uygulama açılır ve arama çalışır. Manifest Türkçe, 192/512 simge, `standalone`.
 - **Ekranlar (14):** Bugün, Besin ekle, Geçmiş, Menü, Ayarlar, Yedekleme, Tariflerim, Yeni tarif, Aktivite, Aktivite ekle, İlerleme, Vücut, Etiketten gir, Barkod. E2E her biri 360/768/1440 px × açık/koyu temada örnek veriyle açılır: yatay taşma yok, axe "ciddi/kritik" ihlal yok. 360 px açık/koyu ve 1440 px açık ekran görüntüleri tek tek incelendi.
 
+- **5–19 yaş VKİ:** DSÖ 2007 VKİ-yaş referansı (resmî xlsx → `src/core/who-bmi-lms.ts`, `scripts/data/build-who.py`), LMS z-skoru, |z|>3 için DSÖ düzeltmesi, persentil, nötr DSÖ aralık adı, isteğe bağlı doğum ayı (yoksa yaş yaklaşık ve bu belirtilir), cinsiyet seçilmemişse açıklama. Birim + E2E, ekran incelendi (12 yaş 11 ay, VKİ 17,8 → persentil 43, z −0,2).
+- **Barkod kamerası:** sahte kamera (Chromium `--use-file-for-fake-video-capture`, `scripts/make-barcode-fixture.mjs` ile üretilen EAN-13 görüntüsü) üzerinden yerel zxing-wasm okuyor, Türkiye paketindeki ürün açılıyor. Geçersiz kontrol hanesi ekran okuyucuya duyurulur.
+- **Canlı OFF sorgusu:** taklit sunucuyla E2E (bulunur, önbelleğe alınır, ikinci aramada istek gitmez, kişisel veri gönderilmez; bulunamayan barkod etiket formuna yönlendirilir). Gerçek API bir ürünle denendi, alanlar taklitle aynı.
+- **OFF "Güncel mi?" karşılaştırması** ve **paket güncellenince kaydın işaretlenmesi → "Yeni değeri uygula"**: E2E.
+- **Otomatik yedek klasörü:** tarayıcının özel test alanıyla (OPFS) E2E: ilk yedek yazılır, dosya doğrulamadan geçer, aynı gün ikinci kez yazılmaz, "Kapat" klasörü unutur ve dosyaya dokunmaz.
+- **Hızlı kcal, önceki günü/dünkü öğünü kopyala, favoriler:** E2E.
+- **İlerleme ve Vücut grafikleri:** 90 günlük veriyle 30 gün / 12 ay / egzersiz görünümleri açık ve koyu temada incelendi. Seyrek kilo ölçümlerinde çizgi noktaları birleştirir; makro çizgisi kayıt tutulmayan günleri bilerek boş bırakır.
+
 ## Devam eden (kod yazıldı, kısmen doğrulandı)
-- **Barkod okuma:** yerel zxing-wasm (CDN yok), sıra: kendi etiketim → OFF Türkiye paketi → OFF önbelleği → OFF canlı sorgu (dakikada 15) → bulunamazsa etiket formu. Ekran incelendi, barkod ayrıştırma birim testli; kamera ile okuma ve canlı OFF sorgusu otomatik testte denenmedi.
-- **OFF ürününde "güncel mi" karşılaştırması**, paket güncellenince günlükteki kayıtları "kaynakta yeni değer var" diye işaretleme: kod var, E2E yok.
-- **Otomatik yedek klasörü** (File System Access): klasör seçme penceresi otomatik testte açılamaz; elle denenmedi.
-- **İlerleme grafikleri:** tek günlük veriyle görüntülendi; çok günlük/12 aylık görünüm incelenmedi.
-- **Hızlı kcal, dünü/öğünü kopyala, favoriler:** kopyalama birim testli; ekranda elle denenmedi.
+- **Otomatik yedek izni:** tarayıcı yeniden açıldığında gerçek bir klasör için izin isteme adımı ("İzin ver ve yedekle") otomatik testte denenemez (OPFS izni hep verilidir). Kurulumda kullanıcıyla denenecek.
+- **Gerçek kamera:** sahte kamerayla doğrulandı; telefon kamerasıyla N13'te denenecek.
 
 ## Eksik kalan
-- 5–19 yaş DSÖ VKİ persentil tabloları eklenmedi; bu yaşta yalnızca not gösteriliyor, yetişkin sınıfı gösterilmiyor.
 - 50 kayıtlık bağımsız kaynak karşılaştırması (plan §veri doğrulama) yapılmadı.
 - N13: bilgisayara ve telefona kurulum kullanıcıyla birlikte yapılacak.
 
