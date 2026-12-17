@@ -42,7 +42,7 @@ export function SettingsPage() {
             <NumberField label="Doğum yılı" value={s.birthYear} onChange={num("birthYear")} min={1900} max={year} />
             <NumberField label="Boy" unit="cm" value={s.heightCm} onChange={num("heightCm")} min={50} max={250} />
           </div>
-          <Segmented label="Cinsiyet" size="sm" value={s.sex ?? "none"} onChange={(v) => setSetting("sex", v === "none" ? null : (v as "female" | "male"))} options={[{ value: "none", label: "Belirtmek istemiyorum" }, { value: "female", label: "Kadın" }, { value: "male", label: "Erkek" }]} />
+          <Segmented label="Cinsiyet" size="sm" value={s.sex ?? "none"} onChange={(v) => setSetting("sex", v === "none" ? null : (v as "female" | "male"))} options={[{ value: "none", label: "Belirtilmedi" }, { value: "female", label: "Kadın" }, { value: "male", label: "Erkek" }]} />
           <Switch label="VKİ kartını göster" checked={s.showBmi} onChange={(v) => setSetting("showBmi", v)} hint="Kapatırsanız Vücut sayfasında VKİ hiç gösterilmez." />
         </Section>
 
