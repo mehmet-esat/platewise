@@ -155,7 +155,7 @@ export function BarcodePage() {
       </Card>
       {phase.kind === "error" && (
         <div className="mt-3 flex flex-col gap-2">
-          <Notice tone="warn">{phase.text}</Notice>
+          <Notice tone="warn" live>{phase.text}</Notice>
           {phase.code && (
             <Button variant="primary" onClick={() => go(`/etiket/yeni?${pass({ barkod: phase.code! })}`, { replace: true })}>
               Etiketi gir

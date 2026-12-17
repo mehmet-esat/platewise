@@ -183,11 +183,11 @@ export function ConfidenceCard({ c, extra, action }: { c: Confidence; extra?: Re
   );
 }
 
-export function Notice({ tone = "info", children, title }: { tone?: "info" | "warn" | "error" | "ok"; children: ReactNode; title?: string }) {
+export function Notice({ tone = "info", children, title, live = false }: { tone?: "info" | "warn" | "error" | "ok"; children: ReactNode; title?: string; live?: boolean }) {
   const Icon = tone === "warn" || tone === "error" ? AlertTriangle : tone === "ok" ? Check : Info;
   const cls = tone === "warn" ? "bg-warn-soft text-warn" : tone === "error" ? "bg-danger-soft text-danger" : tone === "ok" ? "bg-ok-soft text-ok" : "bg-accent-soft text-accent-ink";
   return (
-    <div className={cx("flex gap-2.5 rounded-[var(--radius-inner)] p-3 text-[13px] leading-5", cls)} role={tone === "error" ? "alert" : undefined}>
+    <div className={cx("flex gap-2.5 rounded-[var(--radius-inner)] p-3 text-[13px] leading-5", cls)} role={tone === "error" || live ? "alert" : undefined}>
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
       <div className="min-w-0">
         {title && <div className="font-semibold">{title}</div>}
