@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Web içeriği gelene kadar görünen zemin: uygulamanın açık tema zemini -->
+    <color name="tabak_window">#EDF2FA</color>
+    <color name="tabak_splash">#1C45E4</color>
+</resources>

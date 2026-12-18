@@ -86,8 +86,9 @@ export function TodayPage() {
     const rows = await db().entries.where("date").between(addDays(day, -27), day, true, true).toArray();
     return new Set(rows.filter((e) => !e.deletedAt).map((e) => e.date)).size;
   }, [day]);
-  if (!entries) return null;
-  const groups = groupMeals(entries);
+  // Kayıtlar okunurken üst alan hemen çizilir; yalnızca öğün listesi beklenir.
+  const loading = !entries;
+  const groups = groupMeals(entries ?? []);
   const logged = groups.filter((g) => g.list.length);
   const last = groups.at(-1)!;
   return (
@@ -154,7 +155,7 @@ export function TodayPage() {
           ))}
         </div>
         <div className="tab-panel" key={tab} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
-          {tab === "meals" && (
+          {tab === "meals" && !loading && (
             <>
               {totals.kcal.missing > 0 && <p className="text-xs text-warn">{totals.kcal.missing} kayıtta enerji bilgisi eksik.</p>}
               {missing.length > 0 && <p className="flex gap-1.5 text-xs text-ink-2"><AlertCircle size={15} className="shrink-0" />Eksik değerler · {missing.map((m) => `${m.label} (${totals[m.key].missing})`).join(", ")}</p>}
@@ -164,7 +165,7 @@ export function TodayPage() {
                   <Plus className="size-4" aria-hidden /> Yeni ara öğün
                 </a>
               )}
-              {entries.length === 0 && (
+              {entries!.length === 0 && (
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                   <Button variant="primary" onClick={() => go(`/ekle?gun=${day}`)}><Wheat size={16} /> Besin ekle</Button>
                   {!!yesterdayCount && (

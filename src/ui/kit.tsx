@@ -254,7 +254,7 @@ export function Sheet({ open, onClose, title, children, footer, wide }: { open: 
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={title}
       className={cx(
-        "m-0 mt-auto w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-[rgba(7,13,40,0.5)] backdrop:backdrop-blur-[2px] sm:m-auto",
+        "m-0 mt-auto w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-[rgba(7,13,40,0.5)] sm:m-auto",
         wide ? "sm:max-w-2xl" : "sm:max-w-lg",
       )}
     >

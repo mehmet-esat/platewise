@@ -5,7 +5,7 @@
   --top: max(14px, calc(env(safe-area-inset-top) + 8px));
   --hero-sky: linear-gradient(180deg, #1c45e4 0%, #2f62ff 34%, #6f95ff 60%, #bfd0ff 80%, var(--bg) 100%);
   --hero-ink: #ffffff;
-  --hero-glass: rgba(255, 255, 255, 0.58);
+  --hero-glass: rgba(255, 255, 255, 0.7);
   --hero-glass-edge: rgba(255, 255, 255, 0.85);
   --hero-glass-ink: #0d1b3e;
   --hero-glass-ink-2: #3a4a6b;
@@ -17,7 +17,7 @@
 
 [data-theme="dark"] {
   --hero-sky: linear-gradient(180deg, #1d3fd0 0%, #1b36a6 32%, #16296f 58%, #0d1838 80%, var(--bg) 100%);
-  --hero-glass: rgba(170, 195, 255, 0.09);
+  --hero-glass: rgba(170, 195, 255, 0.11);
   --hero-glass-edge: rgba(190, 210, 255, 0.16);
   --hero-glass-ink: #eef3ff;
   --hero-glass-ink-2: #c3cde5;
@@ -41,7 +41,7 @@
   background: var(--hero-sky);
 }
 
-/* Üstten yayılan halkalar: ekranın tepesinden sürekli, yavaş dalgalar */
+/* Üstten yayılan halkalar: ekranın tepesinden çıkan sabit eş merkezli çizgiler */
 .ripples {
   position: absolute;
   z-index: -1;
@@ -56,26 +56,15 @@
   position: absolute;
   left: 50%;
   top: -40px;
-  width: 1300px;
-  height: 1300px;
-  margin: -650px 0 0 -650px;
   border-radius: 50%;
-  border: 2px solid var(--hero-ring);
-  opacity: 0;
-  transform: scale(0.05);
-  animation: ripple 12s linear infinite;
-  will-change: transform, opacity;
+  border: 1.5px solid var(--hero-ring);
+  transform: translateX(-50%) translateY(-50%);
 }
-.ripples span:nth-child(2) { animation-delay: -2.4s; }
-.ripples span:nth-child(3) { animation-delay: -4.8s; }
-.ripples span:nth-child(4) { animation-delay: -7.2s; }
-.ripples span:nth-child(5) { animation-delay: -9.6s; }
-@keyframes ripple {
-  0% { transform: scale(0.05); opacity: 0; }
-  10% { opacity: 1; }
-  70% { opacity: 0.7; }
-  100% { transform: scale(1); opacity: 0; }
-}
+.ripples span:nth-child(1) { width: 240px; height: 240px; opacity: 0.95; }
+.ripples span:nth-child(2) { width: 480px; height: 480px; opacity: 0.8; }
+.ripples span:nth-child(3) { width: 740px; height: 740px; opacity: 0.65; }
+.ripples span:nth-child(4) { width: 1010px; height: 1010px; opacity: 0.5; }
+.ripples span:nth-child(5) { width: 1300px; height: 1300px; opacity: 0.38; }
 
 .hero > *,
 .day-log > * {
@@ -185,12 +174,12 @@
   animation: swapBack 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes swapNext {
-  from { opacity: 0; transform: translateX(28px) scale(0.96); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateX(28px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes swapBack {
-  from { opacity: 0; transform: translateX(-28px) scale(0.96); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateX(-28px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 .figure-nav:active {
   transform: scale(0.9);
@@ -301,8 +290,6 @@
   color: var(--hero-glass-ink-2);
   background: var(--hero-glass);
   box-shadow: inset 0 0 0 1px var(--hero-glass-edge), 0 10px 24px -16px rgba(13, 40, 140, 0.45);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
 }
 .macro-panel strong {
   font-size: clamp(17px, 5vw, 21px);
@@ -658,9 +645,7 @@
 
 .picker-scrim {
   animation: fadeIn 0.25s ease both;
-  background: rgba(7, 13, 40, 0.62);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(7, 13, 40, 0.8);
 }
 .method-list {
   position: fixed;
@@ -768,8 +753,8 @@
   animation: coverIn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes coverIn {
-  from { transform: translate(-50%, -50%) scale(1.2); filter: saturate(0.7) brightness(1.1); }
-  to { transform: translate(-50%, -50%) scale(1.06); filter: none; }
+  from { transform: translate(-50%, -50%) scale(1.2); }
+  to { transform: translate(-50%, -50%) scale(1.06); }
 }
 .meal-cover::after {
   content: "";
@@ -797,10 +782,8 @@
   height: 42px;
   border-radius: 50%;
   color: white;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(8, 20, 60, 0.34);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 .cover-bar :focus-visible {
   outline-color: white;
@@ -1028,18 +1011,6 @@
 }
 dialog[open]::backdrop {
   animation: fadeIn 0.25s ease both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ripples span {
-    animation: none !important;
-    opacity: 0.6;
-  }
-  .ripples span:nth-child(1) { transform: scale(0.22); }
-  .ripples span:nth-child(2) { transform: scale(0.38); }
-  .ripples span:nth-child(3) { transform: scale(0.54); }
-  .ripples span:nth-child(4) { transform: scale(0.7); }
-  .ripples span:nth-child(5) { transform: scale(0.86); }
 }
 
 /* ---------- Geniş ekran ---------- */
