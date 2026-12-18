@@ -9,7 +9,7 @@
   --hero-glass-edge: rgba(255, 255, 255, 0.85);
   --hero-glass-ink: #0d1b3e;
   --hero-glass-ink-2: #3a4a6b;
-  --hero-ring: rgba(255, 255, 255, 0.16);
+  --hero-ring: rgba(255, 255, 255, 0.3);
   --fab: #0d1b3e;
   --fab-ink: #ffffff;
   --column-fill: linear-gradient(180deg, #c3d3ff, #e4ebff);
@@ -21,7 +21,7 @@
   --hero-glass-edge: rgba(190, 210, 255, 0.16);
   --hero-glass-ink: #eef3ff;
   --hero-glass-ink-2: #c3cde5;
-  --hero-ring: rgba(190, 210, 255, 0.12);
+  --hero-ring: rgba(190, 210, 255, 0.2);
   --fab: #2d5bff;
   --fab-ink: #ffffff;
   --column-fill: linear-gradient(180deg, #2c45a0, #1a2a57);
@@ -41,24 +41,40 @@
   background: var(--hero-sky);
 }
 
-/* Eş merkezli halkalar: büyük sayının etrafında yörünge çizgileri */
-.hero::before {
-  content: "";
+/* Üstten yayılan halkalar: ekranın tepesinden sürekli, yavaş dalgalar */
+.ripples {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 210px,
-    transparent 0 118px,
-    var(--hero-ring) 119px 120px,
-    transparent 121px 196px,
-    var(--hero-ring) 197px 198px,
-    transparent 199px 286px,
-    var(--hero-ring) 287px 288px,
-    transparent 289px
-  );
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 85%);
-  mask-image: linear-gradient(180deg, #000 55%, transparent 85%);
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 32% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, #000 48%, transparent 90%);
+  mask-image: linear-gradient(180deg, #000 48%, transparent 90%);
+}
+.ripples span {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  width: 1300px;
+  height: 1300px;
+  margin: -650px 0 0 -650px;
+  border-radius: 50%;
+  border: 2px solid var(--hero-ring);
+  opacity: 0;
+  transform: scale(0.05);
+  animation: ripple 12s linear infinite;
+  will-change: transform, opacity;
+}
+.ripples span:nth-child(2) { animation-delay: -2.4s; }
+.ripples span:nth-child(3) { animation-delay: -4.8s; }
+.ripples span:nth-child(4) { animation-delay: -7.2s; }
+.ripples span:nth-child(5) { animation-delay: -9.6s; }
+@keyframes ripple {
+  0% { transform: scale(0.05); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 0.7; }
+  100% { transform: scale(1); opacity: 0; }
 }
 
 .hero > *,
@@ -112,15 +128,29 @@
   font-size: 15px;
   font-weight: 600;
 }
-.week button.selected {
+.week-days {
+  position: relative;
+  animation: fadeIn 0.35s ease both;
+}
+.day-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc((100% - 24px) / 7);
+  height: 60px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.2);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 8px 18px -10px rgba(6, 22, 90, 0.6);
+  transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+.week button:active {
+  transform: scale(0.94);
 }
 .week button.selected .weekday {
   opacity: 1;
 }
 .week button:not(.selected):hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
 }
 .week .future {
   opacity: 0.74;
@@ -147,6 +177,23 @@
 .figure-nav:hover {
   color: white;
   background: rgba(255, 255, 255, 0.12);
+}
+.figure[data-dir="next"] {
+  animation: swapNext 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.figure[data-dir="back"] {
+  animation: swapBack 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes swapNext {
+  from { opacity: 0; transform: translateX(28px) scale(0.96); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes swapBack {
+  from { opacity: 0; transform: translateX(-28px) scale(0.96); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.figure-nav:active {
+  transform: scale(0.9);
 }
 .figure {
   display: flex;
@@ -279,6 +326,7 @@
   margin-top: 8px;
 }
 .macro-meter div {
+  transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   height: 100%;
   border-radius: inherit;
   background: var(--accent);
@@ -305,6 +353,7 @@
 }
 
 .tabs {
+  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -320,17 +369,42 @@
   color: var(--ink-2);
   transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
+.tabs button {
+  position: relative;
+}
 .tabs button[aria-selected="true"] {
   font-weight: 600;
   color: var(--ink);
+}
+.tab-thumb {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 999px;
   background: var(--surface);
   box-shadow: 0 1px 2px rgba(13, 27, 62, 0.08), 0 6px 14px -8px rgba(29, 67, 209, 0.3);
+  transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1);
 }
 [data-theme="dark"] .tabs {
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
 }
-[data-theme="dark"] .tabs button[aria-selected="true"] {
+.seg-thumb {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+[data-theme="dark"] .seg-thumb {
+  background: var(--surface-3);
+}
+[data-theme="dark"] .tab-thumb {
   background: var(--surface-3);
   box-shadow: none;
 }
@@ -342,6 +416,10 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+.tab-panel > * {
+  animation: riseIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
 }
 
 /* Öğün kartı */
@@ -407,6 +485,12 @@
 }
 .meal-items li + li a {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent);
+}
+.meal-items a {
+  transition: background-color 0.2s, transform 0.15s;
+}
+.meal-items a:active {
+  transform: scale(0.985);
 }
 .meal-items a:hover {
   background: color-mix(in srgb, var(--surface) 70%, transparent);
@@ -484,6 +568,12 @@
   background: var(--surface);
   box-shadow: var(--shadow);
 }
+.progress-link {
+  transition: background-color 0.2s, transform 0.15s;
+}
+.progress-link:active {
+  transform: scale(0.985);
+}
 .progress-link:hover {
   background: var(--surface-2);
 }
@@ -518,7 +608,14 @@
 .dock a[aria-current="page"] {
   color: var(--ink);
 }
+.dock a {
+  transition: color 0.2s, transform 0.15s;
+}
+.dock a:active {
+  transform: scale(0.88);
+}
 .dock a[aria-current="page"]::after {
+  animation: dotIn 0.35s cubic-bezier(0.3, 1.5, 0.4, 1) both;
   content: "";
   position: absolute;
   bottom: 11px;
@@ -537,10 +634,16 @@
   color: var(--fab-ink);
   background: var(--fab);
   box-shadow: 0 14px 28px -10px rgba(13, 27, 62, 0.6), 0 0 0 5px var(--bg);
-  transition: transform 0.15s;
+  transition: transform 0.2s, background-color 0.25s;
+}
+.dock-fab svg {
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+.dock-fab[aria-expanded="true"] svg {
+  transform: rotate(135deg);
 }
 .dock-fab:active {
-  transform: scale(0.95);
+  transform: scale(0.92);
 }
 .dock.choosing {
   background: transparent;
@@ -554,6 +657,7 @@
 }
 
 .picker-scrim {
+  animation: fadeIn 0.25s ease both;
   background: rgba(7, 13, 40, 0.62);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -661,6 +765,11 @@
   width: max(100%, var(--cover-h));
   aspect-ratio: 1;
   transform: translate(-50%, -50%) scale(1.06);
+  animation: coverIn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes coverIn {
+  from { transform: translate(-50%, -50%) scale(1.2); filter: saturate(0.7) brightness(1.1); }
+  to { transform: translate(-50%, -50%) scale(1.06); filter: none; }
 }
 .meal-cover::after {
   content: "";
@@ -697,6 +806,7 @@
   outline-color: white;
 }
 .meal-caption {
+  animation: riseIn 0.6s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   position: absolute;
   inset-inline: var(--gutter);
   bottom: 52px;
@@ -722,6 +832,10 @@
   line-height: 1.12;
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 .meal-caption .amount {
   text-align: right;
@@ -739,6 +853,7 @@
   opacity: 0.88;
 }
 .meal-body {
+  animation: sheetUp 0.6s 0.05s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   position: relative;
   margin-top: -32px;
   padding: 24px var(--gutter) 40px;
@@ -798,8 +913,12 @@
   inset: auto 0 0;
   border-radius: 16px 16px 0 0;
   background: var(--column-fill);
+  transform-origin: bottom;
+  animation: growUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.macro-columns li:nth-child(2) .fill { animation-delay: 0.08s; }
+.macro-columns li:nth-child(3) .fill { animation-delay: 0.16s; }
 .macro-columns .name {
   font-size: 13px;
   font-weight: 600;
@@ -833,6 +952,19 @@
   border-radius: 18px;
   text-align: left;
 }
+.ingredients li {
+  animation: riseIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ingredients li:nth-child(1) { animation-delay: 0.25s; }
+.ingredients li:nth-child(2) { animation-delay: 0.3s; }
+.ingredients li:nth-child(3) { animation-delay: 0.35s; }
+.ingredients li:nth-child(n + 4) { animation-delay: 0.4s; }
+.ingredients button {
+  transition: background-color 0.2s, transform 0.15s;
+}
+.ingredients button:active {
+  transform: scale(0.985);
+}
 .ingredients button:hover {
   background: var(--surface-2);
 }
@@ -860,6 +992,54 @@
 }
 .food-detail .meal-caption .amount {
   font-size: clamp(22px, 6vw, 28px);
+}
+
+/* ---------- Ortak hareketler ---------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheetUp {
+  from { transform: translateY(48px); }
+  to { transform: none; }
+}
+@keyframes growUp {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes dotIn {
+  from { transform: scale(0); }
+  to { transform: none; }
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in {
+  animation: pageIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.meal-card,
+.stat-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.sheet-panel {
+  animation: sheetUp 0.4s cubic-bezier(0.2, 0.9, 0.25, 1) both, fadeIn 0.25s ease both;
+}
+dialog[open]::backdrop {
+  animation: fadeIn 0.25s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripples span {
+    animation: none !important;
+    opacity: 0.6;
+  }
+  .ripples span:nth-child(1) { transform: scale(0.22); }
+  .ripples span:nth-child(2) { transform: scale(0.38); }
+  .ripples span:nth-child(3) { transform: scale(0.54); }
+  .ripples span:nth-child(4) { transform: scale(0.7); }
+  .ripples span:nth-child(5) { transform: scale(0.86); }
 }
 
 /* ---------- Geniş ekran ---------- */

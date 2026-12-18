@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { ChevronLeft, ChevronRight, Droplet, Minus, Plus, Dumbbell, Copy, Sunrise, Sun, Moon, Cookie, AlertCircle, ShieldCheck, CalendarDays, TrendingUp, Wheat, UserRound, Ellipsis } from "lucide-react";
 import { db, type Entry, type MealType } from "@/data/db.ts";
@@ -58,6 +58,7 @@ export function TodayPage() {
   const totals = useMemo(() => dayTotals(entries ?? []), [entries]);
   const { estimate } = useDailyReference(settings);
   const [slide, setSlide] = useState(0);
+  const [dir, setDir] = useState<"next" | "back">("next");
   const [tab, setTab] = useState<TabKey>(route.query.get("su") === "1" ? "water" : "meals");
   const trust = useMemo(() => {
     const list = entries ?? [];
@@ -92,6 +93,7 @@ export function TodayPage() {
   return (
     <div className="journal">
       <section className="hero" aria-label="Gün özeti">
+        <div className="ripples" aria-hidden><span /><span /><span /><span /><span /></div>
         <header className="hero-bar">
           <a className="hero-icon round" aria-label="Günlük hedefler ve ayarlar" href={href("/ayarlar")}><UserRound size={20} aria-hidden /></a>
           <h1>{isToday ? "Bugün" : relDay(day, today())}</h1>
@@ -99,12 +101,12 @@ export function TodayPage() {
         </header>
         <DayStrip day={day} onPick={setDay} />
         <div className="figure-row">
-          <button type="button" className="figure-nav" aria-label="Önceki özeti göster" onClick={() => setSlide((slide + slides.length - 1) % slides.length)}>
+          <button type="button" className="figure-nav" aria-label="Önceki özeti göster" onClick={() => { setDir("back"); setSlide((slide + slides.length - 1) % slides.length); }}>
             <ChevronLeft size={22} aria-hidden />
           </button>
-          <div className="figure" aria-live="polite">
+          <div className="figure" key={slide} data-dir={dir}>
             <div className="figure-value">
-              <strong className="num" data-testid={slide === 0 ? "day-kcal" : undefined}>{fmtKcal(shown.amount)}</strong>
+              <strong className="num" data-testid={slide === 0 ? "day-kcal" : undefined}><Tween value={shown.amount} /></strong>
               <span className="figure-unit">{shown.unit}</span>
             </div>
             <span className="figure-label">{shown.title}</span>
@@ -114,7 +116,7 @@ export function TodayPage() {
               </span>
             )}
           </div>
-          <button type="button" className="figure-nav" aria-label="Sonraki özeti göster" onClick={() => setSlide((slide + 1) % slides.length)}>
+          <button type="button" className="figure-nav" aria-label="Sonraki özeti göster" onClick={() => { setDir("next"); setSlide((slide + 1) % slides.length); }}>
             <ChevronRight size={22} aria-hidden />
           </button>
         </div>
@@ -136,6 +138,7 @@ export function TodayPage() {
           {!isToday && <Button variant="soft" size="sm" onClick={() => setDay(today())}>Bugüne dön</Button>}
         </div>
         <div className="tabs" role="tablist" aria-label="Günlük bölümleri">
+          <span className="tab-thumb" aria-hidden style={{ transform: `translateX(${TABS.findIndex((x) => x.key === tab) * 100}%)` }} />
           {TABS.map((t) => (
             <button key={t.key} type="button" role="tab" id={`tab-${t.key}`} aria-selected={tab === t.key} aria-controls={`panel-${t.key}`} tabIndex={tab === t.key ? 0 : -1}
               onClick={() => setTab(t.key)}
@@ -150,12 +153,12 @@ export function TodayPage() {
             </button>
           ))}
         </div>
-        <div className="tab-panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+        <div className="tab-panel" key={tab} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
           {tab === "meals" && (
             <>
               {totals.kcal.missing > 0 && <p className="text-xs text-warn">{totals.kcal.missing} kayıtta enerji bilgisi eksik.</p>}
               {missing.length > 0 && <p className="flex gap-1.5 text-xs text-ink-2"><AlertCircle size={15} className="shrink-0" />Eksik değerler · {missing.map((m) => `${m.label} (${totals[m.key].missing})`).join(", ")}</p>}
-              {groups.map((g) => <MealCard key={g.meal + g.slot} group={g} day={day} />)}
+              {groups.map((g, i) => <MealCard key={g.meal + g.slot} group={g} day={day} index={i} />)}
               {last.meal === "snack" && last.list.length > 0 && (
                 <a href={href(addPath(day, { ...last, slot: last.slot + 1 }))} className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-dashed border-line text-[13.5px] font-semibold text-ink-2 hover:bg-surface">
                   <Plus className="size-4" aria-hidden /> Yeni ara öğün
@@ -223,13 +226,14 @@ function DayStrip({ day, onPick }: { day: string; onPick: (d: string) => void })
       <button type="button" className="figure-nav -ml-3 shrink-0" aria-label="Önceki hafta" title="Önceki hafta" onClick={() => onPick(addDays(day, -7))}>
         <ChevronLeft className="size-[18px]" aria-hidden />
       </button>
-      <div className="grid flex-1 grid-cols-7 gap-1" role="group" aria-label="Hafta">
+      <div className="week-days grid flex-1 grid-cols-7 gap-1" key={start} role="group" aria-label="Hafta">
+        <span className="day-thumb" aria-hidden style={{ transform: `translateX(calc(${diffDays(day, start)} * (100% + 4px)))` }} />
         {days.map((d) => {
           const sel = d === day;
           const future = diffDays(d, t) > 0;
           return (
             <button key={d} type="button" onClick={() => onPick(d)} aria-pressed={sel}
-              className={cx("flex h-[60px] flex-col items-center justify-center gap-1 rounded-[16px] transition-colors", sel && "selected", future && !sel && "future")}>
+              className={cx("relative flex h-[60px] flex-col items-center justify-center gap-1 rounded-[16px] transition-colors", sel && "selected", future && !sel && "future")}>
               <span className="sr-only">{fmtDayLong(d)}</span>
               <span aria-hidden className="weekday capitalize">{fmtWeekday(d).replace(".", "")}</span>
               <span aria-hidden className="num">{parseDay(d).getDate()}</span>
@@ -245,7 +249,7 @@ function DayStrip({ day, onPick }: { day: string; onPick: (d: string) => void })
   );
 }
 
-function MealCard({ group: g, day }: { group: MealGroup; day: string }) {
+function MealCard({ group: g, day, index }: { group: MealGroup; day: string; index: number }) {
   const { meal, title } = g;
   const Icon = MEAL_ICON[meal];
   const total = dayTotals(g.list);
@@ -256,7 +260,7 @@ function MealCard({ group: g, day }: { group: MealGroup; day: string }) {
   );
   if (!g.list.length)
     return (
-      <section className="meal-card empty" aria-label={title}>
+      <section className="meal-card empty" aria-label={title} style={{ "--i": index } as CSSProperties}>
         <div className="meal-top">
           <span className="meal-icon"><Icon className="size-[19px]" aria-hidden /></span>
           <div className="min-w-0 flex-1">
@@ -268,7 +272,7 @@ function MealCard({ group: g, day }: { group: MealGroup; day: string }) {
       </section>
     );
   return (
-    <section className="meal-card" aria-label={title}>
+    <section className="meal-card" aria-label={title} style={{ "--i": index } as CSSProperties}>
       <div className="meal-top">
         <div className="min-w-0 flex-1">
           <h3>{title}</h3>
@@ -410,5 +414,34 @@ function WaterSheet({ open, onClose, day }: { open: boolean; onClose: () => void
       </div>
       <NumberField label="Miktar" unit="ml" value={ml} onChange={setMl} min={1} max={5000} />
     </Sheet>
+  );
+}
+
+const reduceMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Sayı değişince eski değerden yenisine kısa bir geçişle sayar. Ekran okuyucu yalnızca son değeri okur. */
+function Tween({ value, ms = 700 }: { value: number | null; ms?: number }) {
+  const [shown, setShown] = useState(value == null || reduceMotion() ? value : 0);
+  const from = useRef(shown ?? 0);
+  useEffect(() => {
+    if (value == null || reduceMotion()) { setShown(value); from.current = value ?? 0; return; }
+    const start = performance.now();
+    const a = from.current;
+    let raf = 0;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - start) / ms);
+      const v = a + (value - a) * (1 - Math.pow(1 - k, 3));
+      from.current = v;
+      setShown(v);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value, ms]);
+  return (
+    <>
+      <span aria-hidden>{fmtKcal(shown)}</span>
+      <span className="sr-only">{fmtKcal(value)}</span>
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CalendarDays, Dumbbell, Home, LineChart, Menu, Plus, ScanBarcode, Search, Settings, Droplet, Zap, ChefHat, Scale, DatabaseBackup, X } from "lucide-react";
+import { CalendarDays, Dumbbell, Home, LineChart, Menu, Plus, ScanBarcode, Search, Settings, Droplet, Zap, ChefHat, Scale, DatabaseBackup } from "lucide-react";
 import { go, href, useRoute } from "./router.ts";
 import { cx } from "@/ui/kit.tsx";
 import { useUi } from "./store.ts";
@@ -46,7 +46,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <p className="mt-auto px-3 text-[11.5px] leading-4 text-ink-3">Veriler yalnızca bu cihazda saklanır.</p>
       </aside>
       <main id="main" className={cx("mx-auto w-full min-w-0 max-w-[1180px] flex-1", !mealDetail && path !== "/" && "px-4 sm:px-6 lg:px-8", !mealDetail && (hideNav ? "pb-10" : "pb-32 lg:pb-12"))}>
-        {children}
+        <div key={path} className="page-in">{children}</div>
       </main>
       {!hideNav && <BottomNav path={path} fab={fab} setFab={setFab} />}
     </div>
@@ -97,7 +97,7 @@ function BottomNav({ path, fab, setFab }: { path: string; fab: boolean; setFab: 
           {tab("/gecmis", "Geçmiş", CalendarDays)}
           <div className="flex flex-1 justify-center">
             <button type="button" aria-label={fab ? "Ekle menüsünü kapat" : "Ekle"} aria-expanded={fab} aria-haspopup="menu" onClick={() => setFab(!fab)} className="dock-fab">
-              {fab ? <X className="size-6" /> : <Plus className="size-7" strokeWidth={2.2} />}
+              <Plus className="size-7" strokeWidth={2.2} aria-hidden />
             </button>
           </div>
           {tab("/aktivite", "Aktivite", Dumbbell)}

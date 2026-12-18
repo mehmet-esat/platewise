@@ -9,7 +9,7 @@ const tiles = [
   /^(yaban mersini|blueberries)\b/,
   /^(yogurt|yogurt sade|sade yogurt)\b/,
   /^(yumurta|egg|haslanmis yumurta)\b.*(haslan|boiled)|^haslanmis yumurta/,
-  /^(izgara tavuk|tavuk gogsu|chicken breast)\b(?!.*\b(cig|raw)\b)/,
+  /^(izgara tavuk|tavuk gogsu|chicken breast)\b(?!.*\b(cig|raw)\b)|^tavuk\b.*\bgogus\b(?!.*\b(cig|raw)\b)/,
   /^(pirinc|rice|beyaz pirinc)\b.*\b(pismis|cooked|pilav)/,
   /^(yesil mercimek|mercimek|lentils)\b.*\b(pismis|cooked)/,
   /^(elma|apples?)\b(?!.*\b(suyu|juice|sirkesi)\b)/,

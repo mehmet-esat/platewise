@@ -197,7 +197,10 @@ export function TextField({ label, value, onChange, placeholder, hint, autoFocus
 
 export function Segmented<T extends string>({ value, onChange, options, label, size = "md" }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[]; label: string; size?: "sm" | "md" }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-full bg-surface-2 p-1">
+    <div role="radiogroup" aria-label={label} className="relative flex rounded-full bg-surface-2 p-1">
+      {options.some((o) => o.value === value) && (
+        <span aria-hidden className="seg-thumb" style={{ width: `calc((100% - 8px) / ${options.length})`, transform: `translateX(${options.findIndex((o) => o.value === value) * 100}%)` }} />
+      )}
       {options.map((o) => (
         <button
           key={o.value}
@@ -205,7 +208,7 @@ export function Segmented<T extends string>({ value, onChange, options, label, s
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={cx("flex-1 whitespace-nowrap rounded-full font-semibold transition-colors", size === "sm" ? "h-8 px-2 text-[12.5px]" : "h-10 px-2.5 text-[13.5px]", value === o.value ? "bg-surface text-ink shadow-[var(--shadow)]" : "text-ink-3 hover:text-ink-2")}
+          className={cx("relative min-w-0 flex-1 basis-0 whitespace-nowrap rounded-full font-semibold transition-colors", size === "sm" ? "h-8 px-2 text-[12.5px]" : "h-10 px-2.5 text-[13.5px]", value === o.value ? "text-ink" : "text-ink-3 hover:text-ink-2")}
         >
           {o.label}
         </button>
@@ -251,12 +254,12 @@ export function Sheet({ open, onClose, title, children, footer, wide }: { open: 
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={title}
       className={cx(
-        "m-0 mt-auto w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-[rgba(20,15,28,0.45)] backdrop:backdrop-blur-[2px] sm:m-auto",
+        "m-0 mt-auto w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-[rgba(7,13,40,0.5)] backdrop:backdrop-blur-[2px] sm:m-auto",
         wide ? "sm:max-w-2xl" : "sm:max-w-lg",
       )}
     >
       {open && (
-        <div className="flex max-h-[88dvh] flex-col rounded-t-[28px] bg-surface shadow-[var(--shadow-lift)] sm:rounded-[28px]">
+        <div className="sheet-panel flex max-h-[88dvh] flex-col rounded-t-[28px] bg-surface shadow-[var(--shadow-lift)] sm:rounded-[28px]">
           <div className="flex items-center gap-2 px-5 pt-4 pb-2">
             <h2 className="min-w-0 flex-1 text-lg font-bold">{title}</h2>
             <IconButton label="Kapat" onClick={onClose} className="-mr-2">
