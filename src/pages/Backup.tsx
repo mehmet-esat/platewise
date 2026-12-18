@@ -6,23 +6,14 @@ import { safetyDb, SNAPSHOT_REASON_LABELS } from "@/data/safety.ts";
 import { listTrash, restoreDeleted, TRASH_DAYS, type TrashItem } from "@/data/repo.ts";
 import { autoBackupSupported, chooseBackupFolder, forgetBackupFolder, grantAndBackup } from "@/data/autobackup.ts";
 import { exportCsv } from "@/data/csv.ts";
+import { exportText } from "@/data/export.ts";
+import { Capacitor } from "@capacitor/core";
 import { fmtDateTime } from "@/core/date.ts";
 import { fmtInt } from "@/core/text.ts";
 import { errorToast, toast, useSettings } from "@/app/store.ts";
 import { Button, Card, Notice, PageHeader, Segmented, Sheet } from "@/ui/kit.tsx";
 
 const TABLE_LABELS: Record<string, string> = { entries: "Günlük kaydı", userFoods: "Kendi besini", recipes: "Tarif", water: "Su kaydı", activities: "Aktivite", templates: "Antrenman şablonu", exercises: "Özel egzersiz", body: "Vücut ölçüsü", settings: "Ayar" };
-
-export function downloadText(name: string, text: string, type = "application/json") {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
 
 function useStorage() {
   const [info, setInfo] = useState<{ persisted: boolean | null; usage: number | null; quota: number | null }>({ persisted: null, usage: null, quota: null });
@@ -39,6 +30,7 @@ function useStorage() {
 const mb = (b: number | null) => (b == null ? "—" : b < 1e6 ? `${Math.max(1, Math.round(b / 1e3)).toLocaleString("tr-TR")} KB` : `${(b / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} MB`);
 
 export function BackupPage() {
+  const native = Capacitor.isNativePlatform();
   const settings = useSettings();
   const storage = useStorage();
   const last = useLiveQuery(lastBackupAt, []);
@@ -48,19 +40,26 @@ export function BackupPage() {
   const [mode, setMode] = useState<RestoreMode>("merge");
   const [confirmSnap, setConfirmSnap] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [sharedAt, setSharedAt] = useState<string | null>(null);
 
   const download = async () => {
+    setBusy(true);
     try {
       const b = await buildBackup();
-      downloadText(backupFileName(), JSON.stringify(b));
+      const result = await exportText(backupFileName(), JSON.stringify(b));
+      if (result === "cancelled") return;
+      if (result === "shared") return setSharedAt(b.createdAt);
       await markBackedUp(b.createdAt);
       toast({ text: "Yedek dosyası indirildi." });
     } catch (e) {
       errorToast(e);
+    } finally {
+      setBusy(false);
     }
   };
 
   const pick = async (file: File) => {
+    setMode("merge");
     const v = await verifyBackup(await file.text());
     if (!v.ok) return errorToast(new Error(v.error));
     setPending({ backup: v.backup, preview: v.preview, name: file.name });
@@ -95,24 +94,24 @@ export function BackupPage() {
             <div className="min-w-0 text-[13.5px] leading-5">
               <div className="font-semibold">Son yedek: {last ? fmtDateTime(last) : "henüz alınmadı"}</div>
               <div className="text-ink-2">
-                Depolama {storage.persisted ? "kalıcı (tarayıcı kendiliğinden silmez)" : storage.persisted === false ? "kalıcı değil: tarayıcı yer açmak için silebilir" : "durumu bilinmiyor"} · kullanılan {mb(storage.usage)}
+                {native ? "Uygulama depolaması" : storage.persisted ? "Kalıcı depolama" : storage.persisted === false ? "Tarayıcı yer açmak için verileri silebilir" : "Depolama durumu bilinmiyor"} · kullanılan {mb(storage.usage)}
                 {storage.quota ? ` / ${mb(storage.quota)}` : ""}
               </div>
             </div>
           </div>
-          {(daysSince == null || daysSince >= 7) && <Notice tone="warn">{daysSince == null ? "Hiç yedek alınmadı." : `Son yedek ${daysSince} gün önce.`} Tarayıcı verileri silinirse kayıtlarınız da silinir; bir yedek dosyası indirin.</Notice>}
+          {(daysSince == null || daysSince >= 7) && <Notice tone="warn">{daysSince == null ? "Hiç yedek alınmadı." : `Son yedek ${daysSince} gün önce.`} {native ? "Uygulamayı kaldırırsanız kayıtlar da silinir. Yedeği güvendiğiniz bir konuma kaydedin." : "Tarayıcı verileri silinirse kayıtlarınız da silinir. Bir yedek dosyası indirin."}</Notice>}
           <div className="flex flex-wrap gap-2">
-            <Button variant="primary" onClick={download}>
-              <Download className="size-4" /> Yedeği indir
+            <Button variant="primary" onClick={download} disabled={busy}>
+              <Download className="size-4" /> {native ? "Yedeği paylaş" : "Yedeği indir"}
             </Button>
             <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-accent-soft px-5 text-sm font-semibold text-accent-ink">
               <Upload className="size-4" aria-hidden /> Yedekten geri yükle
-              <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => (e.target.files?.[0] && pick(e.target.files[0]), (e.target.value = ""))} />
+              <input type="file" accept={native ? "application/json" : "application/json,.json"} className="sr-only" onChange={(e) => (e.target.files?.[0] && pick(e.target.files[0]).catch(errorToast), (e.target.value = ""))} />
             </label>
           </div>
         </Card>
 
-        <Card className="flex flex-col gap-3 p-4 sm:p-5">
+        {!native && <Card className="flex flex-col gap-3 p-4 sm:p-5">
           <h2 className="text-[16px] font-bold">Otomatik yedek klasörü</h2>
           {!autoBackupSupported() ? (
             <p className="text-[13px] text-ink-3">Bu tarayıcı klasöre yazmayı desteklemiyor (Chrome ya da Edge masaüstünde çalışır). Yedek dosyasını elle indirin.</p>
@@ -138,7 +137,7 @@ export function BackupPage() {
               </Button>
             </>
           )}
-        </Card>
+        </Card>}
 
         <Card className="flex flex-col gap-3 p-4 sm:p-5">
           <div className="flex items-center gap-2">
@@ -196,7 +195,7 @@ export function BackupPage() {
           <p className="text-[12.5px] text-ink-3">Excel'de açılabilen CSV dosyaları (UTF-8, Türkçe karakterler korunur).</p>
           <div className="flex flex-wrap gap-2">
             {(["entries", "daily", "activities", "body"] as const).map((k) => (
-              <Button key={k} size="sm" variant="outline" onClick={() => exportCsv(k).then(([name, text]) => downloadText(name, text, "text/csv;charset=utf-8")).catch(errorToast)}>
+              <Button key={k} size="sm" variant="outline" onClick={() => exportCsv(k).then(([name, text]) => exportText(name, text, "text/csv;charset=utf-8")).catch(errorToast)}>
                 <FileSpreadsheet className="size-4" /> {k === "entries" ? "Tüm kayıtlar" : k === "daily" ? "Günlük toplamlar" : k === "activities" ? "Aktiviteler" : "Vücut ölçüleri"}
               </Button>
             ))}
@@ -204,6 +203,13 @@ export function BackupPage() {
         </Card>
       </div>
 
+      <Sheet open={!!sharedAt} onClose={() => setSharedAt(null)} title="Yedeği kaydettiniz mi?">
+        <p className="mb-4 text-sm">Yedek tarihini güncellemeden önce dosyanın seçtiğiniz konumda olduğundan emin olun.</p>
+        <div className="flex gap-2">
+          <Button variant="ghost" onClick={() => setSharedAt(null)}>Hayır</Button>
+          <Button variant="primary" onClick={() => sharedAt && markBackedUp(sharedAt).then(() => setSharedAt(null)).catch(errorToast)}>Evet, kaydettim</Button>
+        </div>
+      </Sheet>
       <Sheet
         open={!!pending}
         onClose={() => setPending(null)}

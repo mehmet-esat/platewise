@@ -3,13 +3,14 @@
 import { backupFileName, buildBackup, localDay, markBackedUp } from "./backup.ts";
 import { db } from "./db.ts";
 import { safetyDb } from "./safety.ts";
+import { Capacitor } from "@capacitor/core";
 
 type PermDir = FileSystemDirectoryHandle & {
   queryPermission?: (o: { mode: "readwrite" }) => Promise<PermissionState>;
   requestPermission?: (o: { mode: "readwrite" }) => Promise<PermissionState>;
 };
 
-export const autoBackupSupported = () => typeof window !== "undefined" && "showDirectoryPicker" in window;
+export const autoBackupSupported = () => !Capacitor.isNativePlatform() && typeof window !== "undefined" && "showDirectoryPicker" in window;
 
 export async function chooseBackupFolder(): Promise<string> {
   const picker = (window as unknown as { showDirectoryPicker: (o: object) => Promise<FileSystemDirectoryHandle> }).showDirectoryPicker;

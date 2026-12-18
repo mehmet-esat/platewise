@@ -20,7 +20,8 @@ const isActive = (cur: string, p: string) => (p === "/" ? cur === "/" : cur === 
 export function Shell({ children }: { children: ReactNode }) {
   const { path } = useRoute();
   const [fab, setFab] = useState(false);
-  const hideNav = path.startsWith("/besin/") || path.startsWith("/ekle") || path.startsWith("/etiket") || path.startsWith("/tarif/") || path.startsWith("/barkod");
+  const mealDetail = path.startsWith("/ogun/") || path.startsWith("/besin/");
+  const hideNav = mealDetail || path.startsWith("/besin/") || path.startsWith("/ekle") || path.startsWith("/etiket") || path.startsWith("/tarif/") || path.startsWith("/barkod");
   useEffect(() => setFab(false), [path]);
   return (
     <div className="min-h-dvh lg:flex">
@@ -44,7 +45,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
         <p className="mt-auto px-3 text-[11.5px] leading-4 text-ink-3">Veriler yalnızca bu cihazda saklanır.</p>
       </aside>
-      <main id="main" className={cx("mx-auto w-full min-w-0 max-w-[1180px] flex-1 px-4 sm:px-6 lg:px-8", hideNav ? "pb-10" : "pb-32 lg:pb-12")}>
+      <main id="main" className={cx("mx-auto w-full min-w-0 max-w-[1180px] flex-1", !mealDetail && path !== "/" && "px-4 sm:px-6 lg:px-8", !mealDetail && (hideNav ? "pb-10" : "pb-32 lg:pb-12"))}>
         {children}
       </main>
       {!hideNav && <BottomNav path={path} fab={fab} setFab={setFab} />}
@@ -70,19 +71,19 @@ function BottomNav({ path, fab, setFab }: { path: string; fab: boolean; setFab: 
     { to: `/aktivite/yeni?gun=${day}`, label: "Aktivite", icon: Dumbbell },
   ];
   const tab = (p: string, label: string, Icon: typeof Home) => (
-    <a href={href(p)} aria-current={isActive(path, p) ? "page" : undefined} className={cx("flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold", isActive(path, p) ? "text-ink" : "text-ink-3")}>
-      <Icon className="size-[22px]" aria-hidden strokeWidth={isActive(path, p) ? 2.4 : 2} />
-      {label}
+    <a href={href(p)} aria-current={isActive(path, p) ? "page" : undefined} aria-label={label} title={label}>
+      <Icon className="size-[22px]" aria-hidden strokeWidth={isActive(path, p) ? 2.3 : 1.9} />
     </a>
   );
   return (
     <>
-      {fab && <button type="button" aria-label="Menüyü kapat" className="fixed inset-0 z-30 bg-[rgba(20,15,28,0.35)] backdrop-blur-[1px] lg:hidden" onClick={() => setFab(false)} />}
+      {fab && <button type="button" aria-label="Menüyü kapat" className="picker-scrim fixed inset-0 z-30 lg:hidden" onClick={() => setFab(false)} />}
       {fab && (
-        <div ref={menuRef} role="menu" aria-label="Ekle" className="fixed inset-x-0 bottom-[calc(92px+env(safe-area-inset-bottom))] z-40 mx-auto flex w-[min(92vw,360px)] flex-col gap-1.5 lg:hidden">
+        <div ref={menuRef} role="menu" aria-label="Ekle" className="method-list lg:hidden">
+          <h2 aria-hidden>Nasıl eklemek istersin?</h2>
           {items.map((it, i) => (
-            <a key={it.to} role="menuitem" href={href(it.to)} onClick={() => setFab(false)} className="flex h-13 items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-[15px] font-semibold text-ink shadow-[var(--shadow-lift)] animate-[fabIn_220ms_cubic-bezier(.2,.8,.2,1)_both]" style={{ animationDelay: `${(items.length - i) * 25}ms` }}>
-              <span className="grid size-9 place-items-center rounded-full bg-accent-soft text-accent-ink">
+            <a key={it.to} role="menuitem" href={href(it.to)} onClick={() => setFab(false)} className="animate-[fabIn_220ms_cubic-bezier(.2,.8,.2,1)_both]" style={{ animationDelay: `${(items.length - i) * 25}ms` }}>
+              <span>
                 <it.icon className="size-[18px]" aria-hidden />
               </span>
               {it.label}
@@ -90,13 +91,13 @@ function BottomNav({ path, fab, setFab }: { path: string; fab: boolean; setFab: 
           ))}
         </div>
       )}
-      <nav aria-label="Alt menü" className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl lg:hidden">
-        <div className="mx-auto flex max-w-lg items-center px-2">
+      <nav aria-label="Alt menü" className={cx("dock lg:hidden", fab && "choosing")}>
+        <div className="flex h-full items-center px-3">
           {tab("/", "Bugün", Home)}
           {tab("/gecmis", "Geçmiş", CalendarDays)}
           <div className="flex flex-1 justify-center">
-            <button type="button" aria-label={fab ? "Ekle menüsünü kapat" : "Ekle"} aria-expanded={fab} aria-haspopup="menu" onClick={() => setFab(!fab)} className="-mt-7 grid size-[60px] place-items-center rounded-full bg-primary text-primary-ink shadow-[var(--shadow-lift)] transition-transform active:scale-95">
-              {fab ? <X className="size-7" /> : <Plus className="size-7" />}
+            <button type="button" aria-label={fab ? "Ekle menüsünü kapat" : "Ekle"} aria-expanded={fab} aria-haspopup="menu" onClick={() => setFab(!fab)} className="dock-fab">
+              {fab ? <X className="size-6" /> : <Plus className="size-7" strokeWidth={2.2} />}
             </button>
           </div>
           {tab("/aktivite", "Aktivite", Dumbbell)}
@@ -112,8 +113,8 @@ export function Logo({ size = 30 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
       <circle cx="16" cy="16" r="15" fill="var(--primary)" />
       <circle cx="16" cy="16" r="10" fill="none" stroke="var(--primary-ink)" strokeWidth="2.2" opacity="0.9" />
-      <path d="M16 6 A10 10 0 0 1 25.5 19" fill="none" stroke="var(--fat)" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M24.7 21 A10 10 0 0 1 12 25.2" fill="none" stroke="var(--protein)" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16 6 A10 10 0 0 1 25.5 19" fill="none" stroke="var(--accent)" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M24.7 21 A10 10 0 0 1 12 25.2" fill="none" stroke="#7fa1ff" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }

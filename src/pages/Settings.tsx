@@ -4,6 +4,7 @@ import { loadManifest } from "@/data/refstore.ts";
 import type { Manifest } from "@/data/pack.ts";
 import { fmtInt } from "@/core/text.ts";
 import { fmtDayYear } from "@/core/date.ts";
+import { DailyTargets } from "@/ui/DailyTargets.tsx";
 import { setSetting, useSettings, type Settings } from "@/app/store.ts";
 import { Card, NumberField, PageHeader, Segmented, Switch, Notice } from "@/ui/kit.tsx";
 
@@ -37,17 +38,17 @@ export function SettingsPage() {
           <Segmented label="Tema" value={s.theme} onChange={(v) => setSetting("theme", v)} options={[{ value: "system", label: "Sistem" }, { value: "light", label: "Açık" }, { value: "dark", label: "Koyu" }]} />
         </Section>
 
-        <Section title="Profil" desc="Yalnızca VKİ yorumunu yaşa uygun göstermek için kullanılır. 5–19 yaşta doğum ayı ve cinsiyet DSÖ yaş tablosu için gerekir. Boş bırakabilirsiniz.">
+        <Section title="Günlük hedefler" desc="Profil bilgileri bu cihazda kalır. Enerji tahmini için doğum ayını da girin. Hareket düzeyi seçince hesap otomatik güncellenir.">
           <div className="grid grid-cols-2 gap-3">
-            <NumberField label="Doğum yılı" value={s.birthYear} onChange={num("birthYear")} min={1900} max={year} />
-            <NumberField label="Doğum ayı (isteğe bağlı)" value={s.birthMonth} onChange={num("birthMonth")} min={1} max={12} />
-            <NumberField label="Boy" unit="cm" value={s.heightCm} onChange={num("heightCm")} min={50} max={250} />
+            <NumberField clearOnInvalid label="Doğum yılı" value={s.birthYear} onChange={num("birthYear")} min={1900} max={year} />
+            <NumberField clearOnInvalid label="Doğum ayı (isteğe bağlı)" value={s.birthMonth} onChange={num("birthMonth")} min={1} max={12} />
+            <NumberField clearOnInvalid label="Boy" unit="cm" value={s.heightCm} onChange={num("heightCm")} min={50} max={250} />
           </div>
           <Segmented label="Cinsiyet" size="sm" value={s.sex ?? "none"} onChange={(v) => setSetting("sex", v === "none" ? null : (v as "female" | "male"))} options={[{ value: "none", label: "Belirtilmedi" }, { value: "female", label: "Kadın" }, { value: "male", label: "Erkek" }]} />
-          <Switch label="VKİ kartını göster" checked={s.showBmi} onChange={(v) => setSetting("showBmi", v)} hint="Kapatırsanız Vücut sayfasında VKİ hiç gösterilmez." />
+          <DailyTargets settings={s} />
         </Section>
 
-        <Section title="Kendi referans değerleriniz" desc="Uygulama hedef ya da öneri oluşturmaz. Bir değer yazarsanız Bugün ekranında yalnızca o değer gösterilir; boş bırakılanlar gösterilmez.">
+        <Section title="Kendi referans değerleriniz" desc="Enerji ve makrolar için bu değerleri kullanmak isterseniz hareket düzeyinde “Elle belirle” seçin. İçme suyu referansınız her iki durumda da korunur.">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <NumberField label="Enerji" unit="kcal" value={s.refKcal} onChange={num("refKcal")} min={1} max={10000} />
             <NumberField label="Protein" unit="g" value={s.refProtein} onChange={num("refProtein")} min={1} max={1000} />
@@ -59,6 +60,7 @@ export function SettingsPage() {
         </Section>
 
         <Section title="Su ve aktivite">
+          <Switch label="VKİ kartını göster" checked={s.showBmi} onChange={(v) => setSetting("showBmi", v)} hint="Kapatırsanız Vücut sayfasında VKİ hiç gösterilmez." />
           <NumberField label="Bir bardak" unit="ml" value={s.glassMl} onChange={(v) => v && setSetting("glassMl", v)} min={50} max={1000} />
           <Switch label="MET ile kalori tahmini göster" checked={s.metEstimate} onChange={(v) => setSetting("metEstimate", v)} hint="Aktivite kayıtlarında kiloya ve süreye göre yaklaşık harcama gösterir. Kabaca bir tahmindir (kişiden kişiye ±%30'a kadar fark eder) ve yediklerinizden hiçbir zaman düşülmez." />
         </Section>
@@ -89,7 +91,7 @@ export function SettingsPage() {
         </Section>
 
         <Section title="Uygulama hakkında">
-          <p className="text-[13px] leading-5 text-ink-2">Tabak 0.1 · Hesap yok, reklam yok, izleme yok. Tüm kayıtlar bu cihazın tarayıcı depolamasında tutulur. Yedek almayı unutmayın: tarayıcı verileri silinirse kayıtlar da silinir.</p>
+          <p className="text-[13px] leading-5 text-ink-2">Tabak 0.1 · Hesap yok, reklam yok, izleme yok. Tüm kayıtlar yalnızca bu cihazda tutulur. Verileri temizlemeden önce yedek alın.</p>
         </Section>
       </div>
     </div>

@@ -230,7 +230,7 @@ export function LabelPage({ id: rawId }: { id?: string }) {
           </Card>
           <Card className="flex flex-col gap-2 p-4 sm:p-5">
             <h2 className="text-[15px] font-bold">Etiket fotoğrafı (isteğe bağlı)</h2>
-            <p className="text-[12.5px] text-ink-3">Yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.</p>
+            <p className="text-[12.5px] text-ink-3">Fotoğraf cihazda saklanır ve yedek dosyasına eklenir.</p>
             {form.photo && <img src={URL.createObjectURL(form.photo)} alt="Etiket fotoğrafı" className="max-h-56 rounded-xl object-contain" />}
             <div className="flex gap-2">
               <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-accent-soft px-3.5 text-[13px] font-semibold text-accent-ink">

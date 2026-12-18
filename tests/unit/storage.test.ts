@@ -1,5 +1,5 @@
 import { TabakDB, setDb, db } from "@/data/db.ts";
-import { SafetyDB, setSafetyDb, safetyDb } from "@/data/safety.ts";
+import { SafetyDB, setSafetyDb, safetyDb, sha256Hex } from "@/data/safety.ts";
 import { addEntry, softDelete, listTrash, purgeTrash, updateEntryQuantity, StaleWriteError, entriesOn, copyDay, addWater, waterOn, removeLastWater } from "@/data/repo.ts";
 import { buildBackup, verifyBackup, restoreBackup, takeSnapshot, restoreSnapshot } from "@/data/backup.ts";
 import { toCsv, exportCsv } from "@/data/csv.ts";
@@ -61,8 +61,16 @@ describe("günlük kayıtları", () => {
     await addEntry({ date: "2026-12-16", meal: "breakfast", food, quantity: { mode: "base", amount: 100, unit: "g" } });
     await addEntry({ date: "2026-12-16", meal: "dinner", food, quantity: { mode: "base", amount: 100, unit: "g" } });
     expect(await copyDay("2026-12-16", "2026-12-17", "breakfast")).toBe(1);
-    await addWater("2026-12-17", 200);
-    await addWater("2026-12-17", 330);
+    // Son kaydı sınarken iki ekleme aynı milisaniyeye denk gelmesin.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2026-12-17T10:00:00Z"));
+      await addWater("2026-12-17", 200);
+      vi.setSystemTime(new Date("2026-12-17T10:01:00Z"));
+      await addWater("2026-12-17", 330);
+    } finally {
+      vi.useRealTimers();
+    }
     expect(await waterOn("2026-12-17")).toBe(530);
     await removeLastWater("2026-12-17");
     expect(await waterOn("2026-12-17")).toBe(200);
@@ -70,6 +78,18 @@ describe("günlük kayıtları", () => {
 });
 
 describe("yedekleme ve geri yükleme", () => {
+  it("etiket fotoğrafı için yalnızca gömülü görüntüyü kabul eder", async () => {
+    const b = await buildBackup();
+    const photo = { dataUrl: "https://example.invalid/etiket.jpg" };
+    b.data.userFoods.push({ id: "u", createdAt: b.createdAt, updatedAt: b.createdAt, rev: 1, food, labelPhoto: photo });
+    b.sha256 = await sha256Hex(JSON.stringify(b.data));
+    expect((await verifyBackup(JSON.stringify(b))).ok).toBe(false);
+    photo.dataUrl = "data:image/jpeg;base64,/9j/2Q==";
+    b.sha256 = await sha256Hex(JSON.stringify(b.data));
+    expect((await verifyBackup(JSON.stringify(b))).ok).toBe(true);
+    await restoreBackup(b, "merge");
+    expect(b.data.userFoods[0].labelPhoto).toMatchObject({ type: "image/jpeg", size: 4 });
+  });
   it("yedek → doğrula → yerine koy aynı veriyi verir", async () => {
     await addEntry({ date: "2026-12-17", meal: "lunch", food, quantity: { mode: "base", amount: 150, unit: "g" } });
     const b = await buildBackup();

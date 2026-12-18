@@ -8,6 +8,7 @@ import { availableCarbsFromTotal, kcalFromKj, atwaterKcal, saltFromSodiumMg } fr
 import { validatePer100 } from "../../src/core/nutrition/validate.ts";
 import { ROOT, diffFoods, packValues, readPreviousFoods, writeChangeReport, writeManifest, writePackage } from "./common.mjs";
 import { translatePortion, translateUsdaName } from "./tr-names.mjs";
+import { POPULAR } from "./popular.mjs";
 
 const RAW = join(ROOT, "data-raw", "usda");
 
@@ -165,6 +166,8 @@ for (const ds of DATASETS) {
       ba: "g",
       v: packValues(per100),
     };
+    const popular = POPULAR[ds.dataset];
+    if (Object.hasOwn(popular, f.description) && tr.name && per100.kcal != null) rec.pop = popular[f.description];
     if (total != null && total !== per100.carbs) rec.ct = Math.round(total * 1000) / 1000;
     const sv = servingsOf(f, ds.dataset);
     if (sv.length) rec.sv = sv;

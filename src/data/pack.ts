@@ -19,6 +19,8 @@ export interface PackFood {
   eb?: string;
   ec?: 1;
   w?: string;
+  /** Bu kaydı öne çıkaran tek sözcüklü Türkçe sorgu. */
+  pop?: string;
   lm?: string;
   img?: string;
   al?: number;

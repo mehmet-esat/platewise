@@ -80,13 +80,17 @@ export function AddPage() {
       return;
     }
     setLoading(true);
+    let active = true;
     const t = setTimeout(() => {
       searchFoods(q)
-        .then((h) => setHits(h))
-        .catch((e) => setIndexError(e instanceof Error ? e.message : String(e)))
-        .finally(() => setLoading(false));
+        .then((h) => { if (active) setHits(h); })
+        .catch((e) => { if (active) setIndexError(e instanceof Error ? e.message : String(e)); })
+        .finally(() => { if (active) setLoading(false); });
     }, 140);
-    return () => clearTimeout(t);
+    return () => {
+      active = false;
+      clearTimeout(t);
+    };
   }, [query]);
 
   const foodHref = (id: string) => {

@@ -7,7 +7,7 @@ Oluşturma: 2026-12-17 · `npm run data:update` ile yeniden üretilir.
 | Paket | Sürüm | Kayıt | Ret | İşaretli | Türkçe ad |
 |---|---|---|---|---|---|
 | Open Food Facts — Türkiye'de satılan ürünler | 2026-12-17 | 5492 | 437 | 1317 | — |
-| USDA FoodData Central — FNDDS (Survey Foods) | 2024-10-31 | 5431 | 1 | 5477 | 3092 |
+| USDA FoodData Central — FNDDS (Survey Foods) | 2024-10-31 | 5431 | 1 | 5477 | 3093 |
 | USDA FoodData Central — Foundation Foods | 2026-10-29 | 424 | 0 | 145 | 285 |
 | USDA FoodData Central — SR Legacy | 2018-04 | 7793 | 0 | 8319 | 4730 |
 

@@ -6,6 +6,7 @@ import { boot, type BootResult } from "./boot.ts";
 import { Toasts, Spinner, Notice, Button } from "@/ui/kit.tsx";
 import { UpdatePrompt } from "./UpdatePrompt.tsx";
 import { TodayPage } from "@/pages/Today.tsx";
+import { MealDetailPage } from "@/pages/MealDetail.tsx";
 import { AddPage } from "@/pages/Add.tsx";
 import { FoodPage } from "@/pages/Food.tsx";
 import { LabelPage } from "@/pages/Label.tsx";
@@ -40,6 +41,8 @@ function Page({ parts }: { parts: string[] }) {
       return <FoodPage id={b} />;
     case "kayit":
       return <EntryPage id={b} />;
+    case "ogun":
+      return <MealDetailPage meal={b} />;
     case "etiket":
       return <LabelPage id={b} />;
     case "barkod":

@@ -26,8 +26,12 @@ const blobToDataUrl = (b: Blob) =>
     r.readAsDataURL(b);
   });
 
-async function dataUrlToBlob(u: string): Promise<Blob> {
-  return (await fetch(u)).blob();
+const photoUrl = z.string().regex(/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/]+={0,2}$/i);
+
+function dataUrlToBlob(u: string): Blob {
+  const [header, payload] = photoUrl.parse(u).split(",");
+  const bytes = Uint8Array.from(atob(payload), (c) => c.charCodeAt(0));
+  return new Blob([bytes], { type: header.slice(5, -7) });
 }
 
 /** Tüm kullanıcı tabloları (silinenler dahil). Etiket fotoğrafları metne çevrilir. */
@@ -65,7 +69,10 @@ const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const TABLE_SCHEMAS: Record<UserTable, z.ZodTypeAny> = {
   entries: versioned.extend({ date: day, meal: z.enum(["breakfast", "lunch", "dinner", "snack"]), slot: z.number().int().positive(), foodId: z.string(), quantity, snapshot, nutrients }),
-  userFoods: versioned.extend({ food: z.object({ id: z.string(), nameTr: z.string(), basis: z.enum(["g", "ml"]), per100: nutrients }).passthrough() }),
+  userFoods: versioned.extend({
+    food: z.object({ id: z.string(), nameTr: z.string(), basis: z.enum(["g", "ml"]), per100: nutrients }).passthrough(),
+    labelPhoto: z.object({ dataUrl: photoUrl }).nullish(),
+  }),
   recipes: versioned.extend({ name: z.string(), ingredients: z.array(z.object({ foodId: z.string(), snapshot, quantity, nutrients }).passthrough()), cookedWeight: z.number().positive().nullable(), servings: z.number().positive() }),
   water: versioned.extend({ date: day, ml: z.number().nonnegative() }),
   activities: versioned.extend({ date: day, kind: z.enum(["cardio", "strength", "other"]), name: z.string() }),
@@ -165,7 +172,7 @@ export async function restoreBackup(backup: BackupFile, mode: RestoreMode, reaso
   const data = backup.data;
   for (const row of data.userFoods ?? []) {
     const p = row.labelPhoto as { dataUrl?: string } | null | undefined;
-    if (p && typeof p === "object" && "dataUrl" in p && p.dataUrl) row.labelPhoto = await dataUrlToBlob(p.dataUrl);
+    if (p?.dataUrl) row.labelPhoto = dataUrlToBlob(p.dataUrl);
   }
   await db().transaction("rw", USER_TABLES.map((t) => db()[t]), async () => {
     for (const t of USER_TABLES) {

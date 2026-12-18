@@ -19,6 +19,7 @@ export interface SearchDoc {
   /** 0 = kendi besinim/tarifim, 1 = Foundation, 2 = SR Legacy, 3 = FNDDS, 4 = Open Food Facts */
   tier: number;
   translated: boolean;
+  popularQuery?: string;
 }
 
 const TIER: Record<string, number> = { "usda-foundation": 1, "usda-srlegacy": 2, "usda-fndds": 3, "off-tr": 4, "off-live": 4 };
@@ -65,7 +66,8 @@ export function buildIndex(): Promise<MiniSearch<SearchDoc>> {
           name: f.n ?? f.e ?? f.i,
           alt: f.n ? (f.e ?? "") : "",
           brand: f.b ?? "",
-          kw: [f.w ?? "", f.bc ?? ""].join(" "),
+          kw: [f.w, f.bc, f.pop].filter(Boolean).join(" "),
+          popularQuery: f.pop && foldTr(f.pop),
           kcal: f.v[0] ?? null,
           basis: f.ba,
           state: f.st,
@@ -113,7 +115,19 @@ export async function searchFoods(query: string, limit = 60): Promise<SearchHit[
   });
   let hits = res;
   if (hits.length === 0) hits = idx.search(q, { combineWith: "OR" });
-  return rerank(q, hits.slice(0, limit * 3).map((r) => ({ ...docs.get(String(r.id))!, score: r.score }))).slice(0, limit);
+  // Tam eşleşmeleri adayları kesmeden önce ayır. Kısa marka adları temel besini
+  // ilk üç sonuçtan çıkarabilse bile limit=1 ile tam liste aynı kaydı döndürür.
+  const folded = foldTr(q);
+  const personal: SearchHit[] = [];
+  const basic: SearchHit[] = [];
+  const rest: SearchHit[] = [];
+  for (const hit of hits) {
+    const doc = docs.get(String(hit.id))!;
+    if (doc.tier === 0 && foldTr(doc.name.trim()) === folded) personal.push({ ...doc, score: hit.score });
+    else if (doc.popularQuery === folded) basic.push({ ...doc, score: hit.score });
+    else if (rest.length < limit * 3) rest.push({ ...doc, score: hit.score });
+  }
+  return [...personal, ...basic, ...rerank(q, rest)].slice(0, limit);
 }
 
 /** Sorguda geçmeyen özel çeşit sözcükleri (filizlenmiş, yapışkan…) ve fazladan niteleyiciler sonucu geri iter. */

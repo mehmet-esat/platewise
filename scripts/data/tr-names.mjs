@@ -4,6 +4,19 @@
 
 // Bölüm (virgülle ayrılmış parça) düzeyindeki ifadeler — kelime kelime çeviriden önce bakılır.
 const SEGMENTS = {
+  "rice pilaf": "pirinç pilavı",
+  "sushi roll": "suşi rulosu",
+  "sushi roll tuna": "ton balıklı suşi rulosu",
+  "pizza rolls": "pizza ruloları",
+  "egg roll": "Çin böreği",
+  "egg rolls": "Çin böreği",
+  "sweet rolls": "tatlı çörek",
+  "jelly roll": "reçelli rulo pasta",
+  "chicken roll": "tavuk rulosu",
+  "beef rolls": "dana sarma",
+  "honey roll sausage": "ballı rulo sosis",
+  "chuck eye roll": "gerdan göbeği",
+  "marble rye and pumpernickel": "iki renkli çavdar ve koyu çavdar karışımı",
   "meat only": "yalnız et",
   "meat and skin": "et ve deri",
   "meat and skin and giblets and neck": "et, deri, sakatat ve boyun",
@@ -359,7 +372,7 @@ const WORDS = {
   buns: "sandviç ekmeği", decaffeinated: "kafeinsiz", tenderloin: "bonfile", granola: "granola",
   retail: "perakende", meal: "öğün", stewed: "haşlanmış", apple: "elma", apples: "elma", chops: "pirzola",
   chop: "pirzola", strained: "süzme", black: "siyah", patty: "köfte", patties: "köfte", alcoholic: "alkollü",
-  bottled: "şişe", lettuce: "marul", half: "yarım", arm: "kol", roll: "küçük ekmek", rolls: "küçük ekmek",
+  bottled: "şişe", lettuce: "marul", half: "yarım", arm: "kol", roll: "rulo", rolls: "rulolar",
   unenriched: "zenginleştirilmemiş", shrimp: "karides", bacon: "bacon", fortified: "zenginleştirilmiş",
   orange: "portakal", oranges: "portakal", gluten: "gluten", concentrate: "konsantre", shank: "incik",
   species: "türler", protein: "protein", game: "av eti", italian: "İtalyan", center: "orta", original: "orijinal",
@@ -528,7 +541,7 @@ Object.assign(WORDS, {
   supreme: "supreme", chowder: "chowder", gram: "gram", trail: "trail", rising: "kabaran", sundae: "sundae",
   proof: "proof", emu: "emu", sockeye: "kırmızı somon", gelatinized: "jelatinleştirilmiş", graham: "graham",
   elk: "wapiti geyiği", corned: "salamura", valley: "vadi", picnic: "piknik kesimi", chain: "zincir",
-  minute: "dakikalık", seal: "fok", barrel: "fıçı", pumpernickel: "pumpernickel ekmeği", distilled: "damıtılmış",
+  minute: "dakikalık", seal: "fok", barrel: "fıçı", pumpernickel: "koyu çavdarlı (pumpernickel)", distilled: "damıtılmış",
   fore: "ön", breadsticks: "grissini", tots: "patates topları", navy: "kuru beyaz", garbanzo: "nohut",
   bengal: "Bengal", plantains: "plantain muzu", plantain: "plantain muzu", golden: "altın", shells: "kabuk",
   pieces: "parça", chinook: "kral somon", winged: "kanatlı", whale: "balina", assorted: "çeşitli",
@@ -608,6 +621,9 @@ Object.assign(SEGMENTS, {
 });
 // Baş kelimeye (ilk bölüm) göre anlamı değişen bölümler
 const HEAD_CTX = {
+  cheese: { feta: "beyaz (feta)" },
+  bread: { roll: "küçük ekmek" },
+  rolls: { dinner: "sofralık" },
   milk: { whole: "tam yağlı" },
   egg: { white: "akı", yolk: "sarısı", whole: "bütün" },
   eggs: { white: "akı", yolk: "sarısı", whole: "bütün" },
@@ -698,7 +714,7 @@ export function translateUsdaName(description) {
   const head = (segs[0] ?? "").toLowerCase().trim();
   for (const [i, seg] of segs.entries()) {
     const ctxKey = seg.toLowerCase().replace(/[-\/]/g, " ").replace(/\s+/g, " ").trim();
-    const ctx = i > 0 ? HEAD_CTX[head]?.[ctxKey] : undefined;
+    const ctx = i > 0 ? HEAD_CTX[head]?.[ctxKey] : /^rolls?$/.test(head) ? "küçük ekmek" : undefined;
     const r = ctx ? { text: ctx, complete: true, words: [ctx] } : translateSegment(seg);
     if (!r.complete) complete = false;
     parts.push(r.text);

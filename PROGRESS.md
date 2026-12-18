@@ -1,12 +1,12 @@
 # Tabak — İlerleme
 
-Son güncelleme: 17.12.2026 20:20. Plan: `../plans/02-Beslenme-Plan.md`.
+Son güncelleme: 18.12.2026 18:45. Plan: `../plans/02-Beslenme-Plan.md`.
 
 ## Tamamlanan (testle doğrulandı, ekranı incelendi)
 - **Veri hattı (USDA):** `npm run data:usda` → `public/data/usda-foundation.json` (424), `usda-srlegacy.json` (7.793), `usda-fndds.json` (5.431; 1 ret: "Milk, human", hiçbir değer yok). Manifestte SHA-256, kayıt/ret sayısı, lisans, sürüm.
   - Enerji önceliği 208 → 958 → 957 → kJ/4,184; yoksa makrolardan hesaplanıp işaretlenir. Karbonhidrat lif hariç (toplam − lif); lif yoksa null + ham toplam saklanır. Tuz = sodyum × 2,5.
 - **Veri hattı (Open Food Facts Türkiye):** resmi Parquet dışa aktarımından DuckDB ile 5.929 ürün → `off-tr.json` 5.492 ürün (437 ret). 2.178 üründe etiket fotoğrafı bağlantısı, 675 ürün ml bazlı. Hesap açılmadı.
-- **USDA Türkçe adları:** sözlük tabanlı çeviri. Foundation 285/424, SR Legacy 4.730/7.793, FNDDS 3.092/5.432 tam çevrildi; kalanlar İngilizce gösterilir, Türkçe anahtar kelimeyle aranabilir.
+- **USDA Türkçe adları:** sözlük tabanlı çeviri. Foundation 285/424, SR Legacy 4.730/7.793, FNDDS 3.093/5.432 tam çevrildi; kalanlar İngilizce gösterilir, Türkçe anahtar kelimeyle aranabilir.
 - **Güncelleme ve kalite:** `npm run data:update` (paketleri yeniden üretir, `docs/data-reports/` değişiklik raporu, `docs/data-quality.md` kalite özeti). Kaynaklar ve lisanslar: `docs/sources.md`.
 - **Hesap motoru, doğrulama, barkod, Türkçe metin, VKİ, MET:** birim testleriyle (aşağıda).
 - **Besin arama ve ekleme:** Türkçe harf katlama + kök bulma, öncelik sırası, sorguda olmayan özel çeşitleri (filizlenmiş, yapışkan, bebek maması…) geri iten yeniden sıralama. E2E: ara → ilk sonuç → 150 g → Öğle'de 168 kcal.
@@ -28,33 +28,41 @@ Son güncelleme: 17.12.2026 20:20. Plan: `../plans/02-Beslenme-Plan.md`.
 - **Hızlı kcal, önceki günü/dünkü öğünü kopyala, favoriler:** E2E.
 - **İlerleme ve Vücut grafikleri:** 90 günlük veriyle 30 gün / 12 ay / egzersiz görünümleri açık ve koyu temada incelendi. Seyrek kilo ölçümlerinde çizgi noktaları birleştirir; makro çizgisi kayıt tutulmayan günleri bilerek boş bırakır.
 
+- **Android kurulumu:** Capacitor 8, `local.tabak.app`, imzası kontrol edilmiş debug APK. Redmi Note 14'e USB ile kuruldu. Cihazdaki APK'nın SHA-256 değeri yerel derlemeyle aynı. WebView'da service worker kaydı ve yatay taşma yok. İlk sürümde açılış, süt araması, miktar ve yedek ekranları fiziksel cihazda incelendi. Son sürümde öğün paneli, ekleme menüsü ve geri hareketi cihazda doğrulandı.
+- **Arama ve çeviri:** 100 genel sorgunun her birinde temel USDA kaydı önde. Aynı adlı kişisel kayıt önceliğini korur. Suşi, et ve ekmek bağlamında roll, koyu çavdar, feta ve pirinç pilavı adları düzeltildi. Dört paket doğrulandı. 19.140 kayıtta kimlikler ve besin değerleri önceki sürümle aynı.
+- **Arayüz (mavi tema, 18.12):** kullanıcının verdiği referans görsele göre yeniden tasarlandı. Kobalttan buzula inen üst alan ve eş merkezli halkalar, büyük sayı ile enerji/su/aktivite arasında ‹ › geçişi ve hedefe ilerleme çubuğu, üç cam makro kutusu, "Öğünler / Aktivite / Su" sekmeleri (ok tuşlarıyla gezinilir), mavi tonlu öğün kartları (P/K/Y çipleri, + düğmesi, ⋯ ile öğün detayı), ortadan taşan lacivert + düğmeli beyaz alt çubuk. Öğün detayı ve besin detayı tam ekran yemek fotoğrafı (meals.png) ve altında yükselen panelde gösterilir; öğün detayında makro enerji payı sütunları var. Yazı tipi Onest. Açık/koyu tema, 375 px ve 1280 px ekranları incelendi.
+- **Günlük hedefler:** Kullanıcı talebiyle ilk planın otomatik tahmin kısıtı değişti. Ayarlar'da hareket düzeyi seçildiğinde DRI 2023 enerji tahmini, yaşa göre makro aralıkları, lif ve toplam su gösterilir. Kişisel referanslar saklanır. Kilo değişimi hedefi yok. Ulusal Akademiler örneği, çocuk ve yetişkin katsayıları, geçersiz profil ve eski yedekler test edildi.
+- **Windows:** Başlat menüsündeki Tabak kısayolundan Edge uygulama penceresi açıldı. PWA manifesti yerel adreste doğrulandı.
+
 ## Devam eden (kod yazıldı, kısmen doğrulandı)
 - **Otomatik yedek izni:** tarayıcı yeniden açıldığında gerçek bir klasör için izin isteme adımı ("İzin ver ve yedekle") otomatik testte denenemez (OPFS izni hep verilidir). Kurulumda kullanıcıyla denenecek.
 - **Gerçek kamera:** sahte kamerayla doğrulandı; telefon kamerasıyla N13'te denenecek.
 
 ## Eksik kalan
-- N13: bilgisayara ve telefona kurulum kullanıcıyla birlikte yapılacak.
+- N13 kurulumları yapıldı. Fiziksel kamera, Android dosya aktarımı ve gerçek masaüstü klasör izninin kullanıcıyla son denemesi kaldı.
 
 ## Test edilemeyen (neden)
-- Kamera ile barkod: geliştirme bilgisayarında kamera testi yapılmadı (elle barkod girişi yolu var).
-- Otomatik yedek klasörü: tarayıcı klasör iznini yalnızca kullanıcı tıklamasıyla verir.
-- Telefon kurulumu: N13'te kullanıcıyla.
+- Gerçek kamera izni ve ürün barkodu kullanıcı etkileşimi gerektiriyor. Kamera akışı Edge'de kontrollü video ile doğrulandı.
+- Telefona deneme öğünü eklenmedi. Otomatik onay incelemesi kişisel veri içerebilen gerçek cihaz yedeğini Android paylaşım menüsüne açmayı reddetti. Hiçbir dosya gönderilmedi. JSON geri yükleme, CSV ve iptal yolları tarayıcı veya eklenti testleriyle doğrulandı. Gerçek paylaşım ve dosya seçerek geri yükleme denenmedi.
+- Masaüstünde gerçek klasör izni yerine izole OPFS kullanıldı.
 
 ## Bilinen sorunlar
-- Tek sözcüklü genel aramalarda (ör. "süt", "peynir") markalı ya da kısa adlı OFF ürünleri genel USDA kaydının önüne geçebiliyor. Her satırda kaynak rozeti ve kcal görünür; seçim kullanıcıda.
-- Çeviri kusurları kalıyor (ör. "roll" → "küçük ekmek"; "pumpernickel" çevrilmemiş).
+- Otomatik çevirinin kapsamadığı USDA adları İngilizce görünebilir.
 - Bazı USDA Foundation kayıtlarında enerji ve makrolar yok (ör. "Oil, olive, extra light"); listede "—", aramada geri sıraya itildi.
-- Ana paket 604 KB (gzip 185 KB); grafik kitaplığı ayrı parçada. Vite büyük parça uyarısı veriyor, işlevi etkilemiyor.
+- Android lint 0 hata, 3 uyarı (iki AndroidX sürüm bildirimi, Capacitor'un oluşturduğu config.xml). Gradle ayrıca flatDir ve Gradle 10 uyumluluğu uyarıları veriyor.
 
 ## Test sonuçları
-- `npx tsc --noEmit`: 0 hata.
-- Vitest: **46/46** geçti (hesap motoru altın değerleri, fast-check, doğrulama, barkod, metin, VKİ yetişkin + DSÖ 5–19 yaş LMS, MET, depolama, yedekleme, CSV, OFF eşleme, arama sıralaması).
-- Playwright (sistem Edge, indirme yok): **30/30** geçti — akışlar (ekleme, düzenleme/geri al, etiket, su, aktivite, vücut, tarif, VKİ 5–19, hızlı kcal, gün/öğün kopyalama, favoriler, yedek indir/geri yükle, otomatik yedek klasörü), sahte kamerayla barkod, canlı OFF (taklit sunucu), paket güncelleme işareti, 90 günlük grafikler, 6 ekran taraması (14 ekran × 3 genişlik × 2 tema), 2 PWA (üretim derlemesi + önizleme).
+- `npm run typecheck` (tsc --noEmit) 0 hata. Ayrı bir web lint komutu tanımlı değil.
+- Vitest: **69/69** geçti (hesap motoru altın değerleri, fast-check, doğrulama, barkod, metin, VKİ yetişkin + DSÖ 5–19 yaş LMS, MET, depolama, yedekleme, CSV, OFF eşleme, arama sıralaması).
+- Playwright (sistem Edge, indirme yok): **35/35** geçti — akışlar (ekleme, düzenleme/geri al, etiket, su, aktivite, vücut, tarif, VKİ 5–19, hızlı kcal, gün/öğün kopyalama, favoriler, yedek indir/geri yükle, otomatik yedek klasörü), sahte kamerayla barkod, canlı OFF (taklit sunucu), paket güncelleme işareti, 90 günlük grafikler, 6 ekran taraması (14 ekran × 3 genişlik × 2 tema), 2 PWA (üretim derlemesi + önizleme).
 - Kaynak karşılaştırması: **60/60** aynı (50 USDA kaydı ham FDC dosyasıyla, 10 OFF ürünü canlı siteyle), `docs/data-verification.md`.
-- Derleme: `npm run build` 1,8 sn, uyarı yalnızca parça boyutu.
+- Derleme geçti. Ana JS 401,72 KB (gzip 124,40 KB). Vite parça boyutu uyarısı yok. Üretim PWA önbelleği 36 dosya. Gradle assembleDebug ve lintDebug geçti.
 - Veri: USDA 13.648 kayıt (1 ret), OFF 5.492 ürün (437 ret).
 
 ## Karar günlüğü
+- **Mavi tema ve sekmeler (18.12):** Su ve aktivite kartları referanstaki gibi sekmelere alındı. Neden: ana sayfa tek kaydırmada okunuyor. `?su=1` adresi Su sekmesiyle açılır. Enerji halkası kaldırıldı, hedefe ilerleme sayının altındaki çubukla gösterilir. Büyük sayı alınan enerjidir, "kalan" gösterilmez. Neden: referans bir üst sınır değil.
+- **Yerel veriler:** Android paylaşımında gerçek kayıt sonucu doğrulanamadığı için kullanıcı onayı olmadan son yedek tarihi ilerlemez. Eklenti günlüğü kapalı. Yedek fotoğrafları yalnızca gömülü veriden okunur. PC ve Android ayrı depolardır.
+- **Hesaplar:** [Health Canada EER](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html) hareketi içerdiği için egzersiz ikinci kez eklenmez. Toplam suya besinler de dahildir. İçilen su için ayrı referans korunur.
 - **Enerji üst sınırı 905 kcal:** USDA saf yağlarda 9,02 katsayısıyla 902 kcal yazıyor; sınırın amacı kJ/kcal karışıklığını yakalamak. 900'de kalsaydı zeytinyağı, tereyağı yağı vb. reddedilecekti.
 - **Referans paketleri bellekte, IndexedDB'de değil:** paketler service worker önbelleğinden okunur; IndexedDB yalnızca kullanıcı verisi ve canlı OFF önbelleği için. Paket güncellemesi kullanıcı verisine dokunmaz.
 - **Arama:** MiniSearch + Türkçe harf katlama + hafif kök bulma (iyelik eki, "göğsü→göğüs"). Kendi besinlerim ×3, Foundation ×1,6, SR ×1,35, OFF ×1,2, FNDDS ×1,1; enerji değeri olmayan ×0,3. Sonra yeniden sıralama: baş sözcük sorguyla aynıysa ×1,5, sorguda olmayan özel çeşit sözcüğü başına ×0,5, fazladan her niteleyici için hafif ceza. Neden: "mercimek pişmiş" filizlenmiş mercimeği, "pirinç beyaz pişmiş" yapışkan pirinci öne getiriyordu.

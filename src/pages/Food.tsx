@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Star, PenLine, BadgeCheck, ExternalLink, RefreshCw, Image as ImageIcon } from "lucide-react";
+import { ChevronLeft, Star, PenLine, BadgeCheck, ExternalLink, RefreshCw, Image as ImageIcon } from "lucide-react";
 import { db, MEAL_LABELS, type MealType } from "@/data/db.ts";
 import { addEntry, favoriteIds, getFood, ingredientFrom, snapshotToFood, toggleFavorite } from "@/data/repo.ts";
 import { addIngredientToDraft, loadDraft } from "@/data/draft.ts";
@@ -9,9 +9,10 @@ import { ISSUE_TEXT, type IssueCode } from "@/core/nutrition/validate.ts";
 import { NUTRIENT_KEYS, NUTRIENT_LABELS, STATE_LABELS, type Food, type Nutrients } from "@/core/nutrition/types.ts";
 import { fmtG, fmtKcal } from "@/core/text.ts";
 import { fmtDayYear } from "@/core/date.ts";
-import { go, useRoute } from "@/app/router.ts";
+import { back, go, useRoute } from "@/app/router.ts";
+import { FoodArt } from "@/ui/FoodArt.tsx";
 import { errorToast, toast } from "@/app/store.ts";
-import { Button, Card, ConfidenceCard, IconButton, Notice, PageHeader, SourceBadge, Spinner, StateBadge, Sheet, cx } from "@/ui/kit.tsx";
+import { Button, Card, ConfidenceCard, Notice, PageHeader, SourceBadge, Spinner, Sheet, cx } from "@/ui/kit.tsx";
 import { MacroSummary, MealPicker, NutrientTable, QuantityEditor, initialQty, toQuantity, useComputed, type QtyState } from "@/ui/food.tsx";
 import { addContext } from "./Add.tsx";
 
@@ -55,7 +56,7 @@ export function FoodPage({ id: rawId }: { id?: string }) {
   if (loading) return <Spinner />;
   if (error || !food)
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-2xl px-4">
         <PageHeader title="Besin" backTo="/ekle" />
         <Notice tone="error" title="Besin bulunamadı">
           {error ?? "Bu besin artık veritabanında yok."}
@@ -87,19 +88,27 @@ export function FoodPage({ id: rawId }: { id?: string }) {
   };
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <PageHeader
-        title={food.nameTr}
-        sub={food.brand ?? (food.nameEn && food.nameEn !== food.nameTr ? food.nameEn : undefined)}
-        backTo="/ekle"
-        actions={
-          <IconButton label={fav ? "Favorilerden çıkar" : "Favorilere ekle"} onClick={() => toggleFavorite(food.id).then((on) => toast({ text: on ? "Favorilere eklendi." : "Favorilerden çıkarıldı." }))}>
-            <Star className={cx("size-5", fav && "fill-current text-warn")} />
-          </IconButton>
-        }
-      />
-      <div className="mb-3 flex flex-wrap gap-1.5">
-        <StateBadge state={food.state} />
+    <article className="meal-detail food-detail">
+      <div className="meal-cover">
+        <FoodArt name={food.nameTr} />
+        <header className="cover-bar">
+          <button aria-label="Geri" title="Geri" onClick={() => back("/ekle")}><ChevronLeft size={24} aria-hidden /></button>
+          <span className="text-[17px] font-semibold tracking-tight">Besin değerleri</span>
+          <button aria-label={fav ? "Favorilerden çıkar" : "Favorilere ekle"} title={fav ? "Favorilerden çıkar" : "Favorilere ekle"} onClick={() => toggleFavorite(food.id).then((on) => toast({ text: on ? "Favorilere eklendi." : "Favorilerden çıkarıldı." }))}>
+            <Star size={20} className={cx(fav && "fill-current text-[#ffd76a]")} aria-hidden />
+          </button>
+        </header>
+        <div className="meal-caption">
+          <span className="tag">{STATE_LABELS[food.state]}</span>
+          <h1 className="text-[clamp(24px,7vw,32px)] font-semibold leading-[1.12] tracking-[-0.035em] [overflow-wrap:anywhere]">{food.nameTr}</h1>
+          <p className="amount num">{fmtKcal(food.per100.kcal)}<small>kcal / 100 {food.basis}</small></p>
+        </div>
+      </div>
+      <div className="meal-body">
+      {(food.brand ?? (food.nameEn && food.nameEn !== food.nameTr ? food.nameEn : null)) && (
+        <p className="mb-2 text-[13.5px] text-ink-3">{food.brand ?? food.nameEn}</p>
+      )}
+      <div className="mb-4 flex flex-wrap gap-1.5">
         <SourceBadge dataset={dataset} />
         {food.energyCalculated && <span className="inline-flex h-6 items-center rounded-full bg-warn-soft px-2.5 text-[11.5px] font-semibold text-warn">enerji hesaplanmış</span>}
       </div>
@@ -154,7 +163,8 @@ export function FoodPage({ id: rawId }: { id?: string }) {
           {isOff && <OffLiveCheck food={food} />}
         </div>
       </div>
-    </div>
+      </div>
+    </article>
   );
 }
 

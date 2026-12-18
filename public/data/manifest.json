@@ -27,10 +27,10 @@
       "title": "USDA FoodData Central — FNDDS (Survey Foods)",
       "sourceVersion": "2024-10-31",
       "sourceUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip",
-      "retrievedAt": "2026-12-17T16:17:13.232Z",
+      "retrievedAt": "2026-12-17T17:23:38.576Z",
       "rejected": 1,
       "flagged": 5477,
-      "translated": 3092,
+      "translated": 3093,
       "note": "ABD tarifine göre",
       "changeReport": "docs/data-reports/usda-fndds-2026-12-17.md",
       "changes": {
@@ -43,8 +43,8 @@
       "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov",
       "publisher": "USDA Agricultural Research Service",
       "file": "usda-fndds.json",
-      "bytes": 1764845,
-      "sha256": "685d84ccd8bd4f7d695a92b61f93422bc39ad159a024b7a67061790f845713ab",
+      "bytes": 1765073,
+      "sha256": "e8c16fb749fecea08cdc5906761042fb1f65fa154cfa5a6532eb50f8fbfad57a",
       "count": 5431
     },
     {
@@ -52,7 +52,7 @@
       "title": "USDA FoodData Central — Foundation Foods",
       "sourceVersion": "2026-10-29",
       "sourceUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
-      "retrievedAt": "2026-12-17T16:17:08.636Z",
+      "retrievedAt": "2026-12-17T17:23:36.878Z",
       "rejected": 0,
       "flagged": 145,
       "translated": 285,
@@ -68,8 +68,8 @@
       "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov",
       "publisher": "USDA Agricultural Research Service",
       "file": "usda-foundation.json",
-      "bytes": 121984,
-      "sha256": "584e161bc2c72c4ed0878a565e864d82f4bc6d5d587f75993e21184cbf34116d",
+      "bytes": 122099,
+      "sha256": "c72cecf064a878e707fa4d2eee5f29395977851f18bd890a71d0e0903159e890",
       "count": 424
     },
     {
@@ -77,7 +77,7 @@
       "title": "USDA FoodData Central — SR Legacy",
       "sourceVersion": "2018-04",
       "sourceUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
-      "retrievedAt": "2026-12-17T16:17:11.705Z",
+      "retrievedAt": "2026-12-17T17:23:38.015Z",
       "rejected": 0,
       "flagged": 8319,
       "translated": 4730,
@@ -93,10 +93,10 @@
       "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov",
       "publisher": "USDA Agricultural Research Service",
       "file": "usda-srlegacy.json",
-      "bytes": 2567275,
-      "sha256": "5b2fee80641113a96fe4ef92fda2bcd42f86787e86c84f343ab7bfe9a3e16f39",
+      "bytes": 2568082,
+      "sha256": "3a42480bf4c52cbe11941862b6f2360509cf28e64689c8c9598db66808be9e93",
       "count": 7793
     }
   ],
-  "generatedAt": "2026-12-17T16:17:13.364Z"
+  "generatedAt": "2026-12-17T17:23:38.628Z"
 }

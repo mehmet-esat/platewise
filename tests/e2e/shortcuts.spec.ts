@@ -27,6 +27,8 @@ test("hızlı kcal tahmini olarak eklenir", async ({ page }) => {
   await expect(lunch(page)).toContainText("Restoran pidesi");
   await expect(lunch(page)).toContainText("650");
   await expect(lunch(page)).toContainText("tahmini");
+  await expect(lunch(page)).toContainText("P —");
+  await expect(page.getByLabel("Makrolar")).toContainText("— g");
 });
 
 test("önceki günü kopyala: boş günde tüm kayıtlar gelir", async ({ page }) => {

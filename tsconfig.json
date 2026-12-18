@@ -33,6 +33,7 @@
   "include": [
     "src",
     "tests/unit",
-    "vite.config.ts"
+    "vite.config.ts",
+    "capacitor.config.ts"
   ]
 }

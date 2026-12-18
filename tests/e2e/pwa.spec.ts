@@ -1,11 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-// Üretim derlemesi gerekir: npm run build && npm run preview (4173). Sunucu yoksa test atlanır.
+// Üretim derlemesi gerekir. Önizleme sunucusunu Playwright başlatır.
 test.use({ baseURL: "http://localhost:4173/" });
 
-test("kurulduktan sonra çevrimdışı açılır ve arama çalışır", async ({ page, context, request }) => {
-  const up = await request.get("http://localhost:4173/").then((r) => r.ok()).catch(() => false);
-  test.skip(!up, "Önizleme sunucusu çalışmıyor (npm run preview)");
+test("kurulduktan sonra çevrimdışı açılır ve arama çalışır", async ({ page, context }) => {
   await page.goto("./");
   await expect(page.locator("main")).toBeVisible({ timeout: 20_000 });
   // Service worker tüm dosyaları önbelleğe alıp sayfayı denetleyene kadar bekle
@@ -25,9 +23,9 @@ test("kurulduktan sonra çevrimdışı açılır ve arama çalışır", async ({
 });
 
 test("manifest kurulabilir bilgileri içerir", async ({ request }) => {
-  const r = await request.get("http://localhost:4173/manifest.webmanifest").catch(() => null);
-  test.skip(!r || !r.ok(), "Önizleme sunucusu çalışmıyor");
-  const m = await r!.json();
+  const r = await request.get("http://localhost:4173/manifest.webmanifest");
+  expect(r.ok()).toBe(true);
+  const m = await r.json();
   expect(m).toMatchObject({ name: expect.any(String), lang: "tr", display: "standalone" });
   expect(m.icons.map((i: { sizes: string }) => i.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
 });

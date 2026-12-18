@@ -19,7 +19,7 @@ async function makeDetector(): Promise<Detector> {
   const native = (globalThis as unknown as { BarcodeDetector?: { new (o: object): Detector; getSupportedFormats(): Promise<string[]> } }).BarcodeDetector;
   if (native) {
     const supported = await native.getSupportedFormats().catch(() => [] as string[]);
-    if (supported.includes("ean_13")) return new native({ formats: FORMATS.filter((f) => supported.includes(f)) });
+    if (FORMATS.every((f) => supported.includes(f))) return new native({ formats: FORMATS });
   }
   // Tarayıcıda yoksa zxing-wasm; WASM dosyası uygulamayla birlikte gelir (CDN'e gidilmez).
   const [{ BarcodeDetector, prepareZXingModule }, { default: wasmUrl }] = await Promise.all([import("barcode-detector/ponyfill"), import("zxing-wasm/reader/zxing_reader.wasm?url")]);
@@ -33,12 +33,15 @@ export function BarcodePage() {
   const [manual, setManual] = useState("");
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
+  const session = useRef(0);
   const busy = useRef(false);
   const canCamera = typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && window.isSecureContext;
 
   const stop = () => {
+    session.current++;
     stream.current?.getTracks().forEach((t) => t.stop());
     stream.current = null;
+    if (video.current) video.current.srcObject = null;
   };
   useEffect(() => stop, []);
 
@@ -55,6 +58,7 @@ export function BarcodePage() {
     try {
       code = parseBarcode(raw, format).code;
     } catch (e) {
+      stop();
       busy.current = false;
       setPhase({ kind: "error", text: e instanceof BarcodeError ? e.message : String(e) });
       return;
@@ -83,19 +87,26 @@ export function BarcodePage() {
   };
 
   const start = async () => {
+    const current = ++session.current;
     try {
       setPhase({ kind: "camera" });
       const det = await makeDetector();
+      if (current !== session.current) return;
       const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false });
+      if (current !== session.current || !video.current) {
+        s.getTracks().forEach((track) => track.stop());
+        return;
+      }
       stream.current = s;
-      const v = video.current!;
+      const v = video.current;
       v.srcObject = s;
       await v.play();
       const tick = async () => {
-        if (!stream.current) return;
+        if (current !== session.current) return;
         try {
           if (v.readyState >= 2) {
             const found = await det.detect(v);
+            if (current !== session.current) return;
             if (found[0]) return lookup(found[0].rawValue, found[0].format);
           }
         } catch {
@@ -105,9 +116,10 @@ export function BarcodePage() {
       };
       tick();
     } catch (e) {
+      if (current !== session.current) return;
       stop();
       const name = (e as DOMException)?.name;
-      setPhase({ kind: "error", text: name === "NotAllowedError" ? "Kamera izni verilmedi. Tarayıcı ayarlarından izin verebilir ya da barkodu elle yazabilirsiniz." : name === "NotFoundError" ? "Bu cihazda kamera bulunamadı. Barkodu elle yazın." : `Kamera açılamadı: ${e instanceof Error ? e.message : String(e)}` });
+      setPhase({ kind: "error", text: name === "NotAllowedError" ? "Kamera izni verilmedi. Ayarlardan izin verebilir ya da barkodu elle yazabilirsiniz." : name === "NotFoundError" ? "Bu cihazda kamera bulunamadı. Barkodu elle yazın." : `Kamera açılamadı: ${e instanceof Error ? e.message : String(e)}` });
     }
   };
 

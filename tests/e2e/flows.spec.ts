@@ -59,6 +59,7 @@ test("yedeği indir, boş cihaza geri yükle", async ({ page, browser }, info) =
 
 test("su ekle ve son kaydı geri al", async ({ page }) => {
   await open(page, "/");
+  await page.getByRole("tab", { name: "Su" }).click();
   const water = page.getByRole("region", { name: "Su", exact: true });
   await water.getByRole("button", { name: "200 ml", exact: true }).click();
   await water.getByRole("button", { name: "200 ml", exact: true }).click();
@@ -76,6 +77,7 @@ test("aktivite kaydet, Bugün'de gör", async ({ page }) => {
   await page.getByRole("button", { name: "Kaydet", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: /kaydedildi/i })).toBeVisible();
   await open(page, "/");
+  await page.getByRole("tab", { name: "Aktivite" }).click();
   await expect(page.getByRole("region", { name: "Aktivite" })).toContainText("35");
 });
 

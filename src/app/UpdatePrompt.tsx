@@ -2,12 +2,13 @@
 import { useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/ui/kit.tsx";
+import { Capacitor } from "@capacitor/core";
 
 export function UpdatePrompt() {
   const [update, setUpdate] = useState<null | ((reload?: boolean) => Promise<void>)>(null);
   const [offlineReady, setOfflineReady] = useState(false);
   useEffect(() => {
-    if (import.meta.env.DEV || !("serviceWorker" in navigator)) return;
+    if (Capacitor.isNativePlatform() || import.meta.env.DEV || !("serviceWorker" in navigator)) return;
     let cancelled = false;
     import("virtual:pwa-register").then(({ registerSW }) => {
       if (cancelled) return;

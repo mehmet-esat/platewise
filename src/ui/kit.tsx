@@ -65,76 +65,6 @@ export function PageHeader({ title, sub, backTo, actions, big }: { title: string
   );
 }
 
-/** Halka: değer/oran 0–1. Etiket ve değer her zaman yazıyla da verilir (renk tek başına anlam taşımaz). */
-export function Ring({ value, color, size = 64, stroke = 7, children, label }: { value: number | null; color: string; size?: number; stroke?: number; children?: ReactNode; label: string }) {
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const v = value == null ? 0 : Math.max(0, Math.min(1, value));
-  return (
-    <div className="relative grid place-items-center" style={{ width: size, height: size }} role="img" aria-label={label}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--ring-track)" strokeWidth={stroke} />
-        {v > 0 && (
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke={color}
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            strokeDasharray={`${Math.max(0.001, v * c - (v < 1 ? 0 : 0))} ${c}`}
-            style={{ transition: "stroke-dasharray 700ms cubic-bezier(.2,.8,.2,1)" }}
-          />
-        )}
-      </svg>
-      <div className="absolute inset-0 grid place-items-center">{children}</div>
-    </div>
-  );
-}
-
-/** Enerji dağılımı yayı: P/K/Y/Lif bölümleri, aralarında 2 px boşluk */
-export function EnergyArc({ parts, size = 232, stroke = 14, children }: { parts: { key: string; value: number; color: string; label: string }[]; size?: number; stroke?: number; children?: ReactNode }) {
-  const r = (size - stroke) / 2;
-  const sweep = 0.75; // 270°
-  const c = 2 * Math.PI * r;
-  const arcLen = c * sweep;
-  const total = parts.reduce((s, p) => s + p.value, 0);
-  const gap = total > 0 ? 3 : 0;
-  let offset = 0;
-  const desc = total > 0 ? parts.map((p) => `${p.label} %${Math.round((p.value / total) * 100)}`).join(", ") : "Henüz enerji kaydı yok";
-  return (
-    <div className="relative" style={{ width: size, height: size * 0.86 }}>
-      <svg width={size} height={size} className="absolute left-0 top-0" style={{ transform: "rotate(135deg)" }} role="img" aria-label={`Enerjinin dağılımı: ${desc}`}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--ring-track)" strokeWidth={stroke} strokeDasharray={`${arcLen} ${c}`} strokeLinecap="round" />
-        {total > 0 &&
-          parts.map((p) => {
-            const len = (p.value / total) * arcLen;
-            const seg = Math.max(0, len - gap);
-            const el = seg > 0.5 && (
-              <circle
-                key={p.key}
-                cx={size / 2}
-                cy={size / 2}
-                r={r}
-                fill="none"
-                stroke={p.color}
-                strokeWidth={stroke}
-                strokeDasharray={`${seg} ${c}`}
-                strokeDashoffset={-offset}
-                strokeLinecap="butt"
-                style={{ transition: "stroke-dasharray 800ms cubic-bezier(.2,.8,.2,1), stroke-dashoffset 800ms cubic-bezier(.2,.8,.2,1)" }}
-              />
-            );
-            offset += len;
-            return el;
-          })}
-      </svg>
-      <div className="absolute inset-0 grid place-items-center pb-2">{children}</div>
-    </div>
-  );
-}
-
 const SOURCE_TEXT: Record<string, string> = {
   "usda-foundation": "USDA",
   "usda-srlegacy": "USDA SR",
@@ -198,7 +128,7 @@ export function Notice({ tone = "info", children, title, live = false }: { tone?
 }
 
 /** Türkçe ondalık virgülü kabul eden sayı alanı */
-export function NumberField({ label, value, onChange, unit, min = 0, max, step, placeholder, hint, id, autoFocus, required, error, size = "md" }: { label: string; value: number | null; onChange: (v: number | null) => void; unit?: string; min?: number; max?: number; step?: number; placeholder?: string; hint?: ReactNode; id?: string; autoFocus?: boolean; required?: boolean; error?: string | null; size?: "md" | "lg" }) {
+export function NumberField({ label, value, onChange, unit, min = 0, max, step, placeholder, hint, id, autoFocus, required, error, clearOnInvalid, size = "md" }: { label: string; value: number | null; onChange: (v: number | null) => void; unit?: string; min?: number; max?: number; step?: number; placeholder?: string; hint?: ReactNode; id?: string; autoFocus?: boolean; required?: boolean; error?: string | null; clearOnInvalid?: boolean; size?: "md" | "lg" }) {
   const auto = useId();
   const fid = id ?? auto;
   const [text, setText] = useState(value == null ? "" : String(value).replace(".", ","));
@@ -233,8 +163,10 @@ export function NumberField({ label, value, onChange, unit, min = 0, max, step, 
             setText(t);
             const p = t.trim() === "" ? null : parseDecimal(t);
             const ok = p == null ? t.trim() === "" : p >= min && (max == null || p <= max);
-            last.current = ok ? p : last.current;
-            if (ok) onChange(p);
+            if (ok || clearOnInvalid) {
+              last.current = ok ? p : null;
+              onChange(last.current);
+            }
           }}
           step={step}
         />

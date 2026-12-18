@@ -10,10 +10,12 @@ import { fmtG } from "@/core/text.ts";
 import { errorToast, today, toast, useSettings } from "@/app/store.ts";
 import { Button, Card, Empty, IconButton, Notice, NumberField, PageHeader, Segmented, TextField } from "@/ui/kit.tsx";
 import { AXIS, ChartCard, GRID, TipBox } from "@/ui/charts.tsx";
+import { go, useRoute } from "@/app/router.ts";
 
 const fmtPercentile = (p: number) => (p < 0.1 ? "<0,1" : p > 99.9 ? ">99,9" : p.toLocaleString("tr-TR", { maximumFractionDigits: p < 1 || p > 99 ? 1 : 0 }));
 
 export default function BodyPage() {
+  const fromGoals = useRoute().query.get("hedefler") === "1";
   const s = useSettings();
   const logs = useLiveQuery(async () => (await db().body.orderBy("date").toArray()).filter((b) => !b.deletedAt), []);
   const [date, setDate] = useState(today());
@@ -43,6 +45,7 @@ export default function BodyPage() {
       toast({ text: "Ölçü kaydedildi." });
       setW(null);
       setWaist(null);
+      if (fromGoals && w != null) go("/ayarlar", { replace: true });
     } catch (e) {
       errorToast(e);
     }
@@ -50,7 +53,7 @@ export default function BodyPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader title="Vücut" big />
+      <PageHeader title="Vücut" big backTo={fromGoals ? "/ayarlar" : undefined} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="flex flex-col gap-4">
           <Card className="flex flex-col gap-3 p-4 sm:p-5">

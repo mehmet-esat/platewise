@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import * as fc from "fast-check";
+import type { Manifest, PackFile } from "@/data/pack.ts";
 import { computeEntry, sumNutrients, scale, recipePer100, servingTo100, availableCarbsFromTotal, atwaterKcal, isAtwaterInconsistent, UnitMismatchError, InvalidQuantityError, kcalFromKj, saltFromSodiumMg } from "@/core/nutrition/calc.ts";
 import { validatePer100, parseServing } from "@/core/nutrition/validate.ts";
 import { emptyNutrients, type Food, type Nutrients } from "@/core/nutrition/types.ts";
@@ -197,7 +200,72 @@ describe("VKİ ve egzersiz", () => {
 });
 
 describe("arama sıralaması", async () => {
-  const { rerank } = await import("@/data/search.ts");
+  const { rerank, searchFoods, refreshUserDocs, _test } = await import("@/data/search.ts");
+  const refstore = await import("@/data/refstore.ts");
+
+  describe("çevrimdışı paketler", () => {
+    let packs: PackFile[];
+    beforeAll(() => {
+      const read = (file: string) => JSON.parse(readFileSync(join("public", "data", file), "utf8"));
+      const manifest: Manifest = read("manifest.json");
+      packs = manifest.packages.map((p) => read(p.file));
+      vi.spyOn(refstore, "loadAllPacks").mockResolvedValue({ manifest, packs });
+    });
+    afterAll(() => {
+      _test.reset();
+      vi.restoreAllMocks();
+    });
+
+    it.each([
+      ["süt", "Milk, whole"],
+      [" SUT ", "Milk, whole"],
+      ["peynir", "Cheese, feta"],
+      ["yumurta", "Egg, whole, raw, fresh"],
+      ["ekmek", "Bread, white"],
+      ["pilav", "Rice pilaf"],
+    ])("%s için ilk sonuç temel USDA kaydıdır", async (query, description) => {
+      const [first] = await searchFoods(query, 1);
+      expect(first).toMatchObject({ dataset: expect.stringMatching(/^usda-/), alt: description });
+    });
+
+    it("her temel sorgunun tek bir öncelikli kaydı vardır ve ilk sırada gösterilir", async () => {
+      const queries = new Set<string>();
+      for (const pack of packs) {
+        for (const f of pack.foods) {
+          if (!f.pop) continue;
+          expect(queries.has(f.pop), f.pop).toBe(false);
+          queries.add(f.pop);
+          const [first] = await searchFoods(f.pop, 1);
+          expect.soft(first?.id, f.pop).toBe(pack.dataset + ":" + f.i);
+        }
+      }
+      expect(queries.size).toBe(100);
+    });
+
+    it("marka ve özel çeşit aramaları korunur", async () => {
+      expect((await searchFoods("sushi roll")).some((hit) => hit.name === "Suşi rulosu, somon")).toBe(true);
+      expect((await searchFoods("sütaş süt", 1))[0].dataset).toBe("off-tr");
+      expect((await searchFoods("yumurta haşlanmış", 1))[0].name).toMatch(/haşlanmış/i);
+    });
+
+    it("kullanıcının kendi süt kaydı genel kaydın önünde kalır", async () => {
+      const { saveUserFood } = await import("@/data/repo.ts");
+      const { db, setDb, TabakDB } = await import("@/data/db.ts");
+      const previous = db();
+      const isolated = new TabakDB("Tabak-test-arama");
+      setDb(isolated);
+      try {
+        const userFood = await saveUserFood(food({ nameTr: "Süt" }));
+        await refreshUserDocs();
+        expect((await searchFoods("süt", 1))[0].id).toBe(userFood.id);
+      } finally {
+        setDb(previous);
+        isolated.close();
+        await refreshUserDocs();
+      }
+    });
+  });
+
   it("sorguda olmayan özel çeşit geri düşer", () => {
     const r = rerank("mercimek pişmiş", [
       { name: "Mercimek, filizlenmiş, pişmiş", score: 10, tier: 2 },
