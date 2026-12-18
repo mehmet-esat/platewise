@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./base";
 import { open, addFood } from "./helpers";
 
 const lunch = (page: Page) => page.getByRole("region", { name: "Öğle", exact: true });

@@ -4,6 +4,8 @@ import { Search, ScanBarcode, Zap, Copy, History, Star, Repeat, PenLine, ChefHat
 import { db, MEAL_LABELS, type Entry, type MealType } from "@/data/db.ts";
 import { addEntry, copyDay, favoriteIds } from "@/data/repo.ts";
 import { searchFoods, buildIndex, type SearchHit } from "@/data/search.ts";
+import { photoKey } from "@/data/photos.ts";
+import { FoodPhoto } from "@/ui/FoodArt.tsx";
 import { addDays } from "@/core/date.ts";
 import { fmtKcal } from "@/core/text.ts";
 import { emptyNutrients, type Food } from "@/core/nutrition/types.ts";
@@ -177,7 +179,8 @@ export function AddPage() {
           <ul className="flex flex-col gap-1.5">
             {hits.map((h) => (
               <li key={h.id}>
-                <a href={foodHref(h.id)} className="card flex items-center gap-3 px-4 py-3 transition active:scale-[0.99]">
+                <a href={foodHref(h.id)} className="card flex items-center gap-3 py-3 pl-3 pr-4 transition active:scale-[0.99]">
+                  <FoodPhoto className="thumb" name={h.name} photo={photoKey({ dataset: h.dataset, ref: h.id.slice(h.id.indexOf(":") + 1), nameEn: h.alt, wikiTitle: h.wk })} />
                   <div className="min-w-0 flex-1">
                     <div className="line-clamp-2 text-[14.5px] font-semibold leading-5 text-ink">{h.name}</div>
                     {(h.brand || (h.alt && h.dataset.startsWith("usda"))) && <div className="truncate text-[12px] text-ink-3">{h.brand || h.alt}</div>}

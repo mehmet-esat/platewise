@@ -1,7 +1,7 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 import { open } from "./helpers";
 
-test("profil ve ölçümden enerji tahmini, önceki ayarlar ve hareket düzeyi", async ({ page }) => {
+test("profil, ölçüm ve hedeften günlük kalori; elle referans", async ({ page }) => {
   const now = new Date();
   await open(page, "/ayarlar");
   await page.getByLabel("Enerji", { exact: true }).fill("2100");
@@ -9,18 +9,23 @@ test("profil ve ölçümden enerji tahmini, önceki ayarlar ve hareket düzeyi",
   await page.getByLabel("Doğum ayı").fill(String(now.getMonth() + 1));
   await page.getByLabel("Boy", { exact: true }).fill("165");
   await page.getByRole("radio", { name: "Kadın" }).click();
-  await page.getByLabel("Günlük hareket düzeyi").selectOption("low");
+  await page.getByLabel("Hareket düzeyi").selectOption("low");
   await expect(page.getByTestId("estimated-kcal")).toHaveCount(0);
   await page.getByText("Kilo ölçümü ekle").click();
   await page.getByLabel("Kilo", { exact: true }).fill("63");
   await page.getByRole("button", { name: "Kaydet", exact: true }).click();
   await expect(page.getByText("Ölçü kaydedildi.")).toBeVisible();
   await expect(page).toHaveURL(/#\/ayarlar$/);
-  await expect(page.getByTestId("estimated-kcal")).toContainText("2.275");
+  // Mifflin-St Jeor: 10·63 + 6,25·165 − 5·22 − 161 = 1.390 kcal × 1,375 ≈ 1.910 kcal (koruma)
+  await expect(page.getByTestId("estimated-kcal")).toContainText("1.910");
+  await page.getByLabel("Hedef", { exact: true }).selectOption("lose");
+  await page.getByLabel("Hedef kilo").fill("58");
+  // Haftada 0,5 kg: günde 550 kcal açık → 1.360 kcal
+  await expect(page.getByTestId("estimated-kcal")).toContainText("1.360");
   await page.screenshot({ path: "docs/screenshots/gunluk-hedefler.png", fullPage: true });
   await open(page, "/");
-  await expect(page.getByText(/Tahmini ihtiyaç/)).toContainText("2.275");
-  await expect(page.getByLabel("Makrolar")).toContainText("57–199");
+  await expect(page.locator(".goal-link")).toContainText("Hedef 1.360 kcal");
+  await expect(page.getByLabel("Makrolar")).toContainText("113 g");
   await page.getByRole("button", { name: /Sonraki özeti göster/ }).click();
   await expect(page.getByText("İçilen su")).toBeVisible();
   await expect(page.locator(".goal-link")).toContainText("İçme suyu");
@@ -30,8 +35,8 @@ test("profil ve ölçümden enerji tahmini, önceki ayarlar ve hareket düzeyi",
   await page.getByLabel("Boy", { exact: true }).fill("300");
   await expect(page.getByTestId("estimated-kcal")).toHaveCount(0);
   await page.getByLabel("Boy", { exact: true }).fill("165");
-  await expect(page.getByTestId("estimated-kcal")).toContainText("2.275");
-  await page.getByLabel("Günlük hareket düzeyi").selectOption("");
+  await expect(page.getByTestId("estimated-kcal")).toContainText("1.360");
+  await page.getByLabel("Hareket düzeyi").selectOption("");
   await open(page, "/");
   await expect(page.getByText(/Günlük referans/)).toContainText("2.100");
 });

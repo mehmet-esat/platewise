@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "data:usda": "node scripts/data/build-usda.mjs",
     "data:off": "node scripts/data/off-extract.mjs && node scripts/data/build-off.mjs",
+    "data:dishes": "node scripts/data/build-dishes.mjs",
     "data:update": "node scripts/data/update.mjs",
     "e2e": "playwright test"
   },

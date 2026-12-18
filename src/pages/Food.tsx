@@ -10,7 +10,8 @@ import { NUTRIENT_KEYS, NUTRIENT_LABELS, STATE_LABELS, type Food, type Nutrients
 import { fmtG, fmtKcal } from "@/core/text.ts";
 import { fmtDayYear } from "@/core/date.ts";
 import { back, go, useRoute } from "@/app/router.ts";
-import { FoodArt } from "@/ui/FoodArt.tsx";
+import { FoodPhoto, photoCredit } from "@/ui/FoodArt.tsx";
+import { photoKey } from "@/data/photos.ts";
 import { errorToast, toast } from "@/app/store.ts";
 import { Button, Card, ConfidenceCard, Notice, PageHeader, SourceBadge, Spinner, Sheet, cx } from "@/ui/kit.tsx";
 import { MacroSummary, MealPicker, NutrientTable, QuantityEditor, initialQty, toQuantity, useComputed, type QtyState } from "@/ui/food.tsx";
@@ -66,6 +67,7 @@ export function FoodPage({ id: rawId }: { id?: string }) {
 
   const fav = favs?.includes(food.id) ?? false;
   const dataset = food.source.dataset ?? (food.id.startsWith("user:") ? "user" : food.id.startsWith("recipe:") ? "recipe" : "custom");
+  const photo = photoKey({ dataset, ref: food.source.ref, barcode: food.barcode, nameEn: food.nameEn, wikiTitle: food.wikiTitle });
   const isUser = food.id.startsWith("user:");
   const isOff = food.source.kind === "off";
 
@@ -90,7 +92,7 @@ export function FoodPage({ id: rawId }: { id?: string }) {
   return (
     <article className="meal-detail food-detail">
       <div className="meal-cover">
-        <FoodArt name={food.nameTr} />
+        <FoodPhoto large name={food.nameTr} photo={photo} />
         <header className="cover-bar">
           <button aria-label="Geri" title="Geri" onClick={() => back("/ekle")}><ChevronLeft size={24} aria-hidden /></button>
           <span className="text-[17px] font-semibold tracking-tight">Besin değerleri</span>
@@ -102,6 +104,7 @@ export function FoodPage({ id: rawId }: { id?: string }) {
           <span className="tag">{STATE_LABELS[food.state]}</span>
           <h1 className="text-[clamp(24px,7vw,32px)] font-semibold leading-[1.12] tracking-[-0.035em] [overflow-wrap:anywhere]">{food.nameTr}</h1>
           <p className="amount num">{fmtKcal(food.per100.kcal)}<small>kcal / 100 {food.basis}</small></p>
+          {photoCredit(photo) && <p className="credit">{photoCredit(photo)}</p>}
         </div>
       </div>
       <div className="meal-body">
@@ -135,6 +138,17 @@ export function FoodPage({ id: rawId }: { id?: string }) {
               </p>
             )}
           </Card>
+          {food.ingredients && (
+            <Card className="p-4 text-[13.5px] text-ink-2">
+              <h2 className="mb-1 text-[15px] font-bold text-ink">Standart tarif</h2>
+              <p className="mb-2 text-[12.5px] leading-5 text-ink-3">Bir tencere/tepsi için malzemeler. Pişmiş ağırlık yaklaşık {fmtG(food.cookedWeight ?? 0)} g; değerler USDA çiğ malzeme verilerinden hesaplandı. Kendi tarifin farklıysa değerler değişir.</p>
+              <ul className="divide-y divide-line">
+                {food.ingredients.map((i) => (
+                  <li key={i.name} className="flex justify-between gap-3 py-1.5"><span>{i.name}</span><span className="num shrink-0 font-semibold text-ink">{fmtG(i.grams)} g</span></li>
+                ))}
+              </ul>
+            </Card>
+          )}
           {food.recipe && (
             <Card className="p-4 text-[13.5px] text-ink-2">
               <h2 className="mb-1 text-[15px] font-bold text-ink">Tarif</h2>

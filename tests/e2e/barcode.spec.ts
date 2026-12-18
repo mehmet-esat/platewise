@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base";
 import { resolve } from "node:path";
 import { open } from "./helpers";
 

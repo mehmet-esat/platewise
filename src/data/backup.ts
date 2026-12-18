@@ -53,7 +53,7 @@ export async function buildBackup(): Promise<BackupFile> {
   return { app: BACKUP_APP, format: BACKUP_FORMAT, schemaVersion: SCHEMA_VERSION, createdAt: nowIso(), counts: countsOf(data), sha256: await sha256Hex(JSON.stringify(data)), data };
 }
 
-export const backupFileName = (d = new Date()) => `tabak-yedek-${d.toISOString().slice(0, 10)}.json`;
+export const backupFileName = (d = new Date()) => `platewise-yedek-${d.toISOString().slice(0, 10)}.json`;
 
 // ------------------------------------------------------------------ doğrulama
 
@@ -102,7 +102,7 @@ export async function verifyBackup(text: string): Promise<VerifyResult> {
     return { ok: false, error: "Dosya okunamadı: geçerli bir JSON değil ya da kesik." };
   }
   const head = z.object({ app: z.literal(BACKUP_APP), format: z.number(), schemaVersion: z.number().int(), createdAt: z.string(), sha256: z.string().length(64), data: z.record(z.string(), z.array(z.unknown())) }).safeParse(parsed);
-  if (!head.success) return { ok: false, error: "Bu bir Tabak yedek dosyası değil ya da dosya eksik." };
+  if (!head.success) return { ok: false, error: "Bu bir Platewise yedek dosyası değil ya da dosya eksik." };
   const b = head.data;
   if (b.format > BACKUP_FORMAT) return { ok: false, error: "Yedek, uygulamanın daha yeni bir sürümüyle alınmış; önce uygulamayı güncelleyin." };
   if (b.schemaVersion > SCHEMA_VERSION) return { ok: false, error: `Yedek daha yeni bir veri şemasıyla (sürüm ${b.schemaVersion}) alınmış; bu sürüm ${SCHEMA_VERSION}. Önce uygulamayı güncelleyin.` };

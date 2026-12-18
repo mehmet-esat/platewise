@@ -116,6 +116,9 @@ function trashLabel(name: TrashTable, r: Record<string, unknown>): { title: stri
 
 export const snapshotOf = (f: Food): FoodSnapshot => ({
   nameTr: f.nameTr,
+  ...(f.barcode ? { barcode: f.barcode } : {}),
+  ...(f.nameEn ? { nameEn: f.nameEn } : {}),
+  ...(f.wikiTitle ? { wikiTitle: f.wikiTitle } : {}),
   brand: f.brand,
   basis: f.basis,
   state: f.state,

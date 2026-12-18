@@ -1,0 +1,17 @@
+<!-- Platewise başlatıcı simgesi: mavi kare, tabağı gösteren açık halka ve halkanın boşluğundan çıkan onay çizgisi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+    <path android:pathData="M144,0 H368 A144,144 0 0 1 512,144 V368 A144,144 0 0 1 368,512 H144 A144,144 0 0 1 0,368 V144 A144,144 0 0 1 144,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="512" android:endY="512">
+                <item android:offset="0" android:color="#FF3B6BFF"/>
+                <item android:offset="1" android:color="#FF1534C9"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.55" android:strokeWidth="40" android:strokeLineCap="round"
+        android:pathData="M371.2,236.8 A136,136 0 1 1 275.2,140.8"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="44" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M180,276 L236,332 L400,132"/>
+</vector>

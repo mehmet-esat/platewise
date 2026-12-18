@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base";
 import { open, addFood } from "./helpers";
 
 test("besin ara, öğüne ekle, Bugün'de toplamı gör", async ({ page }) => {
@@ -42,11 +42,12 @@ test("yedeği indir, boş cihaza geri yükle", async ({ page, browser }, info) =
   await addFood(page, "tavuk göğsü çiğ", 150);
   await open(page, "/yedek");
   const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Yedeği indir" }).click()]);
-  expect(dl.suggestedFilename()).toMatch(/^tabak-yedek-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(dl.suggestedFilename()).toMatch(/^platewise-yedek-\d{4}-\d{2}-\d{2}\.json$/);
   const file = info.outputPath("yedek.json");
   await dl.saveAs(file);
 
   const other = await browser.newContext({ locale: "tr-TR", viewport: { width: 390, height: 844 } });
+  await other.addInitScript(() => localStorage.setItem("platewise-onboarded", "1"));
   const p2 = await other.newPage();
   await open(p2, "/yedek");
   await p2.locator('input[type="file"]').setInputFiles(file);

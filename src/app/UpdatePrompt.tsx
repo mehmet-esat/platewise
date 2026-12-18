@@ -31,7 +31,7 @@ export function UpdatePrompt() {
     <div className="fixed inset-x-0 top-[max(env(safe-area-inset-top),12px)] z-50 flex justify-center px-4">
       <div role="status" className="flex w-full max-w-md items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-[14px] shadow-[var(--shadow-lift)]">
         <RefreshCw className="size-5 shrink-0 text-accent" aria-hidden />
-        <span className="min-w-0 flex-1">{update ? "Tabak'ın yeni sürümü hazır." : "Tabak artık internetsiz de çalışır."}</span>
+        <span className="min-w-0 flex-1">{update ? "Platewise'ın yeni sürümü hazır." : "Platewise artık internetsiz de çalışır."}</span>
         {update && (
           <>
             <Button size="sm" variant="ghost" onClick={() => setUpdate(null)}>

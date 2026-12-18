@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base";
 import { open } from "./helpers";
 
 // 90 günlük belirlenimci örnek veriyle İlerleme ve Vücut grafiklerinin görüntüsü (docs/screenshots).

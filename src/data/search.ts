@@ -16,14 +16,16 @@ export interface SearchDoc {
   state: FoodState;
   confidence: Confidence;
   dataset: string;
-  /** 0 = kendi besinim/tarifim, 1 = Foundation, 2 = SR Legacy, 3 = FNDDS, 4 = Open Food Facts */
+  /** 0 = kendi besinim/tarifim, 1 = Foundation ve Türk mutfağı, 2 = SR Legacy, 3 = FNDDS, 4 = Open Food Facts */
   tier: number;
   translated: boolean;
-  popularQuery?: string;
+  popularQuery?: string[];
+  /** Fotoğraf için Vikipedi madde adı (Türk mutfağı paketi) */
+  wk?: string;
 }
 
-const TIER: Record<string, number> = { "usda-foundation": 1, "usda-srlegacy": 2, "usda-fndds": 3, "off-tr": 4, "off-live": 4 };
-const CONF: Record<string, Confidence> = { "usda-foundation": "reference_db", "usda-srlegacy": "reference_db", "usda-fndds": "reference_db", "off-tr": "community", "off-live": "community" };
+const TIER: Record<string, number> = { "tr-yemek": 1, "usda-foundation": 1, "usda-srlegacy": 2, "usda-fndds": 3, "off-tr": 4, "off-live": 4 };
+const CONF: Record<string, Confidence> = { "tr-yemek": "reference_db", "usda-foundation": "reference_db", "usda-srlegacy": "reference_db", "usda-fndds": "reference_db", "off-tr": "community", "off-live": "community" };
 
 const STOP = new Set(["ve", "ile", "veya", "or", "and", "with", "the", "of"]);
 export const processTerm = (t: string) => {
@@ -67,7 +69,8 @@ export function buildIndex(): Promise<MiniSearch<SearchDoc>> {
           alt: f.n ? (f.e ?? "") : "",
           brand: f.b ?? "",
           kw: [f.w, f.bc, f.pop].filter(Boolean).join(" "),
-          popularQuery: f.pop && foldTr(f.pop),
+          popularQuery: f.pop ? foldTr(f.pop).split("|") : undefined,
+          wk: f.wk,
           kcal: f.v[0] ?? null,
           basis: f.ba,
           state: f.st,
@@ -124,7 +127,7 @@ export async function searchFoods(query: string, limit = 60): Promise<SearchHit[
   for (const hit of hits) {
     const doc = docs.get(String(hit.id))!;
     if (doc.tier === 0 && foldTr(doc.name.trim()) === folded) personal.push({ ...doc, score: hit.score });
-    else if (doc.popularQuery === folded) basic.push({ ...doc, score: hit.score });
+    else if (doc.popularQuery?.includes(folded)) basic.push({ ...doc, score: hit.score });
     else if (rest.length < limit * 3) rest.push({ ...doc, score: hit.score });
   }
   return [...personal, ...basic, ...rerank(q, rest)].slice(0, limit);

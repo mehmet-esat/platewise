@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/data/db.ts";
 import { localDay } from "@/data/backup.ts";
-import { ACTIVITY, type ActivityLevel } from "@/core/nutrition/reference.ts";
+import { ACTIVITY_LEVELS, GOALS, type ActivityLevel, type Goal } from "@/core/nutrition/goals.ts";
 
 export const today = () => localDay(new Date());
 
@@ -51,6 +51,11 @@ export interface Settings {
   sex: Sex;
   glassMl: number;
   activityLevel: ActivityLevel | null;
+  /** Kilo hedefi; null ise plan koruma olarak hesaplanır */
+  goal: Goal | null;
+  targetWeightKg: number | null;
+  /** Haftalık hız, kg */
+  paceKg: number | null;
   /** Elle girilmiş referanslar otomatik hesaptan bağımsız saklanır. */
   refKcal: number | null;
   refProtein: number | null;
@@ -72,6 +77,9 @@ export const DEFAULT_SETTINGS: Settings = {
   sex: null,
   glassMl: 200,
   activityLevel: null,
+  goal: null,
+  targetWeightKg: null,
+  paceKg: null,
   refKcal: null,
   refProtein: null,
   refCarbs: null,
@@ -89,7 +97,9 @@ export async function loadSettings(): Promise<Settings> {
   for (const { key, value } of rows) {
     if (!Object.hasOwn(DEFAULT_SETTINGS, key)) continue;
     if (key.startsWith("ref") && (typeof value !== "number" || !Number.isFinite(value) || value <= 0)) continue;
-    if (key === "activityLevel" && (typeof value !== "string" || !Object.hasOwn(ACTIVITY, value))) continue;
+    if (key === "activityLevel" && (typeof value !== "string" || !Object.hasOwn(ACTIVITY_LEVELS, value))) continue;
+    if (key === "goal" && (typeof value !== "string" || !Object.hasOwn(GOALS, value))) continue;
+    if ((key === "targetWeightKg" || key === "paceKg") && (typeof value !== "number" || !Number.isFinite(value) || value <= 0)) continue;
     out[key] = value;
   }
   return out as unknown as Settings;
@@ -104,6 +114,23 @@ export async function setSetting<K extends keyof Settings>(key: K, value: Settin
   if (key === "theme") applyTheme(value as ThemePref);
 }
 
+/** Giriş (profil ve hedef) bir kez tamamlanır; bayrak bu cihazda tutulur. */
+const ONBOARD_KEY = "platewise-onboarded";
+export function isOnboarded() {
+  try {
+    return localStorage.getItem(ONBOARD_KEY) === "1";
+  } catch {
+    return true;
+  }
+}
+export function setOnboarded() {
+  try {
+    localStorage.setItem(ONBOARD_KEY, "1");
+  } catch {
+    /* özel modda localStorage olmayabilir */
+  }
+}
+
 export function applyTheme(pref: ThemePref) {
   try {
     localStorage.setItem("tabak-theme", pref);
@@ -112,5 +139,5 @@ export function applyTheme(pref: ThemePref) {
   }
   const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", dark ? "#0C1017" : "#F4F6F9"));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", dark ? "#070D1D" : "#EDF2FA"));
 }

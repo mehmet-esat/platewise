@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 import { open } from "./helpers";
 
 for (const theme of ["light", "dark"] as const) {

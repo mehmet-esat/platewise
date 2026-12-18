@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { LogoMark, Wordmark } from "@/ui/Logo.tsx";
 import { CalendarDays, Dumbbell, Home, LineChart, Menu, Plus, ScanBarcode, Search, Settings, Droplet, Zap, ChefHat, Scale, DatabaseBackup } from "lucide-react";
 import { go, href, useRoute } from "./router.ts";
 import { cx } from "@/ui/kit.tsx";
@@ -31,7 +32,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-1 px-4 py-6 lg:flex" aria-label="Ana menü">
         <a href={href("/")} className="mb-6 flex items-center gap-2.5 px-3">
           <Logo />
-          <span className="text-xl font-extrabold tracking-tight">Tabak</span>
+          <Wordmark className="text-xl" />
         </a>
         <button type="button" onClick={() => go("/ekle")} className="mb-4 flex h-12 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-ink shadow-[var(--shadow-lift)] transition active:scale-[0.98]">
           <Plus className="size-5" /> Besin ekle
@@ -109,14 +110,7 @@ function BottomNav({ path, fab, setFab }: { path: string; fab: boolean; setFab: 
 }
 
 export function Logo({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      <circle cx="16" cy="16" r="15" fill="var(--primary)" />
-      <circle cx="16" cy="16" r="10" fill="none" stroke="var(--primary-ink)" strokeWidth="2.2" opacity="0.9" />
-      <path d="M16 6 A10 10 0 0 1 25.5 19" fill="none" stroke="var(--accent)" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M24.7 21 A10 10 0 0 1 12 25.2" fill="none" stroke="#7fa1ff" strokeWidth="2.6" strokeLinecap="round" />
-    </svg>
-  );
+  return <LogoMark size={size} className="rounded-[9px]" />;
 }
 
 export const MENU_ITEMS = NAV.slice(3);

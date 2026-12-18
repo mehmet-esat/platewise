@@ -121,10 +121,10 @@ export function TodayPage() {
             <ChevronRight size={22} aria-hidden />
           </button>
         </div>
-        <a href={href(slide === 2 ? "/aktivite" : "/ayarlar")} className="goal-link">
+        <a href={href(slide === 2 ? "/aktivite" : "/ayarlar")} className="goal-link" data-over={(slide === 0 && !!reference && (known(totals.kcal) ?? 0) > reference) || undefined}>
           {slide === 2 ? "Aktivite kayıtları" : slide === 1
             ? settings.refWaterMl ? `İçme suyu · ${fmtInt(settings.refWaterMl)} ml` : "İçme suyu ayarları"
-            : reference ? `${auto ? "Tahmini ihtiyaç" : "Günlük referans"} · ${auto ? "≈ " : ""}${fmtInt(reference)} kcal` : isToday ? "Günlük hedefleri ayarla" : "Günlük hedefler"}
+            : reference ? goalText(reference, known(totals.kcal) ?? 0, auto) : isToday ? "Günlük hedefleri ayarla" : "Günlük hedefler"}
           <ChevronRight size={15} aria-hidden />
         </a>
         <MacroPanel totals={totals} refs={isToday ? refs : undefined} />
@@ -445,4 +445,12 @@ function Tween({ value, ms = 700 }: { value: number | null; ms?: number }) {
       <span className="sr-only">{fmtKcal(value)}</span>
     </>
   );
+}
+
+/** "Hedef 1.590 kcal · 1.120 kaldı" ya da aşıldıysa "240 fazla" */
+function goalText(goal: number, eaten: number, auto: boolean) {
+  const left = Math.round(goal - eaten);
+  const head = `${auto ? "Hedef" : "Günlük referans"} ${fmtInt(goal)} kcal`;
+  if (eaten <= 0) return head;
+  return `${head} · ${left >= 0 ? `${fmtInt(left)} kaldı` : `${fmtInt(-left)} fazla`}`;
 }

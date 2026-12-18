@@ -7,5 +7,7 @@ const run = (f, args = []) => execFileSync(process.execPath, [f, ...args], { std
 if (process.argv.includes("--off")) run("scripts/data/off-extract.mjs");
 run("scripts/data/build-usda.mjs");
 run("scripts/data/build-off.mjs");
+// Yemekler USDA paketlerinden hesaplandığı için onlardan sonra üretilir.
+run("scripts/data/build-dishes.mjs");
 run("scripts/data/quality-report.mjs");
 console.log("Paketler güncellendi. Değişiklikler: docs/data-reports/, kalite özeti: docs/data-quality.md");

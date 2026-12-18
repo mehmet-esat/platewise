@@ -1,20 +1,23 @@
-import { ArrowUpRight, Scale } from "lucide-react";
-import { ACTIVITY, type ActivityLevel } from "@/core/nutrition/reference.ts";
-import { fmtDayYear } from "@/core/date.ts";
+import { ArrowUpRight, RotateCcw, Scale } from "lucide-react";
+import { ACTIVITY_LEVELS, GOALS, PACES, weightRange, type ActivityLevel, type Goal } from "@/core/nutrition/goals.ts";
+import { addDays, fmtDayYear } from "@/core/date.ts";
 import { fmtG, fmtInt } from "@/core/text.ts";
-import { setSetting, type Settings } from "@/app/store.ts";
+import { setSetting, today, type Settings } from "@/app/store.ts";
 import { useDailyReference } from "@/app/useDailyReference.ts";
-import { href } from "@/app/router.ts";
+import { go, href } from "@/app/router.ts";
+import { NumberField } from "@/ui/kit.tsx";
+import { BmiGauge } from "@/pages/Onboarding.tsx";
 
-const tables = "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/";
+const select = "h-12 w-full rounded-2xl border border-line bg-surface px-3";
 
 export function DailyTargets({ settings }: { settings: Settings }) {
-  const { estimate, weight } = useDailyReference(settings);
+  const { estimate: plan, weight } = useDailyReference(settings);
   const needs = [
-    !settings.birthYear && "doğum yılı", !settings.birthMonth && "doğum ayı",
-    !settings.heightCm && "boy", !settings.sex && "cinsiyet",
+    !settings.birthYear && "doğum yılı", !settings.heightCm && "boy", !settings.sex && "cinsiyet",
     !weight && "kilo ölçümü", !settings.activityLevel && "hareket düzeyi",
   ].filter(Boolean);
+  const goal = settings.goal ?? "maintain";
+  const range = settings.heightCm && settings.heightCm >= 120 && settings.heightCm <= 250 ? weightRange(settings.heightCm) : null;
 
   return (
     <>
@@ -23,37 +26,66 @@ export function DailyTargets({ settings }: { settings: Settings }) {
         <span className="flex-1">{weight ? `${fmtG(weight.weightKg)} kg · ${fmtDayYear(weight.date)}` : "Kilo ölçümü ekle"}</span>
         <ArrowUpRight className="size-4" aria-hidden />
       </a>
-      <label htmlFor="habitual" className="text-sm font-semibold">Günlük hareket düzeyi</label>
-      <select id="habitual" className="h-12 w-full rounded-2xl border border-line bg-surface px-3"
-        value={settings.activityLevel ?? ""}
+      <label htmlFor="habitual" className="text-sm font-semibold">Hareket düzeyi</label>
+      <select id="habitual" className={select} value={settings.activityLevel ?? ""}
         onChange={(e) => setSetting("activityLevel", (e.target.value || null) as ActivityLevel | null)}>
         <option value="">Elle belirle</option>
-        {Object.entries(ACTIVITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        {(Object.keys(ACTIVITY_LEVELS) as ActivityLevel[]).map((k) => <option key={k} value={k}>{ACTIVITY_LEVELS[k].label} · {ACTIVITY_LEVELS[k].hint}</option>)}
       </select>
-      <p className="text-[13px] leading-5 text-ink-2">Olağan haftanızı düşünün. Günün çoğunu oturarak geçiriyorsanız hareketsiz, günlük işlere ek olarak biraz yürüyorsanız az hareketli, düzenli egzersiz yapıyorsanız hareketli, yoğun antrenman veya ağır iş yapıyorsanız çok hareketli seçeneğini değerlendirin.</p>
-      {estimate ? (
+      <label htmlFor="goal" className="text-sm font-semibold">Hedef</label>
+      <select id="goal" className={select} value={goal}
+        onChange={(e) => {
+          const g = e.target.value as Goal;
+          setSetting("goal", g);
+          setSetting("paceKg", g === "maintain" ? null : PACES[g][1]);
+          if (g === "maintain") setSetting("targetWeightKg", null);
+        }}>
+        {(Object.keys(GOALS) as Goal[]).map((k) => <option key={k} value={k}>{GOALS[k]}</option>)}
+      </select>
+      {goal !== "maintain" && (
+        <div className="grid grid-cols-2 gap-3">
+          <NumberField label="Hedef kilo" unit="kg" value={settings.targetWeightKg} onChange={(v) => setSetting("targetWeightKg", v)} min={30} max={350} clearOnInvalid />
+          <div>
+            <label htmlFor="pace" className="mb-1.5 block text-[13px] font-semibold text-ink-2">Haftalık hız</label>
+            <select id="pace" className={select} value={settings.paceKg ?? PACES[goal][1]} onChange={(e) => setSetting("paceKg", Number(e.target.value))}>
+              {PACES[goal].map((p) => <option key={p} value={p}>{String(p).replace(".", ",")} kg / hafta</option>)}
+            </select>
+          </div>
+        </div>
+      )}
+      {plan ? (
         <div className="rounded-[20px] bg-accent-soft p-4" aria-live="polite">
-          <h3 className="text-sm font-semibold text-accent-ink">Tahmini günlük enerji ihtiyacı</h3>
-          <div className="num py-2 text-3xl font-bold" data-testid="estimated-kcal">≈ {fmtInt(estimate.kcal)} <span className="text-sm">kcal/gün</span></div>
-          <p className="text-[13px] leading-5">Yaş ay bazında hesaplanır. {estimate.growth > 0 && "Büyüme payı dahildir. "}Hareket zaten hesaba katılır. İhtiyacınız günden güne değişebilir. Bu değer bir üst sınır değildir.</p>
+          <h3 className="text-sm font-semibold text-accent-ink">Günlük kalori hedefi</h3>
+          <div className="num py-2 text-3xl font-bold" data-testid="estimated-kcal">{fmtInt(plan.kcal)} <span className="text-sm">kcal/gün</span></div>
+          <p className="text-[13px] leading-5">
+            Bazal metabolizma {fmtInt(plan.bmr)} kcal, günlük harcama yaklaşık {fmtInt(plan.tdee)} kcal.
+            {plan.goal !== "maintain" && ` Günlük ${plan.goal === "lose" ? "açık" : "fazla"} ${fmtInt(Math.abs(plan.delta))} kcal.`}
+            {plan.weeks != null && ` Hedefe tahmini varış: ${plan.weeks} hafta (${fmtDayYear(addDays(today(), plan.weeks * 7))}).`}
+            {plan.clamped && " Seçilen hız güvenli alt sınırın altına indiği için hedef alt sınırda tutuldu."}
+          </p>
           <dl className="mt-3 divide-y divide-ink/10 text-sm">
-            {([["Protein", estimate.protein], ["Karbonhidrat", estimate.carbs], ["Yağ", estimate.fat]] as const).map(([label, range]) => (
-              <div key={label} className="flex justify-between py-2"><dt>{label}</dt><dd className="num font-semibold">{range.join("–")} g</dd></div>
+            {([["Protein", plan.protein], ["Karbonhidrat", plan.carbs], ["Yağ", plan.fat], ["Lif", plan.fiber]] as const).map(([label, g]) => (
+              <div key={label} className="flex justify-between py-2"><dt>{label}</dt><dd className="num font-semibold">{g} g</dd></div>
             ))}
-            <div className="flex justify-between py-2"><dt>Lif</dt><dd className="num font-semibold">{estimate.fiber} g</dd></div>
-            <div className="flex justify-between py-2"><dt>Toplam su</dt><dd className="num font-semibold">{fmtG(estimate.totalWaterL)} L</dd></div>
+            <div className="flex justify-between py-2"><dt>İçme suyu</dt><dd className="num font-semibold">{fmtInt(plan.waterMl)} ml</dd></div>
           </dl>
-          <p className="mt-2 text-[12.5px] leading-5 text-ink-2">Makro aralıkları enerjinin dağılımını gösterir. Tüm üst uçları birlikte hedeflemeyin. Toplam suya yiyecekler ve tüm içecekler dahildir. İçtiğiniz su ayrıca kaydedilir.</p>
+          <div className="mt-3"><BmiGauge bmi={plan.bmi} /></div>
+          <p className="mt-3 text-[13px] leading-5">İdeal kilo ≈ {fmtG(plan.idealKg)} kg · sağlıklı aralık {fmtG(plan.healthyKg[0])}–{fmtG(plan.healthyKg[1])} kg</p>
         </div>
-      ) : <p className="rounded-2xl bg-surface-2 p-3 text-sm" role="status">{needs.length ? "Tahmin için gerekenler · " + needs.join(", ") : "Profil bilgilerini kontrol edin. Hesap 5 yaş ve üzeri için kullanılabilir."}</p>}
+      ) : (
+        <p className="rounded-2xl bg-surface-2 p-3 text-sm" role="status">
+          {needs.length ? "Hedef için gerekenler · " + needs.join(", ") : "Hesap 18 yaş ve üzeri, 120–250 cm boy ve 30–350 kg için yapılır."}
+          {range && ` Boyun için ideal kilo ≈ ${fmtG(range.idealKg)} kg.`}
+        </p>
+      )}
+      <button type="button" onClick={() => go("/baslangic")} className="flex items-center justify-center gap-2 rounded-2xl border border-line p-3 text-sm font-semibold text-accent-ink">
+        <RotateCcw className="size-4" aria-hidden /> Soruları baştan yanıtla
+      </button>
       <details className="text-[13px] leading-5 text-ink-2">
-        <summary className="cursor-pointer font-semibold text-accent-ink">Hesap yöntemi ve kaynaklar</summary>
-        <p className="my-2">DRI 2023 denklemleri benzer profillerin ortalama ihtiyacını tahmin eder. Bugüne kadarki son kilo ölçümü kullanılır. Büyüme hızınız veya sağlık durumunuz ihtiyacı değiştirebilir. Gebelik ve emzirme için bu hesap uygun değildir.</p>
-        <p>Karbonhidrat için referans aralık toplam enerjinin %45–65’idir. 5–18 yaş için protein %10–30, yağ %25–35 aralığındadır. 19 yaşından itibaren aralıklar %10–35 ve %20–35 olur. Protein ve karbonhidrat için 4, yağ için 9 kcal/g kullanılır. Lif ve su yaş grubu için yeterli alım değerleridir.</p>
-        <div className="mt-2 flex flex-wrap gap-3 font-semibold text-accent-ink underline">
-          <a href={tables + "equations-estimate-energy-requirement.html"} target="_blank" rel="noreferrer">Enerji denklemleri</a>
-          <a href={tables + "reference-values-macronutrients.html"} target="_blank" rel="noreferrer">Besin tabloları</a>
-        </div>
+        <summary className="cursor-pointer font-semibold text-accent-ink">Hesap yöntemi</summary>
+        <p className="my-2">Bazal metabolizma Mifflin-St Jeor denklemiyle hesaplanır ve hareket çarpanıyla (1,2 · 1,375 · 1,55 · 1,725) günlük harcamaya çevrilir. Kilo verme ya da alma hızı 1 kg ≈ 7.700 kcal kabulüyle günlük açığa çevrilir. Günlük hedef kadınlarda 1.200, erkeklerde 1.500 kcal’nin altına inmez.</p>
+        <p>Protein kilo başına 1,4 g (korumada) ya da 1,8 g’dır; fazla kiloda sağlıklı aralığın üst ucundaki kilo kullanılır. Yağ enerjinin %27–30’u, kalanı karbonhidrattır. Lif 1.000 kcal başına 14 g. İçme suyu EFSA’nın toplam su değerinin yaklaşık %80’idir. İdeal kilo VKİ 22’ye, sağlıklı aralık VKİ 18,5–24,9’a karşılık gelir.</p>
+        <a className="mt-2 inline-block font-semibold text-accent-ink underline" href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noreferrer">Mifflin-St Jeor (1990)</a>
       </details>
     </>
   );

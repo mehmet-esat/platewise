@@ -66,6 +66,7 @@ export function PageHeader({ title, sub, backTo, actions, big }: { title: string
 }
 
 const SOURCE_TEXT: Record<string, string> = {
+  "tr-yemek": "Standart tarif",
   "usda-foundation": "USDA",
   "usda-srlegacy": "USDA SR",
   "usda-fndds": "USDA yemek",

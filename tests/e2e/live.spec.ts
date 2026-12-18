@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./base";
 import { open, addFood } from "./helpers";
 
 // Open Food Facts canlı sorgusu taklit edilir: gerçek sunucuya istek gitmez, sonuç belirlenimci olur.

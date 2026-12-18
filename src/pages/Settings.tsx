@@ -38,7 +38,7 @@ export function SettingsPage() {
           <Segmented label="Tema" value={s.theme} onChange={(v) => setSetting("theme", v)} options={[{ value: "system", label: "Sistem" }, { value: "light", label: "Açık" }, { value: "dark", label: "Koyu" }]} />
         </Section>
 
-        <Section title="Günlük hedefler" desc="Profil bilgileri bu cihazda kalır. Enerji tahmini için doğum ayını da girin. Hareket düzeyi seçince hesap otomatik güncellenir.">
+        <Section title="Profil ve hedef" desc="Bilgiler bu cihazda kalır. Bir değeri değiştirince günlük hedef hemen yeniden hesaplanır.">
           <div className="grid grid-cols-2 gap-3">
             <NumberField clearOnInvalid label="Doğum yılı" value={s.birthYear} onChange={num("birthYear")} min={1900} max={year} />
             <NumberField clearOnInvalid label="Doğum ayı (isteğe bağlı)" value={s.birthMonth} onChange={num("birthMonth")} min={1} max={12} />
@@ -86,12 +86,12 @@ export function SettingsPage() {
             ))}
           </ul>
           <p className="text-[12px] leading-5 text-ink-3">
-            USDA adları uygulama içinde Türkçeye çevrilmiştir; çevrilemeyen adlar İngilizce gösterilir. Open Food Facts verileri Open Database License (ODbL) ile, içerikleri Database Contents License ile lisanslıdır; fotoğraflar CC BY-SA'dır. TürKomp verileri uygulamaya eklenmedi: değerleri kullanıcı kendisi girebilir.
+            USDA adları uygulama içinde Türkçeye çevrilmiştir; çevrilemeyen adlar İngilizce gösterilir. Open Food Facts verileri Open Database License (ODbL) ile, içerikleri Database Contents License ile lisanslıdır; fotoğraflar CC BY-SA'dır. TürKomp verileri uygulamaya eklenmedi: değerleri kullanıcı kendisi girebilir. Türk mutfağı yemekleri standart ev tariflerinden, USDA çiğ malzeme değerleriyle hesaplanır; her yemeğin tarifi besin sayfasında görünür. Fotoğraflar uygulamaya dahil değildir: internet varken paketli ürünlerde Open Food Facts'ten (CC BY-SA), yemeklerde Vikipedi / Wikimedia Commons'tan (fotoğrafa göre CC lisansları) gösterilir ve temsilidir.
           </p>
         </Section>
 
         <Section title="Uygulama hakkında">
-          <p className="text-[13px] leading-5 text-ink-2">Tabak 0.1 · Hesap yok, reklam yok, izleme yok. Tüm kayıtlar yalnızca bu cihazda tutulur. Verileri temizlemeden önce yedek alın.</p>
+          <p className="text-[13px] leading-5 text-ink-2">Platewise 0.2 · Hesap yok, reklam yok, izleme yok. Tüm kayıtlar yalnızca bu cihazda tutulur. Verileri temizlemeden önce yedek alın.</p>
         </Section>
       </div>
     </div>

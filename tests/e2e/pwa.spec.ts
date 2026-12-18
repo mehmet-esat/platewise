@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base";
 
 // Üretim derlemesi gerekir. Önizleme sunucusunu Playwright başlatır.
 test.use({ baseURL: "http://localhost:4173/" });

@@ -19,8 +19,18 @@ export interface PackFood {
   eb?: string;
   ec?: 1;
   w?: string;
-  /** Bu kaydı öne çıkaran tek sözcüklü Türkçe sorgu. */
+  /** Bu kaydı öne çıkaran Türkçe sorgu(lar), "|" ile ayrılır. */
   pop?: string;
+  /** Standart tarif: [malzeme, g] */
+  rc?: [string, number][];
+  /** Tarifin pişmiş ağırlığı (g) */
+  ry?: number;
+  /** Fotoğraf için Türkçe Vikipedi madde adı */
+  wk?: string;
+  /** Tarif notu ("şekersiz", "iç malzemeler hariç") */
+  nt?: string;
+  /** Tarifte kullanılan USDA kayıtları */
+  src?: string[];
   lm?: string;
   img?: string;
   al?: number;
@@ -70,7 +80,8 @@ export function unpackValues(v: (number | null)[]): Nutrients {
   return out;
 }
 
-const DATASET_INFO: Record<string, { kind: Food["source"]["kind"]; confidence: Confidence; license: string; note?: string; url: (id: string) => string }> = {
+const DATASET_INFO: Record<string, { kind: Food["source"]["kind"]; confidence: Confidence; license: string; note?: string; url: (id: string) => string | undefined }> = {
+  "tr-yemek": { kind: "recipe", confidence: "reference_db", license: "Malzemeler CC0 1.0 — USDA FoodData Central", note: "Standart ev tarifinden hesaplandı; tarife göre ±%20–30 değişebilir", url: () => undefined },
   "usda-foundation": { kind: "usda", confidence: "reference_db", license: "CC0 1.0 — USDA FoodData Central", url: (id) => `https://fdc.nal.usda.gov/food-details/${id}/nutrients` },
   "usda-srlegacy": { kind: "usda", confidence: "reference_db", license: "CC0 1.0 — USDA FoodData Central", note: "2018, güncellenmeyen referans", url: (id) => `https://fdc.nal.usda.gov/food-details/${id}/nutrients` },
   "usda-fndds": { kind: "usda", confidence: "reference_db", license: "CC0 1.0 — USDA FoodData Central", note: "ABD tarifine göre", url: (id) => `https://fdc.nal.usda.gov/food-details/${id}/nutrients` },
@@ -107,7 +118,7 @@ export function packToFood(dataset: string, version: string, retrievedAt: string
       lastModified: p.lm,
       url: info?.url(p.i),
       license: info?.license ?? "",
-      note: info?.note,
+      note: [info?.note, p.nt].filter(Boolean).join(" · ") || undefined,
       energyBasis: p.eb,
     },
     confidence: info?.confidence ?? "community",
@@ -117,5 +128,8 @@ export function packToFood(dataset: string, version: string, retrievedAt: string
     },
     energyCalculated: p.ec === 1,
     labelImageUrl: p.img,
+    ingredients: p.rc?.map(([name, grams]) => ({ name, grams })),
+    cookedWeight: p.ry,
+    wikiTitle: p.wk,
   };
 }

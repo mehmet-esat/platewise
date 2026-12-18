@@ -16,7 +16,7 @@ export async function exportCsv(kind: "entries" | "daily" | "activities" | "body
   if (kind === "entries") {
     const rows = (await db().entries.orderBy("date").toArray()).filter((e) => !e.deletedAt);
     return [
-      `tabak-kayitlar-${date}.csv`,
+      `platewise-kayitlar-${date}.csv`,
       toCsv([
         ["Tarih", "Öğün", "Besin", "Marka", "Miktar", "Birim", "Enerji (kcal)", "Protein (g)", "Karbonhidrat (g)", "Yağ (g)", "Lif (g)", "Şeker (g)", "Doymuş yağ (g)", "Tuz (g)", "Güven", "Kaynak"],
         ...rows.map((e) => [e.date, MEAL_LABELS[e.meal], e.snapshot.nameTr, e.snapshot.brand ?? "", num(e.amountBase), e.snapshot.basis, num(e.nutrients.kcal, 0), num(e.nutrients.protein), num(e.nutrients.carbs), num(e.nutrients.fat), num(e.nutrients.fiber), num(e.nutrients.sugar), num(e.nutrients.satFat), num(e.nutrients.salt, 2), CONFIDENCE_LABELS[e.snapshot.confidence], e.snapshot.source.dataset ?? e.snapshot.source.kind]),
@@ -28,7 +28,7 @@ export async function exportCsv(kind: "entries" | "daily" | "activities" | "body
     const water = (await db().water.toArray()).filter((w) => !w.deletedAt);
     const days = [...new Set([...rows.map((r) => r.date), ...water.map((w) => w.date)])].sort();
     return [
-      `tabak-gunluk-${date}.csv`,
+      `platewise-gunluk-${date}.csv`,
       toCsv([
         ["Tarih", "Kayıt sayısı", "Enerji (kcal)", "Protein (g)", "Karbonhidrat (g)", "Yağ (g)", "Lif (g)", "Su (ml)", "Eksik enerji değeri olan kayıt"],
         ...days.map((d) => {
@@ -42,7 +42,7 @@ export async function exportCsv(kind: "entries" | "daily" | "activities" | "body
   if (kind === "activities") {
     const rows = (await db().activities.orderBy("date").toArray()).filter((a) => !a.deletedAt);
     return [
-      `tabak-aktiviteler-${date}.csv`,
+      `platewise-aktiviteler-${date}.csv`,
       toCsv([
         ["Tarih", "Tür", "Aktivite", "Süre (dk)", "Mesafe (km)", "Ort. nabız", "Cihaz kcal", "Set sayısı", "Hacim (kg)", "Not"],
         ...rows.map((a) => {
@@ -54,5 +54,5 @@ export async function exportCsv(kind: "entries" | "daily" | "activities" | "body
     ];
   }
   const rows = (await db().body.orderBy("date").toArray()).filter((b) => !b.deletedAt);
-  return [`tabak-vucut-${date}.csv`, toCsv([["Tarih", "Kilo (kg)", "Bel (cm)"], ...rows.map((b) => [b.date, num(b.weightKg), num(b.waistCm)])])];
+  return [`platewise-vucut-${date}.csv`, toCsv([["Tarih", "Kilo (kg)", "Bel (cm)"], ...rows.map((b) => [b.date, num(b.weightKg), num(b.waistCm)])])];
 }

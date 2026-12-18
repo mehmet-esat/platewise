@@ -4,7 +4,11 @@ import { back, go, useRoute } from "@/app/router.ts";
 import { useUi } from "@/app/store.ts";
 import { fmtDayYear, parseDay, toDay } from "@/core/date.ts";
 import { fmtKcal } from "@/core/text.ts";
-import { FoodArt } from "@/ui/FoodArt.tsx";
+import { FoodPhoto } from "@/ui/FoodArt.tsx";
+import { photoKey } from "@/data/photos.ts";
+import type { FoodSnapshot } from "@/data/db.ts";
+
+const keyOf = (f: FoodSnapshot) => photoKey({ dataset: f.source.dataset, ref: f.source.ref, barcode: f.barcode, nameEn: f.nameEn, wikiTitle: f.wikiTitle });
 import { dayTotals } from "@/data/repo.ts";
 import { Button, Sheet, Spinner } from "@/ui/kit.tsx";
 import { addPath, groupMeals, known, MacroColumns, mealPath } from "@/ui/MealSummary.tsx";
@@ -35,7 +39,7 @@ export function MealDetailPage({ meal }: { meal: string }) {
   return (
     <article className="meal-detail">
       <div className="meal-cover">
-        <FoodArt name={main.nameTr} />
+        <FoodPhoto large name={main.nameTr} photo={keyOf(main)} />
         <header className="cover-bar">
           <button aria-label="Geri dön" onClick={() => back("/")}><ChevronLeft size={24} aria-hidden /></button>
           <h1>Öğün detayı</h1>
@@ -61,7 +65,7 @@ export function MealDetailPage({ meal }: { meal: string }) {
             {list.map((e) => (
               <li key={e.id}>
                 <button onClick={() => go("/kayit/" + e.id)}>
-                  <FoodArt name={e.snapshot.nameTr} className="thumb" />
+                  <FoodPhoto name={e.snapshot.nameTr} className="thumb" photo={keyOf(e.snapshot)} />
                   <span className="min-w-0 flex-1"><strong className="truncate">{e.snapshot.nameTr}</strong><small className="num truncate">{amountText(e)}</small></span>
                   <span className="num text-[14.5px] font-semibold">{fmtKcal(e.nutrients.kcal)} <span className="text-[11.5px] font-medium text-ink-3">kcal</span></span>
                 </button>

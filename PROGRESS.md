@@ -1,6 +1,6 @@
 # Tabak — İlerleme
 
-Son güncelleme: 18.12.2026 19:30. Plan: `../plans/02-Beslenme-Plan.md`.
+Son güncelleme: 18.12.2026 20:20. Uygulamanın adı artık **Platewise** (paket kimliği `local.tabak.app` ve klasör adı değişmedi). Plan: `../plans/02-Beslenme-Plan.md`.
 
 ## Tamamlanan (testle doğrulandı, ekranı incelendi)
 - **Veri hattı (USDA):** `npm run data:usda` → `public/data/usda-foundation.json` (424), `usda-srlegacy.json` (7.793), `usda-fndds.json` (5.431; 1 ret: "Milk, human", hiçbir değer yok). Manifestte SHA-256, kayıt/ret sayısı, lisans, sürüm.
@@ -16,7 +16,7 @@ Son güncelleme: 18.12.2026 19:30. Plan: `../plans/02-Beslenme-Plan.md`.
 - **Aktivite:** E2E (35 dk, 3,2 km kaydedilir, Bugün'de görünür; kaloriden düşülmez).
 - **Vücut ölçümü:** E2E (72,5 kg kaydedilir, listede görünür).
 - **Tarifler:** E2E (malzeme seçmek için aramaya gidip dönünce taslak korunur, 400 g mercimek ÷ 4 porsiyon = 116 kcal, kaydedilir, listede görünür).
-- **Yedekleme:** E2E (yedek indirilir, adı `tabak-yedek-YYYY-AA-GG.json`, boş bir tarayıcıya birleştirme ile geri yüklenir, kayıtlar aynı). Birim: değiştirilmiş/kesik/yeni şemalı dosya reddedilir, hiçbir şey yazılmaz; işlem öncesi anlık görüntü; anlık görüntüye dönüş; CSV.
+- **Yedekleme:** E2E (yedek indirilir, adı `platewise-yedek-YYYY-AA-GG.json`, boş bir tarayıcıya birleştirme ile geri yüklenir, kayıtlar aynı). Birim: değiştirilmiş/kesik/yeni şemalı dosya reddedilir, hiçbir şey yazılmaz; işlem öncesi anlık görüntü; anlık görüntüye dönüş; CSV.
 - **Çevrimdışı kurulum (PWA):** üretim derlemesi + E2E: service worker 28 dosyayı (veri paketleri dahil, 7,8 MB) önbelleğe alır; internet kesikken uygulama açılır ve arama çalışır. Manifest Türkçe, 192/512 simge, `standalone`.
 - **Ekranlar (14):** Bugün, Besin ekle, Geçmiş, Menü, Ayarlar, Yedekleme, Tariflerim, Yeni tarif, Aktivite, Aktivite ekle, İlerleme, Vücut, Etiketten gir, Barkod. E2E her biri 360/768/1440 px × açık/koyu temada örnek veriyle açılır: yatay taşma yok, axe "ciddi/kritik" ihlal yok. 360 px açık/koyu ve 1440 px açık ekran görüntüleri tek tek incelendi.
 
@@ -34,6 +34,11 @@ Son güncelleme: 18.12.2026 19:30. Plan: `../plans/02-Beslenme-Plan.md`.
 - **Günlük hedefler:** Kullanıcı talebiyle ilk planın otomatik tahmin kısıtı değişti. Ayarlar'da hareket düzeyi seçildiğinde DRI 2023 enerji tahmini, yaşa göre makro aralıkları, lif ve toplam su gösterilir. Kişisel referanslar saklanır. Kilo değişimi hedefi yok. Ulusal Akademiler örneği, çocuk ve yetişkin katsayıları, geçersiz profil ve eski yedekler test edildi.
 - **Windows:** Başlat menüsündeki Tabak kısayolundan Edge uygulama penceresi açıldı. PWA manifesti yerel adreste doğrulandı.
 
+- **Giriş ve kilo hedefli plan (18.12):** ilk açılışta karşılama → cinsiyet → doğum tarihi → boy ve kilo (canlı VKİ göstergesi) → hareket düzeyi → hedef (ver/koru/al, hedef kilo, haftalık 0,25–1 kg) → plan. Plan: Mifflin-St Jeor bazal metabolizma × hareket çarpanı (1,2/1,375/1,55/1,725), hedefe göre 1 kg ≈ 7.700 kcal açık/fazla, alt sınır kadın 1.200 / erkek 1.500 kcal. Protein 1,4 g/kg (koruma) ya da 1,8 g/kg (fazla kiloda sağlıklı aralığın üst ucundaki kilo), yağ %27–30, kalan karbonhidrat, lif 14 g/1.000 kcal, içme suyu EFSA. VKİ sınıfı, ideal kilo (VKİ 22), sağlıklı aralık (VKİ 18,5–24,9) ve tahmini varış tarihi gösterilir. Kilo bugünün ölçümü olarak kaydedilir. Ana sayfada "Hedef 1.630 kcal · 1.120 kaldı". "Atla" ile geçilebilir; Ayarlar → "Soruları baştan yanıtla" ile yeniden açılır. Birim (8 test, elle hesaplanmış değerler) + E2E (iki giriş testi, Ayarlar'dan hedef değiştirme). Açık/koyu tema 375 px'te incelendi.
+- **Türk mutfağı paketi (18.12):** `npm run data:dishes` (`scripts/data/build-dishes.mjs`) → `public/data/tr-yemek.json`, 50 yemek (çorbalar, zeytinyağlılar, etli yemekler, kebaplar, pilavlar, mezeler, hamur işleri, tatlılar, ayran, çay) ve 190'dan fazla ad (ör. "ezo gelin", "yaprak dolması", "iskender", "gevrek"). Değerler `scripts/data/dishes.mjs`'teki standart ev tariflerinden USDA çiğ malzeme değerleriyle, pişmiş ağırlığa bölünerek hesaplanır. Her yemeğin sayfasında tarif ve malzemeler görünür; kaynak "Standart tarif". 42 genel sorguda (imam bayıldı, gözleme, cacık, musakka, iskender…) ilk sonuç bu pakettir.
+- **Arama sonuçlarında fotoğraf (18.12):** fotoğraflar uygulamaya gömülmez; internet varken paketli ürünlerde Open Food Facts ön yüz fotoğrafı (barkodla, yalnızca ekranda görünen satırlar, dakikada en çok 30 istek), yemeklerde Vikipedi maddesinin görseli, USDA besinlerinde İngilizce Vikipedi görseli. Yalnızca adres önbelleğe alınır. Fotoğraf yoksa ya da yüklenemezse temsili simge. Besin ve öğün detayında kapak fotoğrafı ve "Temsili fotoğraf: Vikipedi" / "Fotoğraf: Open Food Facts" notu. 50 yemeğin madde adları tek tek denetlendi, yanlış yemeği gösterenler (ör. "Sote" için havuç) çıkarıldı.
+- **Ad ve logo (18.12):** Platewise. İşaret: tabağı gösteren açık halka ve boşluğundan çıkan onay çizgisi. Uygulama içi logo, PWA simgeleri (192, 512, maskelenebilir), Android başlatıcı simgesi ve açılış ekranı yenilendi. Yedek ve CSV dosya adları `platewise-…`; eski `tabak-yedek` dosyaları geri yüklenebilir.
+
 ## Devam eden (kod yazıldı, kısmen doğrulandı)
 - **Otomatik yedek izni:** tarayıcı yeniden açıldığında gerçek bir klasör için izin isteme adımı ("İzin ver ve yedekle") otomatik testte denenemez (OPFS izni hep verilidir). Kurulumda kullanıcıyla denenecek.
 - **Gerçek kamera:** sahte kamerayla doğrulandı; telefon kamerasıyla N13'te denenecek.
@@ -48,18 +53,24 @@ Son güncelleme: 18.12.2026 19:30. Plan: `../plans/02-Beslenme-Plan.md`.
 
 ## Bilinen sorunlar
 - Otomatik çevirinin kapsamadığı USDA adları İngilizce görünebilir.
+- USDA besinlerinin fotoğrafı İngilizce adın ilk sözcüğünden bulunur; genel madde görseli gelebilir (ör. "Meatballs" için köfteli çorba). Bu yüzden "temsili" yazılır.
+- Türk mutfağı değerleri tarif tahminidir: ev tarifine ve porsiyona göre ±%20–30 değişebilir. Kaşar yerine mozzarella, pekmez yerine melas değeri kullanıldı (tarifte yazılı).
 - Bazı USDA Foundation kayıtlarında enerji ve makrolar yok (ör. "Oil, olive, extra light"); listede "—", aramada geri sıraya itildi.
 - Android lint 0 hata, 3 uyarı (iki AndroidX sürüm bildirimi, Capacitor'un oluşturduğu config.xml). Gradle ayrıca flatDir ve Gradle 10 uyumluluğu uyarıları veriyor.
 
 ## Test sonuçları
 - `npm run typecheck` (tsc --noEmit) 0 hata. Ayrı bir web lint komutu tanımlı değil.
-- Vitest: **69/69** geçti (hesap motoru altın değerleri, fast-check, doğrulama, barkod, metin, VKİ yetişkin + DSÖ 5–19 yaş LMS, MET, depolama, yedekleme, CSV, OFF eşleme, arama sıralaması).
-- Playwright (sistem Edge, indirme yok): **35/35** geçti — akışlar (ekleme, düzenleme/geri al, etiket, su, aktivite, vücut, tarif, VKİ 5–19, hızlı kcal, gün/öğün kopyalama, favoriler, yedek indir/geri yükle, otomatik yedek klasörü), sahte kamerayla barkod, canlı OFF (taklit sunucu), paket güncelleme işareti, 90 günlük grafikler, 6 ekran taraması (14 ekran × 3 genişlik × 2 tema), 2 PWA (üretim derlemesi + önizleme).
+- Vitest: **69/69** geçti (DRI enerji testleri yerine 8 Mifflin-St Jeor plan testi) (hesap motoru altın değerleri, fast-check, doğrulama, barkod, metin, VKİ yetişkin + DSÖ 5–19 yaş LMS, MET, depolama, yedekleme, CSV, OFF eşleme, arama sıralaması).
+- Playwright (sistem Edge, indirme yok): **37/37** geçti (giriş akışı ve giriş ekranının açık/koyu ve 3 genişlikte erişilebilirlik taraması dahil) — akışlar (ekleme, düzenleme/geri al, etiket, su, aktivite, vücut, tarif, VKİ 5–19, hızlı kcal, gün/öğün kopyalama, favoriler, yedek indir/geri yükle, otomatik yedek klasörü), sahte kamerayla barkod, canlı OFF (taklit sunucu), paket güncelleme işareti, 90 günlük grafikler, 6 ekran taraması (14 ekran × 3 genişlik × 2 tema), 2 PWA (üretim derlemesi + önizleme).
 - Kaynak karşılaştırması: **60/60** aynı (50 USDA kaydı ham FDC dosyasıyla, 10 OFF ürünü canlı siteyle), `docs/data-verification.md`.
 - Derleme geçti. Ana JS 401,72 KB (gzip 124,40 KB). Vite parça boyutu uyarısı yok. Üretim PWA önbelleği 36 dosya. Gradle assembleDebug ve lintDebug geçti.
 - Veri: USDA 13.648 kayıt (1 ret), OFF 5.492 ürün (437 ret).
 
 ## Karar günlüğü
+- **Kalori hesabı değişti (18.12):** Health Canada DRI denklemleri yerine Mifflin-St Jeor × hareket çarpanı. Neden: kullanıcı, az hareketli biri için gösterilen ~4.000 kcal'yi saçma buldu; DRI denklemleri ortalama harcamayı tahmin ediyor, kilo hedefi yok. Klasik diyet uygulamalarındaki gibi hedef kilo ve haftalık hıza göre açık uygulanıyor, alt sınır korunuyor. Önceki "kalan gösterilmez" kararı kaldırıldı: kullanıcı hedef ve kalan kalori istedi. 18 yaş altında plan hesaplanmaz (denklem yetişkinler için).
+- **Türk mutfağı verisi (18.12):** TürKomp lisansı toplu aktarıma izin vermediği için kullanılmadı. Yemekler açık standart tariflerden USDA (CC0) malzeme değerleriyle hesaplanıyor. Malzeme seçiminde en eksiksiz kayıt tercih ediliyor (Foundation'da lif ölçülmemişse karbonhidrat boş kalıyordu).
+- **Fotoğraflar çevrimiçi (18.12):** kullanıcı uygulamaya gömülmesini istemedi ("çok yer kaplar"). OFF toplu arama ucu artık hesap istiyor, bu yüzden ürün başına istek ve görünürlüğe göre sıra kullanılıyor. Vikimedya yalnızca standart genişlikleri verdiği için kapakta 960 px isteniyor.
+- **Ad Platewise (18.12):** kullanıcı Türkçe değil, global bir ad istedi ve seçenekler arasından Platewise'ı seçti. Paket kimliği değişirse telefondaki veriler yeni uygulamaya geçmez; bu yüzden `local.tabak.app` korundu.
 - **Akıcılık ölçümü (18.12, Redmi Note 14, CDP ile):** Sürekli dalga animasyonu ana sayfayı 17 kare/sn'ye düşürüyordu; durdurulunca 120 kare/sn. Makro kutularındaki arka plan bulanıklığı kaydırmayı 99'dan 78 kare/sn'ye düşürüp takılma yaratıyordu. Neden kaldırıldı: telefonda hareketli içerik üstündeki bulanıklık ve sürekli büyüyen 1300 px katmanlar GPU'yu dolduruyor. Sonuç: ana sayfa dururken ve kaydırırken 120 kare/sn, takılan kare 0. Android pencere zemini tanımsız olduğu için açılışta siyah ekran vardı; açık/koyu zemin rengi verildi. Açılış ekranı mavi temaya alındı.
 - **Mavi tema ve sekmeler (18.12):** Su ve aktivite kartları referanstaki gibi sekmelere alındı. Neden: ana sayfa tek kaydırmada okunuyor. `?su=1` adresi Su sekmesiyle açılır. Enerji halkası kaldırıldı, hedefe ilerleme sayının altındaki çubukla gösterilir. Büyük sayı alınan enerjidir, "kalan" gösterilmez. Neden: referans bir üst sınır değil.
 - **Yerel veriler:** Android paylaşımında gerçek kayıt sonucu doğrulanamadığı için kullanıcı onayı olmadan son yedek tarihi ilerlemez. Eklenti günlüğü kapalı. Yedek fotoğrafları yalnızca gömülü veriden okunur. PC ve Android ayrı depolardır.

@@ -42,6 +42,10 @@ export interface FoodSnapshot {
   confidence: Food["confidence"];
   recipe?: Food["recipe"];
   energyCalculated?: boolean;
+  /** Fotoğraf bulmak için (eski kayıtlarda yok) */
+  barcode?: string;
+  nameEn?: string;
+  wikiTitle?: string;
 }
 
 export interface Entry extends Versioned {

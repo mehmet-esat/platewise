@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base";
 import { open, addFood } from "./helpers";
 
 // Klasör seçme penceresi otomatik testte açılamaz; yerine tarayıcının kendi özel dosya alanından (OPFS)
@@ -25,7 +25,7 @@ test("klasör seçilince ilk yedek yazılır; doğrulanabilir; günde bir kez yi
 
   const files = await page.evaluate(listBackups());
   expect(files).toHaveLength(1);
-  expect(files[0].name).toMatch(/^tabak-yedek-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(files[0].name).toMatch(/^platewise-yedek-\d{4}-\d{2}-\d{2}\.json$/);
   const ok = await page.evaluate(async (text) => {
     const { verifyBackup } = await import(/* @vite-ignore */ "/src/data/backup.ts");
     const v = await verifyBackup(text);

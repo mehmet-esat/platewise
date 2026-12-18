@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Shell } from "./Shell.tsx";
 import { useRoute } from "./router.ts";
-import { applyTheme, toast } from "./store.ts";
+import { applyTheme, isOnboarded, toast } from "./store.ts";
 import { boot, type BootResult } from "./boot.ts";
 import { Toasts, Spinner, Notice, Button } from "@/ui/kit.tsx";
 import { UpdatePrompt } from "./UpdatePrompt.tsx";
@@ -18,6 +18,7 @@ import { BackupPage } from "@/pages/Backup.tsx";
 import { RecipesPage, RecipeEditPage } from "@/pages/Recipes.tsx";
 import { ActivityPage, ActivityEditPage } from "@/pages/Activity.tsx";
 import { EntryPage } from "@/pages/Entry.tsx";
+import { OnboardingPage } from "@/pages/Onboarding.tsx";
 
 const ProgressPage = lazy(() => import("@/pages/Progress.tsx"));
 const BodyPage = lazy(() => import("@/pages/Body.tsx"));
@@ -83,6 +84,7 @@ function NotFound() {
 
 export function App() {
   const [state, setState] = useState<BootResult | null>(null);
+  const route = useRoute();
   useEffect(() => {
     const mq = matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => applyTheme((localStorage.getItem("tabak-theme") as "system" | "light" | "dark") ?? "system");
@@ -94,7 +96,7 @@ export function App() {
     });
     return () => mq.removeEventListener("change", onChange);
   }, []);
-  if (!state) return <Spinner label="Tabak açılıyor" />;
+  if (!state) return <Spinner label="Platewise açılıyor" />;
   if (state.error)
     return (
       <div className="mx-auto max-w-md p-6 pt-16">
@@ -102,6 +104,14 @@ export function App() {
           {state.error} Tarayıcının gizli penceresinde ya da depolamanın kapalı olduğu bir modda olabilirsiniz. Verileriniz silinmedi; normal pencerede yeniden açın.
         </Notice>
       </div>
+    );
+  // İlk açılışta (ya da Ayarlar'dan istenince) profil ve hedef soruları tam ekran gösterilir.
+  if (route.path === "/baslangic" || (!isOnboarded() && route.path === "/"))
+    return (
+      <>
+        <OnboardingPage />
+        <Toasts />
+      </>
     );
   return (
     <Shell>

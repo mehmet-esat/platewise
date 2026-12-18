@@ -1,8 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./base";
 import AxeBuilder from "@axe-core/playwright";
 import { open, seed } from "./helpers";
 
-const ROUTES = ["/", "/ekle", "/gecmis", "/menu", "/ayarlar", "/yedek", "/tarifler", "/tarif/yeni", "/aktivite", "/aktivite/yeni", "/ilerleme", "/vucut", "/etiket/yeni", "/barkod"];
+const ROUTES = ["/", "/ekle", "/gecmis", "/menu", "/ayarlar", "/yedek", "/tarifler", "/tarif/yeni", "/aktivite", "/aktivite/yeni", "/ilerleme", "/vucut", "/etiket/yeni", "/barkod", "/baslangic"];
 const SIZES = [
   { w: 360, h: 780 },
   { w: 768, h: 1024 },

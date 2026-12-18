@@ -34,7 +34,7 @@ export function MenuPage() {
         </ul>
       </Card>
       <p className="mt-6 px-2 text-center text-[12px] leading-5 text-ink-3">
-        Tabak hesap istemez ve verilerinizi hiçbir sunucuya göndermez. Barkod sorgusu yaptığınızda yalnızca barkod numarası Open Food Facts'e gider.
+        Platewise hesap istemez ve kayıtlarınızı hiçbir sunucuya göndermez. Barkod sorgusunda ve paketli ürün fotoğraflarında yalnızca barkod numarası Open Food Facts'e, yemek fotoğraflarında yalnızca besinin adı Vikipedi'ye gider.
       </p>
     </div>
   );

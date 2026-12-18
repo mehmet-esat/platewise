@@ -15,8 +15,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ["icons/*.png", "icons/*.svg"],
       manifest: {
-        name: "Tabak — beslenme ve aktivite günlüğü",
-        short_name: "Tabak",
+        name: "Platewise — kalori, beslenme ve aktivite günlüğü",
+        short_name: "Platewise",
         description: "Ne yediğini, ne kadar su içtiğini ve aktivitelerini kendi cihazında kaydet.",
         lang: "tr",
         dir: "ltr",

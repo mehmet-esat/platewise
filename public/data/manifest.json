@@ -23,6 +23,31 @@
       "count": 5492
     },
     {
+      "dataset": "tr-yemek",
+      "title": "Türk mutfağı — standart tariflerden hesaplanan yemekler",
+      "sourceVersion": "2026-12-18",
+      "sourceUrl": "scripts/data/dishes.mjs",
+      "retrievedAt": "2026-12-18T17:00:31.920Z",
+      "rejected": 0,
+      "flagged": 0,
+      "translated": null,
+      "note": "Ev tarifine göre hesaplandı; malzeme ve porsiyona göre ±%20–30 değişebilir.",
+      "changeReport": "C:\\Projects\\Evrything\\Tabak\\docs\\data-reports\\tr-yemek-2026-12-18.md",
+      "changes": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "license": "Malzeme değerleri CC0 1.0 — USDA FoodData Central; tarifler uygulamaya aittir",
+      "licenseUrl": "https://fdc.nal.usda.gov/",
+      "attribution": "USDA FoodData Central (malzemeler) · Platewise standart tarifleri",
+      "publisher": "Platewise",
+      "file": "tr-yemek.json",
+      "bytes": 28088,
+      "sha256": "816dc5f4658920330dfa41b929c989c1c4611d80bdfbc8c252f4cea8f7fa88e6",
+      "count": 50
+    },
+    {
       "dataset": "usda-fndds",
       "title": "USDA FoodData Central — FNDDS (Survey Foods)",
       "sourceVersion": "2024-10-31",
@@ -98,5 +123,5 @@
       "count": 7793
     }
   ],
-  "generatedAt": "2026-12-17T17:23:38.628Z"
+  "generatedAt": "2026-12-18T17:00:31.926Z"
 }

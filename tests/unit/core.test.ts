@@ -232,14 +232,15 @@ describe("arama sıralaması", async () => {
       const queries = new Set<string>();
       for (const pack of packs) {
         for (const f of pack.foods) {
-          if (!f.pop) continue;
-          expect(queries.has(f.pop), f.pop).toBe(false);
-          queries.add(f.pop);
-          const [first] = await searchFoods(f.pop, 1);
-          expect.soft(first?.id, f.pop).toBe(pack.dataset + ":" + f.i);
+          for (const q of f.pop?.split("|") ?? []) {
+            expect(queries.has(q), q).toBe(false);
+            queries.add(q);
+            const [first] = await searchFoods(q, 1);
+            expect.soft(first?.id, q).toBe(pack.dataset + ":" + f.i);
+          }
         }
       }
-      expect(queries.size).toBe(100);
+      expect(queries.size).toBeGreaterThan(200);
     });
 
     it("marka ve özel çeşit aramaları korunur", async () => {

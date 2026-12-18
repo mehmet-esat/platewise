@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./journal.css";
+@import "./onboarding.css";
 @import "@fontsource-variable/onest";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

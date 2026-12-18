@@ -75,6 +75,12 @@ export interface Food {
   energyCalculated?: boolean;
   labelImageUrl?: string;
   recipe?: RecipeInfo;
+  /** Hazır yemek paketinde standart tarifin malzemeleri */
+  ingredients?: { name: string; grams: number }[];
+  /** Standart tarifin pişmiş toplam ağırlığı (g) */
+  cookedWeight?: number;
+  /** Fotoğraf aramasında kullanılacak Vikipedi madde adı */
+  wikiTitle?: string;
 }
 
 export const emptyNutrients = (): Nutrients => ({

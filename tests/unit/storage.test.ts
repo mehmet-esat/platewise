@@ -141,7 +141,7 @@ describe("CSV ve Open Food Facts", () => {
     expect(t).toContain('"a;b";"c""d";Şeker');
     await addEntry({ date: "2026-12-17", meal: "lunch", food, quantity: { mode: "base", amount: 150, unit: "g" } });
     const [name, csv] = await exportCsv("entries");
-    expect(name).toMatch(/^tabak-kayitlar-/);
+    expect(name).toMatch(/^platewise-kayitlar-/);
     expect(csv).toContain("Tavuk göğsü");
     expect(csv).toContain("168");
   });
