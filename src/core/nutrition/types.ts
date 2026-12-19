@@ -83,6 +83,8 @@ export interface Food {
   wikiTitle?: string;
   /** Paketten gelen fotoğraf adresi (OFF ön yüz ya da Commons dosyası); yoksa fotoğraf adla aranır. */
   photoUrl?: string;
+  /** Kaynak fotoğrafı zaten bildirdi (yoksa da): ayrıca sorgulanmaz */
+  photoChecked?: boolean;
 }
 
 export const emptyNutrients = (): Nutrients => ({

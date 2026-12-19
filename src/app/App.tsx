@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Shell } from "./Shell.tsx";
 import { useRoute } from "./router.ts";
-import { applyTheme, isOnboarded, toast } from "./store.ts";
+import { applyPalette, applyTheme, isOnboarded, loadSettings, toast } from "./store.ts";
 import { boot, type BootResult } from "./boot.ts";
 import { Toasts, Spinner, Notice, Button } from "@/ui/kit.tsx";
 import { UpdatePrompt } from "./UpdatePrompt.tsx";
@@ -91,6 +91,11 @@ export function App() {
     mq.addEventListener("change", onChange);
     boot().then((r) => {
       setState(r);
+      // Geri yüklenen yedek ya da başka sekme ayarı değiştirmiş olabilir: kayıtlı değerler esas alınır.
+      loadSettings().then((s) => {
+        applyTheme(s.theme);
+        applyPalette(s.palette);
+      }).catch(() => {});
       if (r.flagged > 0) toast({ text: `Veri paketi güncellendi: ${r.flagged} kaydın kaynağında yeni değer var. Kayıtlarda işaretlendi.` }, 8000);
       if (r.autoBackup === "needs-permission") toast({ text: "Otomatik yedek için klasör izni gerekiyor: Yedekleme sayfasından izin verin." }, 8000);
     });

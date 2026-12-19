@@ -1,3 +1,4 @@
+import { offToPack } from "@/data/off-live.ts";
 import { describe, expect, it } from "vitest";
 import { englishSearch, englishTitles, largePhoto, photoKey } from "@/data/photos.ts";
 import { packPhoto } from "@/data/pack.ts";
@@ -31,5 +32,20 @@ describe("fotoğraf adresleri", () => {
     expect(englishTitles("Nuts, hazelnuts or filberts")).toContain("Hazelnut");
     expect(englishSearch("Candies, white chocolate")).toBe("white chocolate candies");
     expect(englishSearch("Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt")).toBe("chickpeas");
+  });
+});
+
+describe("canlı OFF ön yüz fotoğrafı", () => {
+  const base = { code: "4006381333931", product_name: "Deneme", nutriments: { "energy-kcal_100g": 420, proteins_100g: 9, carbohydrates_100g: 60, fat_100g: 14 } };
+  it("fotoğraf aynı yanıttan alınır, ikinci istek gerekmez", () => {
+    const { pack } = offToPack({ ...base, image_front_small_url: "https://images.openfoodfacts.org/images/products/400/638/133/3931/front_de.42.200.jpg" });
+    expect(pack?.fi).toBe("de.42");
+    expect(packPhoto(pack!)).toBe("https://images.openfoodfacts.org/images/products/400/638/133/3931/front_de.42.200.jpg");
+  });
+  it("fotoğrafı yoksa sorulduğu işaretlenir ve ayrıca sorgulanmaz", () => {
+    const { pack } = offToPack(base);
+    expect(pack?.fi).toBe("-");
+    expect(packPhoto(pack!)).toBeUndefined();
+    expect(photoKey({ dataset: "off-live", barcode: base.code, photoChecked: true, fromPack: true })).toBeNull();
   });
 });

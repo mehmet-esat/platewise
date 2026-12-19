@@ -5,19 +5,52 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Renk temaları: her tema yalnızca ton (h), vurgu doygunluğu (c) ve nötr renk tonu (nc) verir;
+   açık ve koyu modun bütün renkleri bu üç değerden türetilir. */
+:root,
+[data-palette="mavi"] {
+  --h: 266;
+  --c: 0.235;
+  --nc: 0.02;
+}
+[data-palette="zumrut"] {
+  --h: 163;
+  --c: 0.14;
+  --nc: 0.016;
+}
+[data-palette="mor"] {
+  --h: 296;
+  --c: 0.2;
+  --nc: 0.02;
+}
+[data-palette="mercan"] {
+  --h: 33;
+  --c: 0.165;
+  --nc: 0.014;
+}
+[data-palette="grafit"] {
+  --h: 255;
+  --c: 0.035;
+  --nc: 0.009;
+}
+
 :root {
-  --bg: #edf2fa;
+  --bg: oklch(96.2% calc(var(--nc) * 0.8) var(--h));
   --surface: #ffffff;
-  --surface-2: #f1f5fc;
-  --surface-3: #e2e9f6;
-  --line: #d8e1f0;
-  --ink: #0d1b3e;
-  --ink-2: #3a4a6b;
-  --ink-3: #56678a;
-  --accent: #2d5bff;
-  --accent-soft: #e4ebff;
-  --accent-ink: #1d43d1;
-  --primary: #0d1b3e;
+  --surface-2: oklch(97.6% calc(var(--nc) * 0.6) var(--h));
+  --surface-3: oklch(93.6% calc(var(--nc) * 1.3) var(--h));
+  --line: oklch(90.6% calc(var(--nc) * 1.5) var(--h));
+  --ink: oklch(23% calc(var(--nc) * 3.5) var(--h));
+  --ink-2: oklch(41% calc(var(--nc) * 2.4) var(--h));
+  --ink-3: oklch(50% calc(var(--nc) * 2.2) var(--h));
+  --accent: oklch(55% var(--c) var(--h));
+  --accent-soft: oklch(94% calc(var(--c) * 0.16) var(--h));
+  --accent-ink: oklch(45% calc(var(--c) * 0.92) var(--h));
+  --accent-deep: oklch(41% calc(var(--c) * 0.95) var(--h));
+  --accent-glow: oklch(72% calc(var(--c) * 0.62) var(--h));
+  --deep: oklch(23% calc(var(--nc) * 3.5) var(--h));
+  --shade: oklch(34% calc(var(--c) * 0.85) var(--h));
+  --primary: var(--ink);
   --primary-ink: #ffffff;
   --protein: #f0784f;
   --carbs: #2d5bff;
@@ -28,50 +61,52 @@
   --water-ink: #1a5fc4;
   --warn: #9a5200;
   --warn-soft: #fff0da;
-  --info-soft: #e4ebff;
+  --info-soft: var(--accent-soft);
   --danger: #b3261e;
   --danger-soft: #fde8e6;
   --ok: #23734f;
   --ok-soft: #dff3e8;
-  --ring-track: #e2e9f6;
-  --tint: #dfe8ff;
-  --shadow: 0 1px 2px rgba(13, 27, 62, 0.04), 0 10px 28px -16px rgba(29, 67, 209, 0.18);
-  --shadow-lift: 0 2px 4px rgba(13, 27, 62, 0.05), 0 22px 44px -20px rgba(29, 67, 209, 0.32);
+  --ring-track: var(--surface-3);
+  --tint: oklch(92% calc(var(--c) * 0.22) var(--h));
+  --edge: transparent;
+  --shadow: 0 1px 2px color-mix(in oklch, var(--deep) 4%, transparent), 0 10px 28px -16px color-mix(in oklch, var(--accent) 18%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in oklch, var(--deep) 5%, transparent), 0 22px 44px -20px color-mix(in oklch, var(--accent) 32%, transparent);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #070d1d;
-  --surface: #101a30;
-  --surface-2: #17233d;
-  --surface-3: #22304f;
-  --line: #2a3a5c;
-  --ink: #eef3ff;
-  --ink-2: #c3cde5;
-  --ink-3: #95a3c2;
-  --accent: #7c9fff;
-  --accent-soft: #1a2a57;
-  --accent-ink: #b0c4ff;
-  --primary: #eef3ff;
-  --primary-ink: #0d1b3e;
-  --protein: #ff8c66;
+  --bg: oklch(17.5% calc(var(--nc) * 1.5) var(--h));
+  --surface: oklch(22% calc(var(--nc) * 1.9) var(--h));
+  --surface-2: oklch(25.5% calc(var(--nc) * 2) var(--h));
+  --surface-3: oklch(30% calc(var(--nc) * 2.2) var(--h));
+  --line: oklch(33% calc(var(--nc) * 2.2) var(--h));
+  --ink: oklch(96.5% calc(var(--nc) * 0.5) var(--h));
+  --ink-2: oklch(85% calc(var(--nc) * 1) var(--h));
+  --ink-3: oklch(72% calc(var(--nc) * 1.2) var(--h));
+  --accent: oklch(73% calc(var(--c) * 0.72) var(--h));
+  --accent-soft: oklch(30% calc(var(--c) * 0.38) var(--h));
+  --accent-ink: oklch(84% calc(var(--c) * 0.46) var(--h));
+  --accent-deep: oklch(40% calc(var(--c) * 0.85) var(--h));
+  --primary: var(--ink);
+  --primary-ink: var(--deep);
+  --protein: #ff9472;
   --carbs: #7c9fff;
   --fat: #3fcfa9;
   --fiber: #f2cd72;
   --water: #66a8ff;
-  --water-soft: #15284a;
+  --water-soft: #172a4a;
   --water-ink: #9cc6ff;
   --warn: #f2b45c;
   --warn-soft: #3a2b16;
-  --info-soft: #1a2a57;
   --danger: #ff8a80;
   --danger-soft: #3d1d1d;
   --ok: #7fd3a8;
   --ok-soft: #133226;
-  --ring-track: #22304f;
-  --tint: #1a2b5c;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -16px rgba(0, 0, 0, 0.7);
-  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.35), 0 22px 46px -18px rgba(0, 0, 0, 0.8);
+  --ring-track: var(--surface-3);
+  --tint: oklch(31% calc(var(--c) * 0.42) var(--h));
+  --edge: oklch(80% calc(var(--nc) * 3) var(--h) / 0.07);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.32), 0 22px 46px -18px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
 
@@ -138,7 +173,7 @@ body {
 }
 
 [data-theme="dark"] .card {
-  box-shadow: var(--shadow), inset 0 0 0 1px rgba(176, 196, 255, 0.06);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--edge);
 }
 
 :focus-visible {

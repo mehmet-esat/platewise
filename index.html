@@ -14,6 +14,7 @@
         var t = localStorage.getItem("tabak-theme");
         var dark = t === "dark" || ((!t || t === "system") && matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.palette = localStorage.getItem("tabak-palette") || "mavi";
       } catch (e) {}
     </script>
   </head>

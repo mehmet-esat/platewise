@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import { loadManifest } from "@/data/refstore.ts";
 import type { Manifest } from "@/data/pack.ts";
 import { fmtInt } from "@/core/text.ts";
 import { fmtDayYear } from "@/core/date.ts";
 import { DailyTargets } from "@/ui/DailyTargets.tsx";
-import { setSetting, useSettings, type Settings } from "@/app/store.ts";
-import { Card, NumberField, PageHeader, Segmented, Switch, Notice } from "@/ui/kit.tsx";
+import { PALETTES, setSetting, useSettings, type Settings } from "@/app/store.ts";
+import { Card, NumberField, PageHeader, Segmented, Switch, Notice, cx } from "@/ui/kit.tsx";
 
 function Section({ title, children, desc }: { title: string; children: React.ReactNode; desc?: string }) {
   return (
@@ -36,6 +36,29 @@ export function SettingsPage() {
       <div className="flex flex-col gap-4">
         <Section title="Görünüm">
           <Segmented label="Tema" value={s.theme} onChange={(v) => setSetting("theme", v)} options={[{ value: "system", label: "Sistem" }, { value: "light", label: "Açık" }, { value: "dark", label: "Koyu" }]} />
+          <div>
+            <div id="palette-label" className="mb-2 text-[14.5px] font-medium text-ink">Renk</div>
+            <div role="radiogroup" aria-labelledby="palette-label" className="grid grid-cols-5 gap-2">
+              {PALETTES.map((p) => {
+                const on = s.palette === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setSetting("palette", p.id)}
+                    className={cx("flex min-h-[72px] flex-col items-center justify-center gap-1.5 rounded-2xl px-1 text-[12.5px] font-semibold transition-colors", on ? "bg-accent-soft text-ink" : "bg-surface-2 text-ink-3 hover:text-ink-2")}
+                  >
+                    <span className="grid size-8 place-items-center rounded-full text-white" style={{ background: p.swatch, boxShadow: on ? "0 0 0 2px var(--surface), 0 0 0 4px " + p.swatch : undefined }}>
+                      {on && <Check size={16} strokeWidth={3} aria-hidden />}
+                    </span>
+                    {p.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </Section>
 
         <Section title="Profil ve hedef" desc="Bilgiler bu cihazda kalır. Bir değeri değiştirince günlük hedef hemen yeniden hesaplanır.">

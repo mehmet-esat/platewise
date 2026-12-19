@@ -29,7 +29,7 @@ export function takeSlot(now = Date.now()): number {
   return 0;
 }
 
-const FIELDS = "code,product_name,product_name_tr,brands,nutriments,nutrition_data_per,serving_size,product_quantity,product_quantity_unit,quantity,last_modified_t,image_nutrition_url,image_nutrition_small_url,categories_tags";
+const FIELDS = "code,product_name,product_name_tr,brands,nutriments,nutrition_data_per,serving_size,product_quantity,product_quantity_unit,quantity,last_modified_t,image_nutrition_url,image_nutrition_small_url,image_front_small_url,categories_tags";
 
 interface OffProduct {
   code: string;
@@ -44,6 +44,7 @@ interface OffProduct {
   quantity?: string;
   last_modified_t?: number;
   image_nutrition_url?: string;
+  image_front_small_url?: string;
   categories_tags?: string[];
 }
 
@@ -93,6 +94,8 @@ export function offToPack(p: OffProduct, now = Date.now()): { pack: PackFood | n
     pk: pq > 0 && pq <= 20000 && ((basis === "ml" && ["ml", "cl", "l", "dl"].includes(unit)) || (basis === "g" && ["g", "kg"].includes(unit))) ? pq : undefined,
     lm: p.last_modified_t ? new Date(p.last_modified_t * 1000).toISOString().slice(0, 10) : undefined,
     img: p.image_nutrition_url,
+    // Ön yüz fotoğrafı aynı yanıtta gelir; "-" fotoğrafın sorulduğunu ve olmadığını belirtir (ikinci istek atılmaz).
+    fi: /\/front_([a-z]{2,3}\.\d+)\.\d+\.jpg$/.exec(p.image_front_small_url ?? "")?.[1] ?? "-",
     eb,
     ec,
     al: alcohol || undefined,

@@ -3,28 +3,33 @@
 :root {
   --gutter: clamp(16px, 4.6vw, 24px);
   --top: max(14px, calc(env(safe-area-inset-top) + 8px));
-  --hero-sky: linear-gradient(180deg, #1c45e4 0%, #2f62ff 34%, #6f95ff 60%, #bfd0ff 80%, var(--bg) 100%);
+  --hero-top: oklch(48% calc(var(--c) * 0.98) var(--h));
+  --hero-mid: oklch(55.5% var(--c) var(--h));
+  --hero-sky: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-mid) 34%, oklch(69% calc(var(--c) * 0.66) var(--h)) 60%, oklch(86% calc(var(--c) * 0.3) var(--h)) 80%, var(--bg) 100%);
   --hero-ink: #ffffff;
   --hero-glass: rgba(255, 255, 255, 0.7);
   --hero-glass-edge: rgba(255, 255, 255, 0.85);
-  --hero-glass-ink: #0d1b3e;
-  --hero-glass-ink-2: #3a4a6b;
+  --hero-glass-ink: var(--deep);
+  --hero-glass-ink-2: var(--ink-2);
   --hero-ring: rgba(255, 255, 255, 0.3);
-  --fab: #0d1b3e;
+  --fab: var(--deep);
   --fab-ink: #ffffff;
-  --column-fill: linear-gradient(180deg, #c3d3ff, #e4ebff);
+  --column-fill: linear-gradient(180deg, oklch(86% calc(var(--c) * 0.3) var(--h)), var(--accent-soft));
 }
 
+/* Koyu: üstten yayılan yumuşak bir parıltı; sert mavi blok yerine zemine kendiliğinden karışır */
 [data-theme="dark"] {
-  --hero-sky: linear-gradient(180deg, #1d3fd0 0%, #1b36a6 32%, #16296f 58%, #0d1838 80%, var(--bg) 100%);
-  --hero-glass: rgba(170, 195, 255, 0.11);
-  --hero-glass-edge: rgba(190, 210, 255, 0.16);
-  --hero-glass-ink: #eef3ff;
-  --hero-glass-ink-2: #c3cde5;
-  --hero-ring: rgba(190, 210, 255, 0.2);
-  --fab: #2d5bff;
+  --hero-top: oklch(44% calc(var(--c) * 0.8) var(--h));
+  --hero-mid: oklch(50% calc(var(--c) * 0.85) var(--h));
+  --hero-sky: radial-gradient(130% 78% at 50% -8%, oklch(47% calc(var(--c) * 0.82) var(--h)) 0%, oklch(36% calc(var(--c) * 0.62) var(--h)) 36%, oklch(25% calc(var(--c) * 0.34) var(--h)) 64%, var(--bg) 92%), var(--bg);
+  --hero-glass: oklch(85% calc(var(--nc) * 3) var(--h) / 0.08);
+  --hero-glass-edge: oklch(90% calc(var(--nc) * 3) var(--h) / 0.12);
+  --hero-glass-ink: var(--ink);
+  --hero-glass-ink-2: var(--ink-2);
+  --hero-ring: oklch(88% calc(var(--c) * 0.3) var(--h) / 0.16);
+  --fab: oklch(62% calc(var(--c) * 0.9) var(--h));
   --fab-ink: #ffffff;
-  --column-fill: linear-gradient(180deg, #2c45a0, #1a2a57);
+  --column-fill: linear-gradient(180deg, oklch(45% calc(var(--c) * 0.6) var(--h)), var(--accent-soft));
 }
 
 /* ---------- Ana sayfa üst alanı ---------- */
@@ -129,7 +134,7 @@
   height: 60px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 8px 18px -10px rgba(6, 22, 90, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 8px 18px -10px color-mix(in oklch, var(--shade) 60%, transparent);
   transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.4, 1);
 }
 .week button:active {
@@ -200,7 +205,7 @@
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.06em;
-  text-shadow: 0 10px 40px rgba(6, 22, 110, 0.35);
+  text-shadow: 0 10px 40px color-mix(in oklch, var(--shade) 35%, transparent);
 }
 .figure-unit {
   margin-top: 0.7em;
@@ -289,7 +294,7 @@
   font-weight: 500;
   color: var(--hero-glass-ink-2);
   background: var(--hero-glass);
-  box-shadow: inset 0 0 0 1px var(--hero-glass-edge), 0 10px 24px -16px rgba(13, 40, 140, 0.45);
+  box-shadow: inset 0 0 0 1px var(--hero-glass-edge), 0 10px 24px -16px color-mix(in oklch, var(--shade) 45%, transparent);
 }
 .macro-panel strong {
   font-size: clamp(17px, 5vw, 21px);
@@ -371,7 +376,7 @@
   width: calc((100% - 8px) / 3);
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(13, 27, 62, 0.08), 0 6px 14px -8px rgba(29, 67, 209, 0.3);
+  box-shadow: 0 1px 2px color-mix(in oklch, var(--deep) 8%, transparent), 0 6px 14px -8px color-mix(in oklch, var(--shade) 30%, transparent);
   transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1);
 }
 [data-theme="dark"] .tabs {
@@ -418,7 +423,7 @@
   box-shadow: var(--shadow);
 }
 [data-theme="dark"] .meal-card {
-  box-shadow: var(--shadow), inset 0 0 0 1px rgba(176, 196, 255, 0.07);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--edge);
 }
 .meal-card.empty {
   background: var(--surface);
@@ -519,7 +524,7 @@
   border-radius: 50%;
   color: var(--ink);
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(13, 27, 62, 0.08), 0 8px 18px -8px rgba(29, 67, 209, 0.35);
+  box-shadow: 0 1px 2px color-mix(in oklch, var(--deep) 8%, transparent), 0 8px 18px -8px color-mix(in oklch, var(--shade) 35%, transparent);
   transition: transform 0.15s;
 }
 .meal-card.empty .meal-add {
@@ -577,11 +582,11 @@
   margin-inline: auto;
   border-radius: 32px;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(13, 27, 62, 0.06), 0 18px 40px -14px rgba(13, 40, 140, 0.35);
+  box-shadow: 0 1px 2px color-mix(in oklch, var(--deep) 6%, transparent), 0 18px 40px -14px color-mix(in oklch, var(--shade) 35%, transparent);
 }
 [data-theme="dark"] .dock {
   background: var(--surface-2);
-  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(176, 196, 255, 0.08);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.8), inset 0 0 0 1px var(--edge);
 }
 .dock a {
   position: relative;
@@ -620,7 +625,7 @@
   border-radius: 50%;
   color: var(--fab-ink);
   background: var(--fab);
-  box-shadow: 0 14px 28px -10px rgba(13, 27, 62, 0.6), 0 0 0 5px var(--bg);
+  box-shadow: 0 14px 28px -10px color-mix(in oklch, var(--deep) 60%, transparent), 0 0 0 5px var(--bg);
   transition: transform 0.2s, background-color 0.25s;
 }
 .dock-fab svg {
@@ -645,7 +650,7 @@
 
 .picker-scrim {
   animation: fadeIn 0.25s ease both;
-  background: rgba(7, 13, 40, 0.8);
+  background: color-mix(in oklch, var(--deep) 80%, transparent);
 }
 .method-list {
   position: fixed;
@@ -713,8 +718,8 @@
 }
 .food-art.plate {
   color: rgba(255, 255, 255, 0.92);
-  background: radial-gradient(circle at 50% 42%, #7fa1ff 0, transparent 52%),
-    linear-gradient(160deg, #2f62ff, #1c3cb8);
+  background: radial-gradient(circle at 50% 42%, var(--accent-glow) 0, transparent 52%),
+    linear-gradient(160deg, var(--hero-mid), var(--accent-deep));
 }
 .food-art.plate svg {
   width: 34%;
@@ -762,7 +767,7 @@
   overflow: hidden;
   height: var(--cover-h);
   color: white;
-  background: #1c3cb8;
+  background: var(--accent-deep);
 }
 .meal-cover > .food-art {
   position: absolute;
@@ -783,7 +788,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 16, 56, 0.5) 0%, transparent 26%, transparent 46%, rgba(6, 16, 56, 0.66) 100%);
+  background: linear-gradient(180deg, color-mix(in oklch, var(--deep) 50%, transparent) 0%, transparent 26%, transparent 46%, color-mix(in oklch, var(--deep) 66%, transparent) 100%);
 }
 .cover-bar {
   display: grid;
@@ -804,7 +809,7 @@
   height: 42px;
   border-radius: 50%;
   color: white;
-  background: rgba(8, 20, 60, 0.34);
+  background: color-mix(in oklch, var(--deep) 34%, transparent);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 .cover-bar :focus-visible {
@@ -828,7 +833,7 @@
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #0d1b3e;
+  color: var(--deep);
   background: white;
 }
 .meal-caption h2 {
@@ -1073,4 +1078,10 @@ dialog[open]::backdrop {
     max-width: 1040px;
     box-shadow: none;
   }
+}
+
+/* Grafit koyu modda gri düğme zemine karışıyor: düğme açık, simge koyu */
+[data-theme="dark"][data-palette="grafit"] {
+  --fab: var(--ink);
+  --fab-ink: var(--deep);
 }

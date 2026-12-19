@@ -67,7 +67,7 @@ export function FoodPage({ id: rawId }: { id?: string }) {
 
   const fav = favs?.includes(food.id) ?? false;
   const dataset = food.source.dataset ?? (food.id.startsWith("user:") ? "user" : food.id.startsWith("recipe:") ? "recipe" : "custom");
-  const photo = photoKey({ dataset, ref: food.source.ref, barcode: food.barcode, nameEn: food.nameEn, wikiTitle: food.wikiTitle, photoUrl: food.photoUrl, fromPack: true });
+  const photo = photoKey({ dataset, ref: food.source.ref, barcode: food.barcode, nameEn: food.nameEn, wikiTitle: food.wikiTitle, photoUrl: food.photoUrl, photoChecked: food.photoChecked, fromPack: true });
   const isUser = food.id.startsWith("user:");
   const isOff = food.source.kind === "off";
 

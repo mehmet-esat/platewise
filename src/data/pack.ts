@@ -103,7 +103,7 @@ function offImagePath(code: string) {
 export function packPhoto(p: Pick<PackFood, "i" | "bc" | "im" | "fi">): string | undefined {
   if (p.im) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p.im)}?width=330`;
   const code = p.bc ?? p.i;
-  if (p.fi && /^\d{8,14}$/.test(code)) return `https://images.openfoodfacts.org/images/products/${offImagePath(code)}/front_${p.fi}.200.jpg`;
+  if (p.fi && p.fi !== "-" && /^\d{8,14}$/.test(code)) return `https://images.openfoodfacts.org/images/products/${offImagePath(code)}/front_${p.fi}.200.jpg`;
   return undefined;
 }
 
@@ -150,5 +150,6 @@ export function packToFood(dataset: string, version: string, retrievedAt: string
     cookedWeight: p.ry,
     wikiTitle: p.wk,
     photoUrl: packPhoto(p),
+    photoChecked: p.fi !== undefined || undefined,
   };
 }

@@ -97,9 +97,10 @@ export function englishSearch(description: string) {
  * photoUrl: paketten gelen adres. fromPack: kayıt güncel paketten okundu (pakette fotoğrafı yoksa sorgulanmaz).
  * Eski günlük kayıtlarında adres olmayabilir; onlar için eskisi gibi adla/barkodla aranır.
  */
-export function photoKey(f: { dataset?: string; ref?: string; barcode?: string; nameEn?: string; wikiTitle?: string; photoUrl?: string; fromPack?: boolean }): PhotoKey | null {
+export function photoKey(f: { dataset?: string; ref?: string; barcode?: string; nameEn?: string; wikiTitle?: string; photoUrl?: string; photoChecked?: boolean; fromPack?: boolean }): PhotoKey | null {
   const ds = f.dataset ?? "";
   if (f.photoUrl) return { id: `url:${f.photoUrl}`, source: "url", query: [f.photoUrl], origin: f.photoUrl.includes("openfoodfacts") ? "off" : "commons" };
+  if (f.photoChecked) return null;
   if (ds.startsWith("off") || (f.barcode && /^\d{8,14}$/.test(f.barcode))) {
     if (f.fromPack && ds === "off-tr") return null;
     const code = f.barcode ?? f.ref;

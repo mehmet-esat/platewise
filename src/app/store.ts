@@ -41,10 +41,21 @@ export const errorToast = (e: unknown) => toast({ text: e instanceof Error ? e.m
 // ------------------------------------------------------------------ ayarlar
 
 export type ThemePref = "system" | "light" | "dark";
+export type Palette = "mavi" | "zumrut" | "mor" | "mercan" | "grafit";
+/** Renk temaları; örnek renk açık moddaki vurgu rengidir (yalnızca seçim düğmesinde gösterilir). */
+export const PALETTES: { id: Palette; label: string; swatch: string }[] = [
+  { id: "mavi", label: "Mavi", swatch: "#2d5bff" },
+  { id: "zumrut", label: "Zümrüt", swatch: "#0f8a63" },
+  { id: "mor", label: "Mor", swatch: "#7b4fe0" },
+  { id: "mercan", label: "Mercan", swatch: "#d2552f" },
+  { id: "grafit", label: "Grafit", swatch: "#4a5160" },
+];
+const isPalette = (v: unknown): v is Palette => PALETTES.some((p) => p.id === v);
 export type Sex = "female" | "male" | null;
 
 export interface Settings {
   theme: ThemePref;
+  palette: Palette;
   birthYear: number | null;
   birthMonth: number | null;
   heightCm: number | null;
@@ -71,6 +82,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
+  palette: "mavi",
   birthYear: null,
   birthMonth: null,
   heightCm: null,
@@ -98,6 +110,7 @@ export async function loadSettings(): Promise<Settings> {
     if (!Object.hasOwn(DEFAULT_SETTINGS, key)) continue;
     if (key.startsWith("ref") && (typeof value !== "number" || !Number.isFinite(value) || value <= 0)) continue;
     if (key === "activityLevel" && (typeof value !== "string" || !Object.hasOwn(ACTIVITY_LEVELS, value))) continue;
+    if (key === "palette" && !isPalette(value)) continue;
     if (key === "goal" && (typeof value !== "string" || !Object.hasOwn(GOALS, value))) continue;
     if ((key === "targetWeightKg" || key === "paceKg") && (typeof value !== "number" || !Number.isFinite(value) || value <= 0)) continue;
     out[key] = value;
@@ -112,6 +125,7 @@ export function useSettings(): Settings {
 export async function setSetting<K extends keyof Settings>(key: K, value: Settings[K]) {
   await db().settings.put({ key, value });
   if (key === "theme") applyTheme(value as ThemePref);
+  if (key === "palette") applyPalette(value as Palette);
 }
 
 /** Giriş (profil ve hedef) bir kez tamamlanır; bayrak bu cihazda tutulur. */
@@ -139,5 +153,32 @@ export function applyTheme(pref: ThemePref) {
   }
   const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", dark ? "#070D1D" : "#EDF2FA"));
+  syncThemeColor();
+}
+
+export function applyPalette(p: Palette) {
+  const id = isPalette(p) ? p : "mavi";
+  try {
+    localStorage.setItem("tabak-palette", id);
+  } catch {
+    /* özel modda localStorage olmayabilir */
+  }
+  document.documentElement.dataset.palette = id;
+  syncThemeColor();
+}
+
+/** Tarayıcı çubuğu rengi sayfa zeminiyle aynı olsun. Zemin oklch ile tanımlı; tuval üzerinden hex'e çevrilir. */
+function syncThemeColor() {
+  try {
+    const bg = getComputedStyle(document.body).backgroundColor;
+    const ctx = document.createElement("canvas").getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+    const hex = "#" + [r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("");
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", hex));
+  } catch {
+    /* renk okunamazsa çubuk varsayılan renkte kalır */
+  }
 }
