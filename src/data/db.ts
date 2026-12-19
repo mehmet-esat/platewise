@@ -46,6 +46,7 @@ export interface FoodSnapshot {
   barcode?: string;
   nameEn?: string;
   wikiTitle?: string;
+  photoUrl?: string;
 }
 
 export interface Entry extends Versioned {

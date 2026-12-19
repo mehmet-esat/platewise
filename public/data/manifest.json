@@ -8,31 +8,35 @@
       "sourceUrl": "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet",
       "retrievedAt": "2026-12-17T15:45:32.375Z",
       "rejected": 437,
-      "flagged": 1317,
+      "flagged": 1318,
       "translated": null,
       "note": "Gönüllülerce girilmiş topluluk verisi; etiketle karşılaştırın.",
-      "changeReport": "docs/data-reports/off-tr-2026-12-17.md",
-      "changes": null,
+      "changeReport": "docs/data-reports/off-tr-2026-12-19.md",
+      "changes": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
       "license": "ODbL 1.0 (veritabanı), DbCL 1.0 (içerik), CC BY-SA 3.0 (fotoğraflar)",
       "licenseUrl": "https://world.openfoodfacts.org/terms-of-use",
       "attribution": "Open Food Facts katkıcıları — openfoodfacts.org",
       "publisher": "Open Food Facts",
       "file": "off-tr.json",
-      "bytes": 1315326,
-      "sha256": "489de3efe935bd2cd5db2006906533c12e9a636e70629f16c176e8b0f6a7befd",
+      "bytes": 1363975,
+      "sha256": "516605b109662dcefabe43c79333690cc9e793f6a64abb522132e802936bd859",
       "count": 5492
     },
     {
       "dataset": "tr-yemek",
       "title": "Türk mutfağı — standart tariflerden hesaplanan yemekler",
-      "sourceVersion": "2026-12-18",
+      "sourceVersion": "2026-12-19",
       "sourceUrl": "scripts/data/dishes.mjs",
-      "retrievedAt": "2026-12-18T17:00:31.920Z",
+      "retrievedAt": "2026-12-19T08:41:00.722Z",
       "rejected": 0,
       "flagged": 0,
       "translated": null,
       "note": "Ev tarifine göre hesaplandı; malzeme ve porsiyona göre ±%20–30 değişebilir.",
-      "changeReport": "C:\\Projects\\Evrything\\Tabak\\docs\\data-reports\\tr-yemek-2026-12-18.md",
+      "changeReport": "C:\\Projects\\Evrything\\Tabak\\docs\\data-reports\\tr-yemek-2026-12-19.md",
       "changes": {
         "added": [],
         "removed": [],
@@ -43,9 +47,9 @@
       "attribution": "USDA FoodData Central (malzemeler) · Platewise standart tarifleri",
       "publisher": "Platewise",
       "file": "tr-yemek.json",
-      "bytes": 28088,
-      "sha256": "816dc5f4658920330dfa41b929c989c1c4611d80bdfbc8c252f4cea8f7fa88e6",
-      "count": 50
+      "bytes": 113332,
+      "sha256": "c0d86755a9a44ada127ad4eca9ad2e3b3dc68314c7e01aeb8ac0e7b1680f1271",
+      "count": 197
     },
     {
       "dataset": "usda-fndds",
@@ -123,5 +127,5 @@
       "count": 7793
     }
   ],
-  "generatedAt": "2026-12-18T17:00:31.926Z"
+  "generatedAt": "2026-12-19T08:41:00.734Z"
 }

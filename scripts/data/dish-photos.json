@@ -1,0 +1,790 @@
+{
+ "mercimek-corbasi": {
+  "file": "Mercimek_soup_Istanbul.jpg",
+  "via": "tr:Mercimek çorbası"
+ },
+ "ezogelin-corbasi": {
+  "file": "Ezogelin_soup,_bread,_and_water.jpg",
+  "via": "tr:Ezogelin çorbası"
+ },
+ "yayla-corbasi": {
+  "file": "Yayla_chorba.jpg",
+  "via": "tr:Yayla çorbası"
+ },
+ "domates-corbasi": {
+  "file": "Tomato_soup,_plant-based_(44040252791).jpg",
+  "via": "en:Tomato soup"
+ },
+ "tavuk-suyu-corbasi": {
+  "file": "Chicken_soup_in_Ankara.jpg",
+  "via": "tr:Tavuk çorbası"
+ },
+ "kuru-fasulye": {
+  "file": "Kuru_Fasulye...JPG",
+  "via": "tr:Kuru fasulye"
+ },
+ "etli-nohut": {
+  "file": "Nohut yahni.jpg",
+  "via": "elle"
+ },
+ "zeytinyagli-taze-fasulye": {
+  "file": "A plate of zeytinyağlı taze fasulye.jpg",
+  "via": "elle"
+ },
+ "turlu": {
+  "file": "Türlü_with_green_beans.jpg",
+  "via": "tr:Türlü"
+ },
+ "karniyarik": {
+  "file": "Karnıyarık_-_Lunch_at_Yanyali_Fehmi_Lokantasi_(6421044715).jpg",
+  "via": "tr:Karnıyarık"
+ },
+ "imam-bayildi": {
+  "file": "İmam_bayıldı_AvL.JPG",
+  "via": "tr:İmambayıldı"
+ },
+ "musakka": {
+  "file": "MussakasMeMelitsanesKePatates01.JPG",
+  "via": "tr:Musakka"
+ },
+ "menemen": {
+  "file": "My_breakfast_menemen.jpg",
+  "via": "tr:Menemen (yemek)"
+ },
+ "tavuk-sote": {
+  "file": null,
+  "via": "elle"
+ },
+ "zeytinyagli-pirasa": {
+  "file": "Zeytinyağlı pırasa.jpg",
+  "via": "elle"
+ },
+ "ispanak-yemegi": {
+  "file": "Spanakorizo.jpg",
+  "via": "elle"
+ },
+ "biber-dolmasi": {
+  "file": "Speca_te_mbushura_me_mish.JPG",
+  "via": "tr:Dolma"
+ },
+ "zeytinyagli-yaprak-sarma": {
+  "file": "Yaprak_sarma,_Kayseri_style.jpg",
+  "via": "en:Sarma (food)"
+ },
+ "midye-dolma": {
+  "file": "A_plate_of_\"midye_dolma\".jpg",
+  "via": "tr:Midye dolma"
+ },
+ "keskek": {
+  "file": "Tokat_keshkek.jpg",
+  "via": "tr:Keşkek"
+ },
+ "kofte": {
+  "file": "Sultanahmet_Köftesi.jpg",
+  "via": "tr:Köfte"
+ },
+ "izmir-kofte": {
+  "file": "Izmir_köfte.jpg",
+  "via": "tr:İzmir köfte"
+ },
+ "adana-kebap": {
+  "file": "Adana_Kebap.jpg",
+  "via": "tr:Adana kebabı"
+ },
+ "tavuk-sis": {
+  "file": "Tavuk_Şiş.jpg",
+  "via": "en:Shish taouk"
+ },
+ "tavuk-doner": {
+  "file": "Döner_kebab_slicing.jpg",
+  "via": "tr:Döner"
+ },
+ "iskender-kebap": {
+  "file": "İskender_Kebap.jpg",
+  "via": "tr:İskender kebap"
+ },
+ "hamsi-tava": {
+  "file": "Hamsi tava.jpg",
+  "via": "elle"
+ },
+ "pirinc-pilavi": {
+  "file": "Pilaf_of_Turkey_(as_accompany_dish).jpg",
+  "via": "tr:Pilav"
+ },
+ "bulgur-pilavi": {
+  "file": "Bulgur_on_plate.jpg",
+  "via": "tr:Bulgur pilavı"
+ },
+ "kisir": {
+  "file": "Kisir.jpg",
+  "via": "en:Kısır"
+ },
+ "mercimek-koftesi": {
+  "file": "Mercimekkoftesi.jpg",
+  "via": "tr:Mercimek köftesi"
+ },
+ "cacik": {
+  "file": "Cacik-1.jpg",
+  "via": "tr:Cacık"
+ },
+ "haydari": {
+  "file": "Meze_ve_katıklı_ekmek.jpg",
+  "via": "tr:Haydari"
+ },
+ "coban-salatasi": {
+  "file": "Shepherd's_salad,_Beyoglu_(2275153309).jpg",
+  "via": "tr:Çoban salatası"
+ },
+ "piyaz": {
+  "file": "Piyaz_01.jpg",
+  "via": "tr:Piyaz"
+ },
+ "manti": {
+  "file": "Kayseride_bir_restoranda_Kayseri_mantısı_(cropped).jpg",
+  "via": "tr:Mantı"
+ },
+ "kiymali-pide": {
+  "file": "Türkisches_Pide_mit_Hackfleisch_(hier_Sojahack_und_Paprika).jpg",
+  "via": "tr:Kıymalı pide"
+ },
+ "kasarli-pide": {
+  "file": "Kaşarlı pide.jpg",
+  "via": "elle"
+ },
+ "peynirli-gozleme": {
+  "file": "Gözleme.JPG",
+  "via": "en:Gözleme"
+ },
+ "su-boregi": {
+  "file": "Su_Böreği.JPG",
+  "via": "tr:Su böreği"
+ },
+ "sigara-boregi": {
+  "file": "Sigara_Böreği.JPG",
+  "via": "tr:Sigara böreği"
+ },
+ "peynirli-pogaca": {
+  "file": "Turkish_pogachas.jpg",
+  "via": "tr:Poğaça"
+ },
+ "simit": {
+  "file": "Simit,_Istanbul,_Turkey_(49579014147).jpg",
+  "via": "tr:Simit"
+ },
+ "kumpir": {
+  "file": "Kumpir_-_Turkish_Cuisine.jpg",
+  "via": "tr:Kumpir"
+ },
+ "cevizli-baklava": {
+  "file": "Baklava(1).png",
+  "via": "tr:Baklava"
+ },
+ "sutlac": {
+  "file": "Sütlaç_(Hamsiköy).jpg",
+  "via": "tr:Sütlaç"
+ },
+ "asure": {
+  "file": "Aşure.jpg",
+  "via": "tr:Aşure"
+ },
+ "irmik-helvasi": {
+  "file": "İrmik_helvası.JPG",
+  "via": "tr:İrmik helvası"
+ },
+ "ayran": {
+  "file": "Fresh_ayran.jpg",
+  "via": "tr:Ayran"
+ },
+ "cay": {
+  "file": "Turkish_tea2.jpg",
+  "via": "tr:Türk çayı"
+ },
+ "tarhana-corbasi": {
+  "file": "Tarhana_soup_in_Ankara.jpg",
+  "via": "tr:Tarhana çorbası"
+ },
+ "dugun-corbasi": {
+  "file": "Wedding_soup_from_the_Turkish_cuisine.jpg",
+  "via": "tr:Düğün çorbası"
+ },
+ "iskembe-corbasi": {
+  "file": "Details_of_tripe_soup_(ishkembe).jpg",
+  "via": "tr:İşkembe çorbası"
+ },
+ "toyga-corbasi": {
+  "file": "Toyga.jpg",
+  "via": "elle"
+ },
+ "beyran-corbasi": {
+  "file": "Beyran_again.jpg",
+  "via": "tr:beyran"
+ },
+ "mantar-corbasi": {
+  "file": "Mantar çorbası.jpg",
+  "via": "commons:Mantar çorbası"
+ },
+ "sebze-corbasi": {
+  "file": "Vegetable soup 6.jpg",
+  "via": "elle"
+ },
+ "sehriye-corbasi": {
+  "file": "Tel şehriye (Turkish soup).jpg",
+  "via": "elle"
+ },
+ "yesil-mercimek-corbasi": {
+  "file": "EgFoodLentilSoup.jpg",
+  "via": "elle"
+ },
+ "bal-kabagi-corbasi": {
+  "file": "Soup made of pumpkin.jpg",
+  "via": "elle"
+ },
+ "karalahana-corbasi": {
+  "file": "Pancar_soup.jpg",
+  "via": "tr:Karalahana çorbası"
+ },
+ "eristeli-yesil-mercimek-corbasi": {
+  "file": "Bacaklı_aş_(details).jpg",
+  "via": "tr:kesme çorbası"
+ },
+ "kuymak": {
+  "file": "Kuymak,_2020.jpg",
+  "via": "tr:Kuymak"
+ },
+ "cilbir": {
+  "file": "Çılbır_with_duck-fat_sautéed_Ramps_(14826584557).jpg",
+  "via": "tr:Çılbır"
+ },
+ "sucuklu-yumurta": {
+  "file": "Sucuklu_yumurta.jpg",
+  "via": "tr:Sucuklu yumurta"
+ },
+ "pastirmali-yumurta": {
+  "file": "Pastirma_with_three_eggs.jpg",
+  "via": "tr:Pastırmalı yumurta"
+ },
+ "omlet": {
+  "file": "FoodOmelete.jpg",
+  "via": "tr:Omlet"
+ },
+ "peynirli-omlet": {
+  "file": "Fried cheese omelet.jpg",
+  "via": "elle"
+ },
+ "pisi": {
+  "file": "Boortsog.JPG",
+  "via": "tr:Pişi"
+ },
+ "bazlama": {
+  "file": "Bazlama_cooked.jpg",
+  "via": "tr:Bazlama"
+ },
+ "kaymak": {
+  "file": "Kaymak_in_Turkey.jpg",
+  "via": "tr:Kaymak"
+ },
+ "bal-kaymak": {
+  "file": "Kaymak_in_Turkey.jpg",
+  "via": "elle"
+ },
+ "tahin-pekmez": {
+  "file": "Tahin-pekmez.jpg",
+  "via": "elle"
+ },
+ "kasarli-tost": {
+  "file": "Grilled_cheese_sandwich.jpg",
+  "via": "tr:tost"
+ },
+ "karisik-tost": {
+  "file": "Grilled_cheese_sandwich.jpg",
+  "via": "elle"
+ },
+ "ayvalik-tostu": {
+  "file": "Ayvalık_tostu_in_Ankara_-_2018.jpg",
+  "via": "tr:Ayvalık tostu"
+ },
+ "kumru": {
+  "file": "Izmir kumru sandwich 1.jpg",
+  "via": "elle"
+ },
+ "humus": {
+  "file": "Lebanese_style_hummus.jpg",
+  "via": "elle"
+ },
+ "muhammara": {
+  "file": "Tanoreen_muhammara.jpg",
+  "via": "tr:Muhammara"
+ },
+ "acili-ezme": {
+  "file": "Acılı_Ezme.jpg",
+  "via": "tr:Acılı ezme"
+ },
+ "koz-patlican-salatasi": {
+  "file": "Patlıcan salatası.jpg",
+  "via": "elle"
+ },
+ "babagannus": {
+  "file": "Baba_ganoush_closeup.jpg",
+  "via": "tr:Babagannuş"
+ },
+ "fava": {
+  "file": null,
+  "via": "elle"
+ },
+ "atom": {
+  "file": "Atom mezesi.jpg",
+  "via": "commons:atom meze"
+ },
+ "saksuka": {
+  "file": "Eggplant_and_green_pepper_şakşuka_(shakshuka).jpg",
+  "via": "tr:Şakşuka"
+ },
+ "gavurdagi-salatasi": {
+  "file": "Gavurdağı_salad_with_lor_cheese.jpg",
+  "via": "tr:Gavurdağı salatası"
+ },
+ "patates-salatasi": {
+  "file": "Kartoffelsalat_als_Specksalat.jpg",
+  "via": "tr:Patates salatası"
+ },
+ "pancar-salatasi": {
+  "file": "Beetroot salad (5938226398).jpg",
+  "via": "elle"
+ },
+ "havuc-tarator": {
+  "file": null,
+  "via": "elle"
+ },
+ "mucver": {
+  "file": "Turkish_latkes.jpg",
+  "via": "tr:Mücver"
+ },
+ "cig-kofte": {
+  "file": "Turkish_çiğ_köfte.jpg",
+  "via": "tr:Çiğ köfte"
+ },
+ "zeytinyagli-barbunya": {
+  "file": "Barbunya pilaki.jpg",
+  "via": "elle"
+ },
+ "zeytinyagli-enginar": {
+  "file": "Zeytinyağlı enginar.jpg",
+  "via": "elle"
+ },
+ "etli-bamya": {
+  "file": "Bamia-Ocras_tomate_(cropped).JPG",
+  "via": "elle"
+ },
+ "zeytinyagli-kereviz": {
+  "file": "Zeytinyağlı kereviz.jpg",
+  "via": "elle"
+ },
+ "karnabahar-yemegi": {
+  "file": null,
+  "via": "elle"
+ },
+ "lahana-sarmasi": {
+  "file": "Lahana_sarma.png",
+  "via": "tr:Lahana sarması"
+ },
+ "karalahana-sarmasi": {
+  "file": "Kara_lahana_sarma.jpg",
+  "via": "tr:Karalahana sarması"
+ },
+ "kabak-dolmasi": {
+  "file": "Kabak_dolma.jpg",
+  "via": "tr:Kabak dolması"
+ },
+ "etli-patates-yemegi": {
+  "file": "Etli patates.jpg",
+  "via": "commons:etli patates"
+ },
+ "bezelye-yemegi": {
+  "file": "Bezelye yemeği.jpg",
+  "via": "elle"
+ },
+ "hunkar-begendi": {
+  "file": "Hünkarbeğendi.jpg",
+  "via": "commons:Hünkar beğendi"
+ },
+ "ali-nazik": {
+  "file": "Alinazik.jpg",
+  "via": "tr:alinazik"
+ },
+ "beyti-kebap": {
+  "file": "Beyti_in_a_tray_at_Ankara.jpg",
+  "via": "tr:Beyti kebap"
+ },
+ "urfa-kebap": {
+  "file": "Urfa_kebap.jpg",
+  "via": "tr:Urfa kebap"
+ },
+ "kuzu-sis": {
+  "file": "Shashlyk.jpg",
+  "via": "tr:şiş kebap"
+ },
+ "cag-kebabi": {
+  "file": "Cağkebabı5.jpg",
+  "via": "tr:Cağ kebabı"
+ },
+ "tokat-kebabi": {
+  "file": "Tokat_kebap.jpg",
+  "via": "tr:Tokat kebabı"
+ },
+ "testi-kebabi": {
+  "file": "TestiKebabGoreme.jpg",
+  "via": "tr:Testi kebabı"
+ },
+ "kuzu-tandir": {
+  "file": "Kuzu_incik_(fırın).jpg",
+  "via": "tr:Kuzu tandır"
+ },
+ "kuzu-kapama": {
+  "file": "Kuzu_kapama_with_lamb_shank.jpg",
+  "via": "tr:Kuzu kapama"
+ },
+ "sac-kavurma": {
+  "file": "Sac_kavurma_with_fries.jpg",
+  "via": "tr:sac kavurma"
+ },
+ "et-kavurma": {
+  "file": "Kavurma_closeup.jpg",
+  "via": "tr:kavurma"
+ },
+ "tas-kebabi": {
+  "file": "Tas_kebap_(veal).jpg",
+  "via": "tr:Tas kebabı"
+ },
+ "orman-kebabi": {
+  "file": "Orman kebabı in Ankara.jpg",
+  "via": "commons:Orman kebabı"
+ },
+ "etli-guvec": {
+  "file": "Etli güveç.jpg",
+  "via": "commons:Etli güveç"
+ },
+ "patlican-kebabi": {
+  "file": "Patlıcan_kebap_and_company.jpg",
+  "via": "tr:Patlıcan kebabı"
+ },
+ "ankara-tava": {
+  "file": "Ankara_tava.jpg",
+  "via": "tr:ankara tavası"
+ },
+ "tirit": {
+  "file": "Tirit_Kofte.jpg",
+  "via": "tr:Tirit"
+ },
+ "tantuni": {
+  "file": "Tantuni_sokak_yemeği.jpg",
+  "via": "tr:Tantuni"
+ },
+ "kadinbudu-kofte": {
+  "file": "Kadınbudu_and_dolma.jpg",
+  "via": "tr:Kadınbudu köfte"
+ },
+ "kuru-kofte": {
+  "file": "Tarihi_Sultanahmet_Koftecisi.jpg",
+  "via": "tr:Kuru köfte"
+ },
+ "inegol-kofte": {
+  "file": "İnegöl_köfte.jpg",
+  "via": "tr:İnegöl köfte"
+ },
+ "akcaabat-kofte": {
+  "file": "Akcaabatkofte.jpg",
+  "via": "tr:akçaabat köftesi"
+ },
+ "tekirdag-kofte": {
+  "file": "TekirdağKofte.JPG",
+  "via": "tr:tekirdağ köftesi"
+ },
+ "terbiyeli-kofte": {
+  "file": "Sulu_köfte.jpg",
+  "via": "tr:sulu köfte"
+ },
+ "icli-kofte": {
+  "file": "Kibbeh3.jpg",
+  "via": "tr:İçli köfte"
+ },
+ "arnavut-cigeri": {
+  "file": "Albanian_liver.jpg",
+  "via": "tr:Arnavut ciğeri"
+ },
+ "ciger-tava": {
+  "file": "Edirneciger.jpg",
+  "via": "tr:Ciğer tava"
+ },
+ "firin-tavuk": {
+  "file": null,
+  "via": "elle"
+ },
+ "tavuk-kanat": {
+  "file": "Buffalo_wings-01.jpg",
+  "via": "elle"
+ },
+ "balik-ekmek": {
+  "file": "Fish_sandwich,_Istanbul,_Turkey.JPG",
+  "via": "tr:Balık ekmek"
+ },
+ "levrek-izgara": {
+  "file": "Levrek ızgara.jpg",
+  "via": "elle"
+ },
+ "cupra-izgara": {
+  "file": "Grilled sea bass (7906690230).jpg",
+  "via": "elle"
+ },
+ "alabalik-izgara": {
+  "file": "Grilled trout fish.jpg",
+  "via": "elle"
+ },
+ "hamsili-pilav": {
+  "file": "Hamsili_pilav_-_Flickr_-_gulinvardar.jpg",
+  "via": "tr:Hamsili pilav"
+ },
+ "kalamar-tava": {
+  "file": "Kalamar tava and tartar sauce.jpg",
+  "via": "elle"
+ },
+ "midye-tava": {
+  "file": "Fried_mussels_in_Ankara.jpg",
+  "via": "tr:Midye tava"
+ },
+ "tavuklu-pilav": {
+  "file": "Tavuklu pilav.jpg",
+  "via": "commons:Tavuklu pilav"
+ },
+ "nohutlu-pilav": {
+  "file": "Pilaf_of_Turkey_(as_accompany_dish).jpg",
+  "via": "elle"
+ },
+ "sehriyeli-pilav": {
+  "file": "Şehriyeli pilav.jpg",
+  "via": "commons:Şehriyeli pilav"
+ },
+ "ic-pilav": {
+  "file": "İç_pilav.jpg",
+  "via": "tr:İç pilav"
+ },
+ "perde-pilavi": {
+  "file": "Perde_pilav.jpg",
+  "via": "tr:Perde pilavı"
+ },
+ "eriste": {
+  "file": "Turkish_kesme.jpg",
+  "via": "tr:Erişte"
+ },
+ "firin-makarna": {
+  "file": "Pastitsio_homemade.jpg",
+  "via": "tr:fırında makarna"
+ },
+ "hingel": {
+  "file": "Patatesli mantı.jpg",
+  "via": "commons:patatesli mantı"
+ },
+ "kayseri-yaglama": {
+  "file": "Kayseri yağlaması in Ankara.jpg",
+  "via": "commons:yağlama"
+ },
+ "kirma-borek": {
+  "file": null,
+  "via": "elle"
+ },
+ "patatesli-kol-boregi": {
+  "file": "Motani_burek_1.gif",
+  "via": "tr:kol böreği"
+ },
+ "kiymali-borek": {
+  "file": "Bürek (Saraybosna).jpg",
+  "via": "elle"
+ },
+ "ispanakli-borek": {
+  "file": "Spanakopita.jpg",
+  "via": "tr:Ispanaklı börek"
+ },
+ "peynirli-borek": {
+  "file": "Su_Böreği.JPG",
+  "via": "tr:tepsi böreği"
+ },
+ "pacanga-boregi": {
+  "file": "Paçanga_böreği.jpg",
+  "via": "tr:Paçanga böreği"
+ },
+ "cig-borek": {
+  "file": "Ayran+Çibörek.jpg",
+  "via": "tr:Çiğ börek"
+ },
+ "laz-boregi": {
+  "file": "Lazboregi.jpg",
+  "via": "tr:Laz böreği"
+ },
+ "talas-boregi": {
+  "file": null,
+  "via": "elle"
+ },
+ "patatesli-gozleme": {
+  "file": "Gözleme.JPG",
+  "via": "elle"
+ },
+ "kiymali-gozleme": {
+  "file": "GözlemeAusbacken.jpg",
+  "via": "tr:Kıymalı gözleme"
+ },
+ "ispanakli-gozleme": {
+  "file": "Spinachgozleme.jpg",
+  "via": "elle"
+ },
+ "lahmacun": {
+  "file": "Lahmacun.jpg",
+  "via": "tr:Lahmacun"
+ },
+ "etli-ekmek": {
+  "file": "Etliekmek.jpg",
+  "via": "tr:Etli ekmek"
+ },
+ "sucuklu-kasarli-pide": {
+  "file": "Hocapasa Pidecisi, Sucuklu Pide (14285595564).jpg",
+  "via": "elle"
+ },
+ "kusbasili-pide": {
+  "file": "Pide (kuşbaşı etli).jpg",
+  "via": "commons:kuşbaşı pide"
+ },
+ "kete": {
+  "file": "Baked_kete_photo.jpg",
+  "via": "tr:Kete"
+ },
+ "acma": {
+  "file": "Achma-Pogaca.jpg",
+  "via": "tr:Açma"
+ },
+ "boyoz": {
+  "file": "Boyoz_gösterim.jpg",
+  "via": "tr:Boyoz"
+ },
+ "misir-ekmegi": {
+  "file": "Mısır_ekmeği.jpg",
+  "via": "tr:Mısır ekmeği"
+ },
+ "lavas": {
+  "file": "Fabrication_du_lavash_à_Noravank_(1).jpg",
+  "via": "tr:Lavaş"
+ },
+ "ramazan-pidesi": {
+  "file": "RamazanPidesi.jpg",
+  "via": "tr:Ramazan pidesi"
+ },
+ "katmer": {
+  "file": "Katmer_(Antep).jpg",
+  "via": "tr:Katmer"
+ },
+ "fistikli-baklava": {
+  "file": "Fıstıklı Baklava.jpg",
+  "via": "elle"
+ },
+ "kunefe": {
+  "file": "Künefe_20230904.jpg",
+  "via": "tr:Künefe"
+ },
+ "tel-kadayif": {
+  "file": "Tel_kadayif.jpg",
+  "via": "tr:Tel kadayıf"
+ },
+ "ekmek-kadayifi": {
+  "file": "Vişneli_ekmek_kadayıfı_-_Ankara.jpg",
+  "via": "tr:Ekmek kadayıfı"
+ },
+ "sekerpare": {
+  "file": "Sheqerpare_me_bajame.JPG",
+  "via": "tr:Şekerpare"
+ },
+ "revani": {
+  "file": "Revani with lemon zest.jpg",
+  "via": "commons:Revani"
+ },
+ "tulumba-tatlisi": {
+  "file": "Sweets_on_Spice_Bazaar_in_Istanbul_01.jpg",
+  "via": "tr:Tulumba tatlısı"
+ },
+ "lokma": {
+  "file": "Sam'dan_lokma_tatlisi.jpg",
+  "via": "tr:Lokma"
+ },
+ "kalburabasti": {
+  "file": "Tulumba_and_more.jpg",
+  "via": "tr:Kalburabastı"
+ },
+ "kazandibi": {
+  "file": "Kazandibi_2023.jpg",
+  "via": "tr:Kazandibi"
+ },
+ "tavuk-gogsu-tatlisi": {
+  "file": "Tavuk_Göğsü_Dessert.jpg",
+  "via": "tr:tavukgöğsü"
+ },
+ "keskul": {
+  "file": "Turkish_keşkül.jpg",
+  "via": "tr:Keşkül"
+ },
+ "muhallebi": {
+  "file": "Mhallabiyyeh_(Arabic_milk_pudding).jpg",
+  "via": "tr:Muhallebi"
+ },
+ "supangle": {
+  "file": "Supangle_2.jpg",
+  "via": "tr:Supangle"
+ },
+ "gullac": {
+  "file": "Güllaç_with_pomegranate.jpg",
+  "via": "tr:Güllaç"
+ },
+ "kabak-tatlisi": {
+  "file": "Baked_pumpkin.jpg",
+  "via": "tr:Kabak tatlısı"
+ },
+ "ayva-tatlisi": {
+  "file": "Ayva_tatlısı.jpg",
+  "via": "tr:Ayva tatlısı"
+ },
+ "kaymakli-kayisi-tatlisi": {
+  "file": null,
+  "via": "elle"
+ },
+ "zerde": {
+  "file": "Zerde.jpg",
+  "via": "tr:Zerde"
+ },
+ "hosmerim": {
+  "file": "Peynir_helva.jpg",
+  "via": "elle"
+ },
+ "un-helvasi": {
+  "file": "UnHelvasi.jpg",
+  "via": "tr:Un helvası"
+ },
+ "cezerye": {
+  "file": "Cezerye.jpg",
+  "via": "tr:Cezerye"
+ },
+ "bici-bici": {
+  "file": "Bici_bici.jpg",
+  "via": "tr:Bici bici"
+ },
+ "turk-kahvesi": {
+  "file": "Turkish_coffee_in_Istanbul.jpg",
+  "via": "tr:Türk kahvesi"
+ },
+ "orta-sekerli-turk-kahvesi": {
+  "file": "Turkish_coffee_in_Istanbul.jpg",
+  "via": "elle"
+ },
+ "salep": {
+  "file": "Salep_drink.jpg",
+  "via": "tr:Salep"
+ },
+ "limonata": {
+  "file": "Mug_of_Lemonade.jpg",
+  "via": "tr:Limonata"
+ }
+}

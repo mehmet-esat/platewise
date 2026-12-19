@@ -42,5 +42,5 @@ export function FoodPhoto({ photo, name, className, large }: { photo: PhotoKey |
 }
 
 export function photoCredit(photo: PhotoKey | null) {
-  return photo?.source === "off" ? "Fotoğraf: Open Food Facts" : photo?.source === "wiki" ? "Temsili fotoğraf: Vikipedi" : null;
+  return photo?.origin === "off" ? "Fotoğraf: Open Food Facts" : photo?.origin === "commons" ? "Temsili fotoğraf: Wikimedia Commons" : photo?.origin === "wiki" ? "Temsili fotoğraf: Vikipedi" : null;
 }

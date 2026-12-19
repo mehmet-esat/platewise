@@ -2,7 +2,7 @@
 // Girdi: scripts/data/dishes.mjs (standart tarifler) ve public/data içindeki USDA paketleri (çiğ malzeme değerleri).
 // Yöntem: malzemelerin besin değerleri toplanır, pişmiş ağırlığa bölünür (100 g başına). TürKomp lisansı toplu aktarıma
 // izin vermediği için kullanılmadı.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DISHES, ING } from "./dishes.mjs";
 import { OUT_DIR, PACK_KEYS, diffFoods, readPreviousFoods, writeChangeReport, writeManifest, writePackage } from "./common.mjs";
@@ -35,6 +35,16 @@ const TR = {
   ekmek: "bayat ekmek içi", makarna: "şehriye/makarna", pirasa: "pırasa", cay: "demlenmiş çay", nisasta: "nişasta", maya: "kuru maya",
   pulbiber: "pul biber", kimyon: "kimyon", karabiber: "karabiber", tarcin: "tarçın", hamsi: "hamsi", misirUnu: "mısır unu",
   susam: "susam", pekmez: "pekmez (melas değeri)", kayisi: "kuru kayısı", kuruUzum: "kuru üzüm",
+  krema: "krema", tuzsuzTereyagi: "tuzsuz tereyağı", kaymak: "kaymak (krema + tereyağıyla yaklaşık)", tahin: "tahin",
+  ciger: "dana ciğer", tavukCiger: "tavuk ciğeri", iskembe: "işkembe", kuzu: "kuzu eti (kol)", kuzuBut: "kuzu kuşbaşı",
+  karalahana: "karalahana", lahana: "beyaz lahana", bamya: "bamya", bezelye: "bezelye", balkabagi: "bal kabağı", ayva: "ayva",
+  fistik: "Antep fıstığı", findik: "fındık", badem: "badem", pirincUnu: "pirinç unu", lor: "lor peyniri (ricotta değeri)",
+  mantar: "mantar", misir: "mısır", eriste: "erişte", sirke: "sirke", marul: "marul", yesilSogan: "yeşil soğan", dereotu: "dereotu",
+  bal: "bal", kakao: "kakao", levrek: "levrek", uskumru: "uskumru", alabalik: "alabalık", kalamar: "kalamar",
+  sucuk: "sucuk (dana sosis değeri)", pastirma: "pastırma", karnabahar: "karnabahar", enginar: "enginar", kereviz: "kereviz",
+  barbunya: "kuru barbunya", haslanmisNohut: "haşlanmış nohut", yesilMercimek: "yeşil mercimek", pancar: "pancar",
+  tavuk: "tavuk (derili)", tavukKanat: "tavuk kanat", yumurtaSarisi: "yumurta sarısı", pudraSekeri: "pudra şekeri",
+  kahve: "demlenmiş kahve", bakla: "kuru bakla", cokelek: "çökelek (süzme lor değeri)", milfoy: "milföy hamuru",
 };
 
 const slug = (s) => s.toLocaleLowerCase("tr").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -50,6 +60,9 @@ for (const ds of [...ORDER, "off-tr"]) {
 const counts = new Map();
 for (const d of DISHES) for (const q of [d.name, ...d.alt]) { const k = q.toLocaleLowerCase("tr"); counts.set(k, (counts.get(k) ?? 0) + 1); }
 
+// Fotoğraflar: scripts/data/dish-photos.mjs ile bulunup elle gözden geçirilmiş Commons dosyaları.
+const PHOTOS = existsSync("scripts/data/dish-photos.json") ? JSON.parse(readFileSync("scripts/data/dish-photos.json", "utf8")) : {};
+
 const errors = [];
 const foods = [];
 for (const d of DISHES) {
@@ -60,20 +73,27 @@ for (const d of DISHES) {
   const rc = [];
   const used = [];
   for (const [key, g] of Object.entries(d.r)) {
-    const desc = ING[key];
-    const f = desc && byName.get(desc);
-    if (!f) {
-      errors.push(`${d.name}: malzeme bulunamadı (${key} → ${desc})`);
-      continue;
+    // Karışım malzemeler (ör. kaymak) tarifte tek satır görünür, değeri bileşenlerinden hesaplanır.
+    const parts = typeof ING[key] === "object" ? Object.entries(ING[key].mix).map(([k, share]) => [k, g * share]) : [[key, g]];
+    let ok = true;
+    for (const [k, pg] of parts) {
+      const desc = ING[k];
+      const f = typeof desc === "string" && byName.get(desc);
+      if (!f) {
+        errors.push(`${d.name}: malzeme bulunamadı (${k} → ${desc})`);
+        ok = false;
+        continue;
+      }
+      if (k !== "su") dry += pg;
+      f.v.forEach((v, i) => {
+        if (v == null) unknownMass[i] += k === "su" ? 0 : pg;
+        else sum[i] += (v * pg) / 100;
+      });
+      used.push(`${f.ds}:${f.i}`);
     }
+    if (!ok) continue;
     raw += g;
-    if (key !== "su") dry += g;
-    f.v.forEach((v, i) => {
-      if (v == null) unknownMass[i] += key === "su" ? 0 : g;
-      else sum[i] += (v * g) / 100;
-    });
-    rc.push([TR[key] ?? f.n ?? f.e, g]);
-    used.push(`${f.ds}:${f.i}`);
+    rc.push([TR[key] ?? key, g]);
   }
   const cooked = d.w ?? Math.round(raw * d.y);
   // Bir besin öğesi kuru malzeme kütlesinin %3'ünden fazlasında yoksa değer bilinmiyor sayılır.
@@ -91,8 +111,8 @@ for (const d of DISHES) {
     pop: [d.name, ...d.alt].map((s) => s.toLocaleLowerCase("tr")).filter((q) => !taken.has(q) && counts.get(q) === 1).join("|"),
     rc,
     ry: cooked,
-    wk: d.wk,
-    src: used,
+    ...(PHOTOS[slug(d.name)]?.file ? { im: PHOTOS[slug(d.name)].file } : {}),
+    src: [...new Set(used)],
     ...(d.note ? { nt: d.note } : {}),
   });
 }

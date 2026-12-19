@@ -81,6 +81,8 @@ export interface Food {
   cookedWeight?: number;
   /** Fotoğraf aramasında kullanılacak Vikipedi madde adı */
   wikiTitle?: string;
+  /** Paketten gelen fotoğraf adresi (OFF ön yüz ya da Commons dosyası); yoksa fotoğraf adla aranır. */
+  photoUrl?: string;
 }
 
 export const emptyNutrients = (): Nutrients => ({

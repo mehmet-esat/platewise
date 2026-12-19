@@ -1,16 +1,21 @@
-// Besin fotoğrafları: uygulamaya gömülmez, gerektiğinde internetten bulunur.
-// Paketli ürün → Open Food Facts ön yüz fotoğrafı (barkodla; yalnızca ekranda görünen satırlar için).
-// Türk mutfağı yemekleri → Türkçe Vikipedi maddesinin görseli; USDA besinleri → İngilizce Vikipedi.
+// Besin fotoğrafları: uygulamaya gömülmez, internetten gösterilir.
+// Paketlerdeki ürünler ve Türk mutfağı yemekleri → adres paket derlenirken bulunur (OFF ön yüz fotoğrafı, Wikimedia Commons
+// dosyası); çalışırken arama yapılmaz. Pakette olmayan barkodlar → Open Food Facts ürün sorgusu.
+// USDA besinleri → İngilizce Vikipedi maddesi, bulunamazsa Vikipedi araması (yalnızca ekranda görünen satırlar için).
 // Yalnızca adres önbelleğe alınır (localStorage); görselin kendisini tarayıcı önbelleği tutar.
 import { useEffect, useState } from "react";
 
-export type PhotoSource = "off" | "wiki";
+export type PhotoSource = "url" | "off" | "wiki";
 export interface PhotoKey {
   id: string;
   source: PhotoSource;
-  /** off: barkod; wiki: sırayla denenecek madde adları */
+  /** url: adres; off: barkod; wiki: sırayla denenecek madde adları */
   lang?: "tr" | "en";
   query: string[];
+  /** wiki: madde bulunamazsa Vikipedi'de aranacak sözcükler */
+  search?: string;
+  /** Fotoğrafın kaynağı (not satırı için) */
+  origin?: "off" | "commons" | "wiki";
 }
 
 const STORE = "platewise-photos";
@@ -54,38 +59,71 @@ const AS_FOOD: Record<string, string> = {
   lamb: "Lamb and mutton", pork: "Pork", milk: "Milk", fish: "Fish as food", veal: "Veal",
 };
 
+const singular = (w: string) =>
+  w.length > 4 && !/ss$/.test(w) ? w.replace(/ies$/, "y").replace(/(ch|sh|x|o)es$/, "$1").replace(/s$/, "") : w;
+
 /** USDA açıklamasından ("Cheese, feta") denenecek Vikipedi maddeleri */
 export function englishTitles(description: string): string[] {
-  const parts = description.split(",").map((s) => s.replace(/\(.*?\)/g, "").trim().toLowerCase()).filter(Boolean);
+  const parts = description
+    .replace(/\(.*?\)/g, "")
+    .split(",")
+    .map((s) => s.replace(/\s+or\s+.*$/, "").trim().toLowerCase())
+    .filter(Boolean);
   const [first, second] = parts;
   if (!first) return [];
   const out: string[] = [];
-  if (second && !STATE.has(second) && !/\d/.test(second) && CATEGORY[first]) out.push(CATEGORY[first](second));
-  out.push(AS_FOOD[first] ?? first);
-  return out.map((t) => t.charAt(0).toUpperCase() + t.slice(1));
+  const specific = second && !STATE.has(second) && !/\d/.test(second);
+  if (specific && CATEGORY[first]) out.push(CATEGORY[first](second), singular(CATEGORY[first](second)));
+  // "Candies, milk chocolate" → "Milk chocolate"; "Peppers, banana" → "Banana pepper"
+  if (specific && /^(candies|beverages|snacks|desserts|cereals|soup|sauce)$/.test(first)) out.push(second);
+  if (specific && !CATEGORY[first]) out.push(`${second} ${singular(first)}`);
+  out.push(AS_FOOD[first] ?? first, singular(first));
+  return [...new Set(out.map((t) => t.charAt(0).toUpperCase() + t.slice(1)))];
 }
 
-export function photoKey(f: { dataset?: string; ref?: string; barcode?: string; nameEn?: string; wikiTitle?: string }): PhotoKey | null {
+/** Madde bulunamazsa Vikipedi'de aranacak sözcükler: ilk iki bölüm, durum sözcükleri hariç */
+export function englishSearch(description: string) {
+  return description
+    .replace(/\(.*?\)/g, "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => s && !STATE.has(s) && !/\d/.test(s) && !/^(with|without|in|from|includes)\b/.test(s))
+    .slice(0, 2)
+    .reverse()
+    .join(" ");
+}
+
+/**
+ * photoUrl: paketten gelen adres. fromPack: kayıt güncel paketten okundu (pakette fotoğrafı yoksa sorgulanmaz).
+ * Eski günlük kayıtlarında adres olmayabilir; onlar için eskisi gibi adla/barkodla aranır.
+ */
+export function photoKey(f: { dataset?: string; ref?: string; barcode?: string; nameEn?: string; wikiTitle?: string; photoUrl?: string; fromPack?: boolean }): PhotoKey | null {
   const ds = f.dataset ?? "";
+  if (f.photoUrl) return { id: `url:${f.photoUrl}`, source: "url", query: [f.photoUrl], origin: f.photoUrl.includes("openfoodfacts") ? "off" : "commons" };
   if (ds.startsWith("off") || (f.barcode && /^\d{8,14}$/.test(f.barcode))) {
+    if (f.fromPack && ds === "off-tr") return null;
     const code = f.barcode ?? f.ref;
-    return code && /^\d{8,14}$/.test(code) ? { id: `off:${code}`, source: "off", query: [code] } : null;
+    return code && /^\d{8,14}$/.test(code) ? { id: `off:${code}`, source: "off", query: [code], origin: "off" } : null;
   }
   if (f.wikiTitle) {
     const en = f.wikiTitle.startsWith("en:");
     const title = en ? f.wikiTitle.slice(3) : f.wikiTitle;
-    return { id: `${en ? "en" : "tr"}:${title}`, source: "wiki", lang: en ? "en" : "tr", query: [title] };
+    return { id: `${en ? "en" : "tr"}:${title}`, source: "wiki", lang: en ? "en" : "tr", query: [title], origin: "wiki" };
   }
   if (ds.startsWith("usda") && f.nameEn) {
     const titles = englishTitles(f.nameEn);
-    return titles.length ? { id: `en:${titles.join("|")}`, source: "wiki", lang: "en", query: titles } : null;
+    const search = englishSearch(f.nameEn);
+    return titles.length ? { id: `en2:${titles.join("|")}`, source: "wiki", lang: "en", query: titles, search, origin: "wiki" } : null;
   }
   return null;
 }
 
 /** Kapak için daha büyük boy. Vikimedya yalnızca standart genişlikleri (330, 500, 960…) verir. */
 export function largePhoto(url: string) {
-  return url.replace(/\/\d+px-([^/?]+)(\?.*)?$/, "/960px-$1$2").replace(/\.(100|200)\.jpg$/, ".400.jpg");
+  return url
+    .replace(/\/\d+px-([^/?]+)(\?.*)?$/, "/960px-$1$2")
+    .replace(/\.(100|200)\.jpg$/, ".400.jpg")
+    .replace(/([?&]width=)330\b/, "$1960");
 }
 
 // ----------------------------------------------------------------- toplu sorgu
@@ -134,7 +172,39 @@ async function fetchWiki(lang: "tr" | "en", keys: PhotoKey[]) {
     x = redir.get(x) ?? x;
     return pages.get(x) ?? null;
   };
-  for (const k of keys) settle(k.id, k.query.map(resolve).find(Boolean) ?? null, true);
+  for (const k of keys) {
+    const hit = k.query.map(resolve).find(Boolean) ?? null;
+    if (hit || !k.search) settle(k.id, hit, true);
+    else searchQueue.push(k);
+  }
+  void drainSearch();
+}
+
+// Madde adıyla bulunamayan USDA besinleri: Vikipedi araması, tek tek ve sırayla (istek sınırına saygı için).
+const searchQueue: PhotoKey[] = [];
+let searching = false;
+async function drainSearch() {
+  if (searching) return;
+  searching = true;
+  try {
+    while (searchQueue.length) {
+      const k = searchQueue.shift()!;
+      try {
+        const u = `https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrlimit=1&gsrsearch=${encodeURIComponent(k.search!)}&prop=pageimages&piprop=thumbnail&pithumbsize=320`;
+        const r = await fetch(u);
+        if (!r.ok) throw new Error(String(r.status));
+        const page = ((await r.json()) as { query?: { pages?: { thumbnail?: { source: string } }[] } }).query?.pages?.[0];
+        const src = page?.thumbnail?.source ?? null;
+        // Logolar ve şemalar (SVG kaynaklı) yemeği göstermez.
+        settle(k.id, src && !/\.svg/i.test(src) ? src : null, true);
+      } catch {
+        settle(k.id, null, false);
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  } finally {
+    searching = false;
+  }
 }
 
 async function flush() {
@@ -165,6 +235,10 @@ async function flush() {
 }
 
 export function requestPhoto(key: PhotoKey, cb: (url: string | null) => void): () => void {
+  if (key.source === "url") {
+    cb(key.query[0]);
+    return () => {};
+  }
   const hit = cache.get(key.id);
   if (hit !== undefined) {
     cb(hit || null);
@@ -183,11 +257,17 @@ export function requestPhoto(key: PhotoKey, cb: (url: string | null) => void): (
  * `el` verilirse istek yalnızca öğe ekrana yaklaşınca gönderilir.
  */
 export function usePhoto(key: PhotoKey | null, el?: { current: Element | null }): string | null | undefined {
-  const [url, setUrl] = useState<string | null | undefined>(() => (key ? (cache.has(key.id) ? cache.get(key.id) || null : undefined) : null));
+  const [url, setUrl] = useState<string | null | undefined>(() =>
+    key ? (key.source === "url" ? key.query[0] : cache.has(key.id) ? cache.get(key.id) || null : undefined) : null,
+  );
   const id = key?.id;
   useEffect(() => {
     if (!key) {
       setUrl(null);
+      return;
+    }
+    if (key.source === "url") {
+      setUrl(key.query[0]);
       return;
     }
     const cached = cache.get(key.id);

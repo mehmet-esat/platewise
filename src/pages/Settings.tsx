@@ -86,7 +86,7 @@ export function SettingsPage() {
             ))}
           </ul>
           <p className="text-[12px] leading-5 text-ink-3">
-            USDA adları uygulama içinde Türkçeye çevrilmiştir; çevrilemeyen adlar İngilizce gösterilir. Open Food Facts verileri Open Database License (ODbL) ile, içerikleri Database Contents License ile lisanslıdır; fotoğraflar CC BY-SA'dır. TürKomp verileri uygulamaya eklenmedi: değerleri kullanıcı kendisi girebilir. Türk mutfağı yemekleri standart ev tariflerinden, USDA çiğ malzeme değerleriyle hesaplanır; her yemeğin tarifi besin sayfasında görünür. Fotoğraflar uygulamaya dahil değildir: internet varken paketli ürünlerde Open Food Facts'ten (CC BY-SA), yemeklerde Vikipedi / Wikimedia Commons'tan (fotoğrafa göre CC lisansları) gösterilir ve temsilidir.
+            USDA adları uygulama içinde Türkçeye çevrilmiştir; çevrilemeyen adlar İngilizce gösterilir. Open Food Facts verileri Open Database License (ODbL) ile, içerikleri Database Contents License ile lisanslıdır; fotoğraflar CC BY-SA'dır. TürKomp verileri uygulamaya eklenmedi: değerleri kullanıcı kendisi girebilir. Türk mutfağı yemekleri standart ev tariflerinden, USDA çiğ malzeme değerleriyle hesaplanır; her yemeğin tarifi besin sayfasında görünür. Fotoğraflar uygulamaya dahil değildir, internet varken gösterilir: paketli ürünlerde ürünün Open Food Facts ön yüz fotoğrafı (CC BY-SA), Türk mutfağı yemeklerinde tek tek seçilmiş Wikimedia Commons fotoğrafları, diğer besinlerde Vikipedi görseli (fotoğrafa göre CC lisansları). Yemek ve besin fotoğrafları temsilidir. Kaymak USDA'da olmadığı için krema ve tereyağı karışımıyla yaklaşık hesaplanır.
           </p>
         </Section>
 

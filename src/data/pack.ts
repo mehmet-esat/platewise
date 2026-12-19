@@ -25,8 +25,12 @@ export interface PackFood {
   rc?: [string, number][];
   /** Tarifin pişmiş ağırlığı (g) */
   ry?: number;
-  /** Fotoğraf için Türkçe Vikipedi madde adı */
+  /** Fotoğraf için Türkçe Vikipedi madde adı (eski paketler) */
   wk?: string;
+  /** Sabitlenmiş Wikimedia Commons fotoğraf dosyası (Türk mutfağı) */
+  im?: string;
+  /** OFF ön yüz fotoğrafı: dil ve sürüm, ör. "tr.14" → front_tr.14 */
+  fi?: string;
   /** Tarif notu ("şekersiz", "iç malzemeler hariç") */
   nt?: string;
   /** Tarifte kullanılan USDA kayıtları */
@@ -89,6 +93,20 @@ const DATASET_INFO: Record<string, { kind: Food["source"]["kind"]; confidence: C
   "off-live": { kind: "off", confidence: "community", license: "ODbL 1.0 — Open Food Facts katkıcıları", note: "Open Food Facts'ten canlı sorgulandı", url: (id) => `https://world.openfoodfacts.org/product/${id}` },
 };
 
+function offImagePath(code: string) {
+  if (code.length <= 8) return code;
+  const c = code.padStart(13, "0");
+  return `${c.slice(0, 3)}/${c.slice(3, 6)}/${c.slice(6, 9)}/${c.slice(9)}`;
+}
+
+/** Paket kaydının fotoğraf adresi (küçük boy). Adres derleme sırasında bulunduğu için çalışırken arama yapılmaz. */
+export function packPhoto(p: Pick<PackFood, "i" | "bc" | "im" | "fi">): string | undefined {
+  if (p.im) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p.im)}?width=330`;
+  const code = p.bc ?? p.i;
+  if (p.fi && /^\d{8,14}$/.test(code)) return `https://images.openfoodfacts.org/images/products/${offImagePath(code)}/front_${p.fi}.200.jpg`;
+  return undefined;
+}
+
 export const refId = (dataset: string, i: string) => `${dataset}:${i}`;
 
 export function packToFood(dataset: string, version: string, retrievedAt: string, p: PackFood): Food {
@@ -131,5 +149,6 @@ export function packToFood(dataset: string, version: string, retrievedAt: string
     ingredients: p.rc?.map(([name, grams]) => ({ name, grams })),
     cookedWeight: p.ry,
     wikiTitle: p.wk,
+    photoUrl: packPhoto(p),
   };
 }

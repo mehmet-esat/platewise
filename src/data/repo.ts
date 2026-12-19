@@ -119,6 +119,7 @@ export const snapshotOf = (f: Food): FoodSnapshot => ({
   ...(f.barcode ? { barcode: f.barcode } : {}),
   ...(f.nameEn ? { nameEn: f.nameEn } : {}),
   ...(f.wikiTitle ? { wikiTitle: f.wikiTitle } : {}),
+  ...(f.photoUrl ? { photoUrl: f.photoUrl } : {}),
   brand: f.brand,
   basis: f.basis,
   state: f.state,

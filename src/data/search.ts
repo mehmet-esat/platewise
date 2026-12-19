@@ -4,6 +4,7 @@ import { foldTr, stemTr } from "@/core/text.ts";
 import type { Basis, Confidence, FoodState } from "@/core/nutrition/types.ts";
 import { db } from "./db.ts";
 import { loadAllPacks } from "./refstore.ts";
+import { packPhoto } from "./pack.ts";
 
 export interface SearchDoc {
   id: string;
@@ -20,8 +21,10 @@ export interface SearchDoc {
   tier: number;
   translated: boolean;
   popularQuery?: string[];
-  /** Fotoğraf için Vikipedi madde adı (Türk mutfağı paketi) */
+  /** Fotoğraf için Vikipedi madde adı (eski Türk mutfağı paketi) */
   wk?: string;
+  /** Paketten gelen fotoğraf adresi */
+  ph?: string;
 }
 
 const TIER: Record<string, number> = { "tr-yemek": 1, "usda-foundation": 1, "usda-srlegacy": 2, "usda-fndds": 3, "off-tr": 4, "off-live": 4 };
@@ -71,6 +74,7 @@ export function buildIndex(): Promise<MiniSearch<SearchDoc>> {
           kw: [f.w, f.bc, f.pop].filter(Boolean).join(" "),
           popularQuery: f.pop ? foldTr(f.pop).split("|") : undefined,
           wk: f.wk,
+          ph: packPhoto(f),
           kcal: f.v[0] ?? null,
           basis: f.ba,
           state: f.st,

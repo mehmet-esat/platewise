@@ -8,7 +8,7 @@ import { FoodPhoto } from "@/ui/FoodArt.tsx";
 import { photoKey } from "@/data/photos.ts";
 import type { FoodSnapshot } from "@/data/db.ts";
 
-const keyOf = (f: FoodSnapshot) => photoKey({ dataset: f.source.dataset, ref: f.source.ref, barcode: f.barcode, nameEn: f.nameEn, wikiTitle: f.wikiTitle });
+const keyOf = (f: FoodSnapshot) => photoKey({ dataset: f.source.dataset, ref: f.source.ref, barcode: f.barcode, nameEn: f.nameEn, wikiTitle: f.wikiTitle, photoUrl: f.photoUrl });
 import { dayTotals } from "@/data/repo.ts";
 import { Button, Sheet, Spinner } from "@/ui/kit.tsx";
 import { addPath, groupMeals, known, MacroColumns, mealPath } from "@/ui/MealSummary.tsx";

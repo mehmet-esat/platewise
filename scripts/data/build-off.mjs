@@ -31,6 +31,14 @@ function labelImage(row) {
   return `https://images.openfoodfacts.org/images/products/${imagePath(row.code)}/${img.key}.${img.rev}.400.jpg`;
 }
 
+// Ön yüz fotoğrafı: Türkçesi, yoksa İngilizcesi, yoksa ilki. Pakette "tr.14" gibi saklanır (front_tr.14.200.jpg).
+function frontImage(row) {
+  const imgs = row.front_images ?? [];
+  const img = imgs.find((i) => i.key === "front_tr") ?? imgs.find((i) => i.key === "front_en") ?? imgs[0];
+  if (!img || img.rev == null) return null;
+  return `${img.key.replace(/^front_?/, "") || "tr"}.${img.rev}`;
+}
+
 function basisOf(row) {
   const u = String(row.product_quantity_unit ?? "").toLowerCase();
   if (["ml", "cl", "l", "dl"].includes(u)) return "ml";
@@ -118,6 +126,11 @@ for (const row of rows) {
     rec.img = img;
     stats.withImage++;
   }
+  const fi = frontImage(row);
+  if (fi) {
+    rec.fi = fi;
+    stats.withFront = (stats.withFront ?? 0) + 1;
+  }
   if (energyBasis) rec.eb = energyBasis;
   if (energyCalculated) rec.ec = 1;
   if (alcohol) rec.al = alcohol;
@@ -161,4 +174,4 @@ const entry = writePackage(
 );
 writeManifest([entry]);
 writeFileSync(join(ROOT, "data-raw", "off-quality.json"), JSON.stringify(stats));
-console.log(`off-tr: ${foods.length}/${rows.length} ürün, ${stats.rejected.length} reddedildi, ${stats.withImage} etiket fotoğraflı, ${stats.basisMl} ml bazlı, ${(entry.bytes / 1e6).toFixed(2)} MB`);
+console.log(`off-tr: ${foods.length}/${rows.length} ürün, ${stats.rejected.length} reddedildi, ${stats.withImage} etiket, ${stats.withFront ?? 0} ön yüz fotoğraflı, ${stats.basisMl} ml bazlı, ${(entry.bytes / 1e6).toFixed(2)} MB`);
