@@ -1,37 +1,74 @@
-# Tabak
+# Platewise
 
-Kişisel beslenme ve aktivite günlüğü. Android uygulaması ve tarayıcı sürümü (PWA) çevrimdışı çalışır. Hesap gerekmez. Kayıtlar cihazdaki IndexedDB'de saklanır. Cihazlar arasında otomatik eşitleme yoktur.
+**English** · [Türkçe](README.tr.md)
 
-## Günlük hedefler
-Bugün ekranındaki halkaya dokunarak enerji, içme suyu ve aktivite arasında geçin. Ayarlar → Günlük hedefler bölümünde doğum yılı ve ayını, boyu, cinsiyeti ve olağan hareket düzeyini girin. Kilo ölçümünü Vücut ekranından kaydedin. Uygulama bugüne kadarki en son ölçümü kullanır. “Elle belirle” önceden yazdığınız değerleri korur.
+A personal nutrition and activity journal. It works offline, as a web application in the browser and as an Android application. There is no account, and entries stay in the device's own database. The interface is in Turkish, where the application is called **Tabak**.
 
-5 yaşından itibaren [DRI enerji denklemleri](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html) kullanılır. Yaş ay hassasiyetindedir. 19 yaşından önce büyüme payı hesaba katılır. Hareket düzeyi olağan haftayı temsil eder. Egzersizler enerji hesabına ikinci kez eklenmez. Sonuç benzer profillerin ortalama ihtiyacı için bir tahmindir. Bireysel ihtiyaç değişebilir. Gebelik, emzirme ve özel tıbbi gereksinimler için uygun değildir.
+## Features
 
-[Makro besin tablolarındaki](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html) enerji yüzdeleri, yuvarlanmamış tahminden gram aralığına çevrilir. Lif ve toplam su için yaş grubunun yeterli alım değeri gösterilir. Yiyeceklerdeki su da toplam suya dahildir. İçme suyu kaydı ayrıdır.
+- **Food journal.** Search a local food database, scan a barcode, add foods from your own labels, and save recipes.
+- **Daily targets.** Energy, water and activity, based on published equations or set by hand.
+- **Body and progress.** Weight and other measurements, with charts.
+- **Activity.** Exercises and everyday activity.
+- **Backup.** Export and import as JSON, with a check of the file and an automatic snapshot before restoring. CSV export is available for other programs.
+- **Light and dark themes.**
 
-## Windows ve Android
-- Bu bilgisayarda Başlat → Tabak veya proje klasöründeki `Tabak.cmd` ile açın. Kısayol proje klasörüne, Node.js'e ve Edge'e bağlıdır. Yerel sunucu sadece `127.0.0.1:45181` üzerinde çalışır ve iki dakika istek gelmezse kapanır. İlk yüklemeden sonra PWA çevrimdışı çalışır. Aynı Edge profilini ve adresi kullanın.
-- Android için JDK 21 ve Android SDK 36 gerekir. Oturumda `JAVA_HOME` ile `ANDROID_HOME` değerlerini tanımladıktan sonra Windows'ta `npm run android:debug` çalıştırın. APK yolu `android/app/build/outputs/apk/debug/app-debug.apk`. Güncellemede aynı imzayı kullanın. Uygulamayı kaldırmak verileri siler.
-- Menü → Yedekleme üzerinden JSON yedeği alın. Android'de paylaşım menüsünden güvendiğiniz bir konuma kaydedin. Dosya şifrelenmez ve etiket fotoğraflarını da içerir. Diğer cihazda “Yedekten geri yükle” ile dosyayı seçip özeti kontrol edin. “Birleştir” kayıtları kimliğe göre birleştirir. “Yerine koy” hedefteki tüm kayıtları değiştirir. CSV yalnızca dışa aktarma içindir.
-- Klasöre otomatik yedekleme destekleyen masaüstü tarayıcılarda kullanılabilir. Android'de yerel anlık görüntüler ve elle yedek paylaşımı vardır.
+There is no automatic sync between devices. To move data, export a backup and import it on the other device.
 
-## Çalıştırma
-```
+## How values are handled
+
+- A missing value is never counted as zero. Totals show how many entries lack a value.
+- Energy estimates are not an upper limit. The application does not create weight goals or calorie deficits.
+- Every entry keeps a copy of the nutrition values from the moment it was added.
+- USDA values are references. Open Food Facts is community data and can differ from the current package. Your own label entries come first.
+
+Energy targets use the [DRI equations](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html) from the age of five. The result is an average for people with a similar profile and is not medical advice. It is not suitable for pregnancy, breastfeeding or special medical needs.
+
+## Requirements
+
+- Node.js and npm
+- For Android: JDK 21 and Android SDK 36, with `JAVA_HOME` and `ANDROID_HOME` set
+
+## Getting started
+
+```powershell
+git clone https://github.com/mehmet-esat/platewise.git
+cd platewise
 npm ci
-npm run dev        # http://localhost:5180
-npm test           # birim testleri (Vitest)
-npm run build      # dist/ altına üretim derlemesi
-npm run e2e        # önce build, sonra Edge ile geliştirme ve üretim testleri
+npm run dev
 ```
 
-## Veri
-Besin paketleri `public/data/` altındadır: USDA FoodData Central (Foundation, SR Legacy, FNDDS) ve Open Food Facts Türkiye. Kaynaklar ve lisanslar: [docs/sources.md](docs/sources.md). Kalite raporu: [docs/data-quality.md](docs/data-quality.md). Yeniden üretmek için `npm run data:update`.
+The development server opens at `http://localhost:5180`.
 
-## İlkeler
-- Eksik değer 0 sayılmaz; toplamlarda kaç kayıtta değer olmadığı gösterilir.
-- Enerji tahmini bir üst sınır değildir. Kilo değiştirme hedefi veya kalori açığı oluşturulmaz.
-- USDA kayıtları referans değerlerdir. Open Food Facts topluluk verileri güncel ambalajdan farklı olabilir. Canlı aramada ürün barkodu Open Food Facts'e gider. Kendi etiket kaydınız önceliklidir.
-- Her kayıt eklendiği andaki besin değerlerinin kopyasını saklar; kaynak paket güncellenirse kullanıcıya sorulur.
-- Yedekler SHA-256 ile doğrulanır; geri yüklemeden önce otomatik anlık görüntü alınır.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Type check and production build in `dist/` |
+| `npm test` | Unit tests |
+| `npm run typecheck` | Type check only |
+| `npm run e2e` | End-to-end tests with Playwright. Run a build first |
+| `npm run android:debug` | Builds a debug APK, on Windows |
+| `npm run data:update` | Rebuilds the food packages |
 
-İlerleme ve bilinen sorunlar: [PROGRESS.md](PROGRESS.md).
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Install updates with the same signature. Removing the application deletes its data.
+
+## Food data
+
+| Source | Content |
+| --- | --- |
+| USDA FoodData Central | Foundation Foods, SR Legacy and FNDDS |
+| Open Food Facts | Products sold in Türkiye |
+
+The packages are in `public/data/`. Sources and licences are listed in [docs/sources.md](docs/sources.md), and the quality report is in [docs/data-quality.md](docs/data-quality.md).
+
+## Privacy
+
+Entries are stored in IndexedDB on the device. During a live search, the product barcode is sent to Open Food Facts. Backup files are not encrypted and contain label photos, so keep them in a place you trust.
+
+## Built with
+
+TypeScript, React 19, Vite, Tailwind CSS, Dexie, Zustand, Recharts and Capacitor. Tests use Vitest, Testing Library, fast-check and Playwright.
+
+## Status
+
+Progress and known problems are recorded in [PROGRESS.md](PROGRESS.md), in Turkish.
